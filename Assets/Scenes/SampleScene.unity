@@ -358,10 +358,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectionPuzzleMatcher
   projector: {fileID: 2004799034}
   targetWall: {fileID: 308862936}
-  matchMode: 0
-  targetMask: {fileID: 0}
-  winThreshold: 0.85
-  checkInterval: 0.15
+  captureMode: 0
+  autoCaptureOnProjectorUpdate: 1
+  targetSaveAsset: {fileID: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -516,7 +515,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &410087040
 Light:
   m_ObjectHideFlags: 0
@@ -880,10 +879,10 @@ MonoBehaviour:
   width: 14.32
   height: 10
   maxDistance: 20
-  sourceSprite: {fileID: 0}
-  sourceTexture: {fileID: 0}
-  color: {r: 1, g: 0.6835962, b: 0.5424528, a: 0.35686275}
-  intensity: 1.5
+  sourceSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  sourceTexture: {fileID: -4999493285240048657, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+  color: {r: 1, g: 0.8330219, b: 0.6462264, a: 0.39607844}
+  intensity: 0.95
   blockerLayers:
     serializedVersion: 2
     m_Bits: 128
@@ -902,7 +901,7 @@ Transform:
   m_GameObject: {fileID: 1354547267}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 10, y: 5, z: 0}
+  m_LocalPosition: {x: 10, y: 4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1127,10 +1126,10 @@ MonoBehaviour:
   width: 10
   height: 10
   maxDistance: 20
-  sourceSprite: {fileID: 0}
-  sourceTexture: {fileID: 0}
-  color: {r: 1, g: 0.6835962, b: 0.5424528, a: 0.35686275}
-  intensity: 1.5
+  sourceSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  sourceTexture: {fileID: -4999493285240048657, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+  color: {r: 1, g: 0.8330219, b: 0.6462264, a: 0.39607844}
+  intensity: 0.95
   blockerLayers:
     serializedVersion: 2
     m_Bits: 128
@@ -1149,7 +1148,7 @@ Transform:
   m_GameObject: {fileID: 2004799033}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: -10}
+  m_LocalPosition: {x: 0, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

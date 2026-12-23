@@ -18,7 +18,8 @@
             Tags { "LightMode" = "UniversalForward" }
 
             // Additive: vùng sáng cộng lên tường, nhiều nguồn chiếu chồng nhau tự cộng sáng
-            Blend SrcAlpha One
+            // Blend SrcAlpha One
+            Blend DstColor One
             ZWrite Off
             ZTest LEqual
             Offset -1, -1
@@ -86,13 +87,15 @@
                 if (depth01 - _DepthBias > blockerDepth)
                     discard; // Bị vật cản che -> thành vùng bóng (không cộng sáng)
 
-                // Lấy mẫu Texture hoặc Sprite (hỗ trợ cả Sprite Atlas)
                 float2 spriteUV = uv * _SpriteUVRect.xy + _SpriteUVRect.zw;
                 half4 texCol = SAMPLE_TEXTURE2D(_SourceTex, sampler_SourceTex, spriteUV);
 
-                half4 finalCol = texCol * _Color;
-                finalCol.rgb *= _Intensity;
-                return finalCol;
+                // Tính cường độ theo góc chiếu (mặt nghiêng sẽ tối dần tự nhiên như đèn thật)
+                // và giữ đúng độ trong suốt của Sprite + Alpha của _Color
+                half lightMask = texCol.a * _Color.a * saturate(ndotl);
+                half3 lightRGB = texCol.rgb * _Color.rgb * (_Intensity * lightMask);
+
+                return half4(lightRGB, 1.0);
             }
             ENDHLSL
         }
