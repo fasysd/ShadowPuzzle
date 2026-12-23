@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "name": "stage_spotlight_soft_v3",
+  "description": "Procedural 2D orthographic stage spotlight light texture with a large uniform white core, wide quintic smootherstep feathered rim, and pure black outer margin.",
+  "output": {
+    "filename": "stage_spotlight_soft_v3.png",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "pixelFormat": "RGBA8",
+    "bitDepthPerChannel": 8
+  },
+  "coordinateSystem": {
+    "origin": "center",
+    "halfSizeFormula": "(size - 1) * 0.5",
+    "dxFormula": "(x - half) / half",
+    "dyFormula": "(y - half) / half",
+    "radiusFormula": "sqrt(dx * dx + dy * dy)"
+  },
+  "shape": {
+    "type": "radial_disc_with_feathered_edge",
+    "centerNormalized": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "innerRadius": 0.56,
+    "outerRadius": 0.94,
+    "aspectRatio": 1.0
+  },
+  "falloff": {
+    "curve": "quintic_smootherstep",
+    "regionInsideInnerRadius": "val = 1.0",
+    "regionOutsideOuterRadius": "val = 0.0",
+    "regionTransition": {
+      "t": "(r - innerRadius) / (outerRadius - innerRadius)",
+      "s": "t * t * t * (t * (t * 6.0 - 15.0) + 10.0)",
+      "val": "1.0 - s"
+    }
+  },
+  "colorMapping": {
+    "innerColorRGBA": [255, 255, 255, 255],
+    "outerColorRGBA": [0, 0, 0, 255],
+    "channels": {
+      "r": "round(val * 255.0)",
+      "g": "round(val * 255.0)",
+      "b": "round(val * 255.0)",
+      "a": 255
+    },
+    "rounding": "RoundToNearestEven"
+  },
+  "unityImportHints": {
+    "wrapMode": "Clamp",
+    "filterMode": "Bilinear",
+    "intendedBlendMode": "DstColor One"
+  }
+}

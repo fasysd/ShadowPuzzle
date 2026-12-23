@@ -37,6 +37,14 @@ public struct ProjectionSnapshot
         return GetPixel(x, y);
     }
 
+    public bool SampleUVStrict(float u, float v)
+    {
+        if (!IsValid || u < 0f || u >= 1f || v < 0f || v >= 1f) return false;
+        int x = Mathf.FloorToInt(u * width);
+        int y = Mathf.FloorToInt(v * height);
+        return GetPixel(x, y);
+    }
+
     public ProjectionSnapshot Clone()
     {
         return new ProjectionSnapshot
@@ -52,6 +60,53 @@ public struct ProjectionSnapshot
 [CreateAssetMenu(fileName = "NewProjectionMaskData", menuName = "ShadowPuzzle/Projection Mask Data")]
 public class ProjectionMaskData : ScriptableObject
 {
+    private struct ShapeStats
+    {
+        public int activeCount;
+        public int sampledTotal;
+        public Vector2 centroidUV;
+        public int minX, maxX, minY, maxY;
+    }
+
+    private static ShapeStats AnalyzeShape(ProjectionSnapshot snap, int step)
+    {
+        ShapeStats stats = new ShapeStats
+        {
+            minX = snap.width,
+            minY = snap.height,
+            maxX = -1,
+            maxY = -1
+        };
+
+        double sumU = 0.0;
+        double sumV = 0.0;
+
+        for (int y = 0; y < snap.height; y += step)
+        {
+            float v = (y + 0.5f) / snap.height;
+            for (int x = 0; x < snap.width; x += step)
+            {
+                stats.sampledTotal++;
+                if (!snap.GetPixel(x, y)) continue;
+
+                float u = (x + 0.5f) / snap.width;
+                stats.activeCount++;
+                sumU += u;
+                sumV += v;
+
+                if (x < stats.minX) stats.minX = x;
+                if (x > stats.maxX) stats.maxX = x;
+                if (y < stats.minY) stats.minY = y;
+                if (y > stats.maxY) stats.maxY = y;
+            }
+        }
+
+        if (stats.activeCount > 0)
+            stats.centroidUV = new Vector2((float)(sumU / stats.activeCount), (float)(sumV / stats.activeCount));
+
+        return stats;
+    }
+
     [Header("Thông tin")]
     public string dataName = "New Mask";
 
@@ -102,47 +157,106 @@ public class ProjectionMaskData : ScriptableObject
         };
     }
 
-    /// <summary>So khớp với dữ liệu runtime (trả về % từ 0 đến 100 theo IoU).</summary>
-    public float CompareMatchPercent(ProjectionSnapshot other)
-    {
-        if (!HasData || !other.IsValid) return 0f;
 
-        ProjectionSnapshot self = ToSnapshot();
-        int sampleW = Mathf.Min(self.width, other.width);
-        int sampleH = Mathf.Min(self.height, other.height);
+    // ==================== SO KHỚP VỊ TRÍ TUYỆT ĐỐI ====================
+
+    /// <summary>So khớp 2 Snapshot theo đúng vị trí tuyệt đối trên tường (0% -> 100%).</summary>
+    public static float CompareSnapshotsAbsolute(ProjectionSnapshot a, ProjectionSnapshot b)
+    {
+        if (!a.IsValid || !b.IsValid) return 0f;
+
+        int sampleW = Mathf.Min(a.width, b.width);
+        int sampleH = Mathf.Min(a.height, b.height);
         int step = sampleW >= 256 ? 2 : 1;
+        bool sameSize = (a.width == b.width && a.height == b.height);
 
         int intersection = 0;
         int union = 0;
-
-        bool sameSize = (self.width == other.width && self.height == other.height);
 
         for (int y = 0; y < sampleH; y += step)
         {
             float v = (y + 0.5f) / sampleH;
             for (int x = 0; x < sampleW; x += step)
             {
-                bool a = sameSize ? self.GetPixel(x, y) : self.SampleUV((x + 0.5f) / sampleW, v);
-                bool b = sameSize ? other.GetPixel(x, y) : other.SampleUV((x + 0.5f) / sampleW, v);
+                bool pa = sameSize ? a.GetPixel(x, y) : a.SampleUV((x + 0.5f) / sampleW, v);
+                bool pb = sameSize ? b.GetPixel(x, y) : b.SampleUV((x + 0.5f) / sampleW, v);
 
-                if (a && b) intersection++;
-                if (a || b) union++;
+                if (pa && pb) intersection++;
+                if (pa || pb) union++;
             }
         }
 
         return union == 0 ? 0f : (intersection / (float)union) * 100f;
     }
 
-    /// <summary>So khớp với một SO dữ liệu khác (trả về % từ 0 đến 100).</summary>
-    public float CompareMatchPercent(ProjectionMaskData other)
+    public float CompareAbsoluteMatchPercent(ProjectionSnapshot other)
+        => HasData ? CompareSnapshotsAbsolute(ToSnapshot(), other) : 0f;
+
+    public float CompareAbsoluteMatchPercent(ProjectionMaskData other)
+        => (HasData && other != null && other.HasData) ? CompareSnapshotsAbsolute(ToSnapshot(), other.ToSnapshot()) : 0f;
+
+    public bool IsAbsoluteMatched(ProjectionSnapshot other, float requiredPercent)
+        => CompareAbsoluteMatchPercent(other) >= requiredPercent;
+
+    public bool IsAbsoluteMatched(ProjectionMaskData other, float requiredPercent)
+        => CompareAbsoluteMatchPercent(other) >= requiredPercent;
+
+    // ==================== SO KHỚP VỊ TRÍ TƯƠNG ĐỐI ====================
+
+    /// <summary>So khớp 2 Snapshot theo vị trí tương đối (bỏ qua tịnh tiến, vẫn kiểm tra chặt hình dạng + diện tích + góc).</summary>
+    public static float CompareSnapshotsRelative(ProjectionSnapshot a, ProjectionSnapshot b)
     {
-        return other == null ? 0f : CompareMatchPercent(other.ToSnapshot());
+        if (!a.IsValid || !b.IsValid) return 0f;
+
+        int stepA = a.width >= 256 ? 2 : 1;
+        int stepB = b.width >= 256 ? 2 : 1;
+
+        ShapeStats statsA = AnalyzeShape(a, stepA);
+        ShapeStats statsB = AnalyzeShape(b, stepB);
+
+        if (statsA.activeCount == 0 || statsB.activeCount == 0) return 0f;
+
+        Vector2 offsetUV = statsB.centroidUV - statsA.centroidUV;
+
+        int intersection = 0;
+        for (int y = statsA.minY; y <= statsA.maxY; y += stepA)
+        {
+            float vB = (y + 0.5f) / a.height + offsetUV.y;
+            for (int x = statsA.minX; x <= statsA.maxX; x += stepA)
+            {
+                if (!a.GetPixel(x, y)) continue;
+
+                float uB = (x + 0.5f) / a.width + offsetUV.x;
+                if (b.SampleUVStrict(uB, vB))
+                    intersection++;
+            }
+        }
+
+        float areaA = statsA.activeCount / (float)statsA.sampledTotal;
+        float areaB = statsB.activeCount / (float)statsB.sampledTotal;
+        float interArea = intersection / (float)statsA.sampledTotal;
+
+        float unionArea = Mathf.Max(interArea, areaA + areaB - interArea);
+        return unionArea <= 0f ? 0f : Mathf.Clamp01(interArea / unionArea) * 100f;
     }
 
-    /// <summary>Kiểm tra có đạt ngưỡng độ chính xác theo % yêu cầu không (VD: 85f = 85%).</summary>
-    public bool IsMatched(ProjectionSnapshot other, float requiredPercent)
-        => CompareMatchPercent(other) >= requiredPercent;
+    public float CompareRelativeMatchPercent(ProjectionSnapshot other)
+        => HasData ? CompareSnapshotsRelative(ToSnapshot(), other) : 0f;
 
-    public bool IsMatched(ProjectionMaskData other, float requiredPercent)
-        => CompareMatchPercent(other) >= requiredPercent;
+    public float CompareRelativeMatchPercent(ProjectionMaskData other)
+        => (HasData && other != null && other.HasData) ? CompareSnapshotsRelative(ToSnapshot(), other.ToSnapshot()) : 0f;
+
+    public bool IsRelativeMatched(ProjectionSnapshot other, float requiredPercent)
+        => CompareRelativeMatchPercent(other) >= requiredPercent;
+
+    public bool IsRelativeMatched(ProjectionMaskData other, float requiredPercent)
+        => CompareRelativeMatchPercent(other) >= requiredPercent;
+
+    // ==================== HÀM GỌI CHUNG (TÙY CHỌN CHẾ ĐỘ) ====================
+
+    public float CompareMatchPercent(ProjectionSnapshot other, bool relativePosition = true)
+        => relativePosition ? CompareRelativeMatchPercent(other) : CompareAbsoluteMatchPercent(other);
+
+    public bool IsMatched(ProjectionSnapshot other, float requiredPercent, bool relativePosition = true)
+        => CompareMatchPercent(other, relativePosition) >= requiredPercent;
 }
