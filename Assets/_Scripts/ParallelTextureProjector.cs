@@ -32,6 +32,8 @@ public class ParallelTextureProjector : MonoBehaviour
     public Material DepthMaterial { get; private set; }
     public Material ProjectionMaterial { get; private set; }
 
+    public event System.Action OnShadowMapUpdated;
+
     private Camera _shadowCam;
 
     public static bool TryGetShadowCamOwner(Camera cam, out ParallelTextureProjector owner)
@@ -59,6 +61,7 @@ public class ParallelTextureProjector : MonoBehaviour
             UpdateShadowMap();
     }
 
+    [ContextMenu("Update Shadow Map")]
     /// <summary>Gọi thủ công khi updateEveryFrame = false và vật cản vừa di chuyển.</summary>
     public void UpdateShadowMap()
     {
@@ -66,6 +69,7 @@ public class ParallelTextureProjector : MonoBehaviour
         SyncCamera();
         SyncMaterials();
         _shadowCam.Render();
+        OnShadowMapUpdated?.Invoke();
     }
 
     private void EnsureResources()
