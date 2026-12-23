@@ -10,7 +10,7 @@ public enum ProjectionCaptureMode
     LitArea
 }
 
-/// <summary>Gói dữ liệu runtime gọn nhẹ dùng để trao đổi giữa Extractor và hệ thống bên ngoài.</summary>
+/// <summary>Gói dữ liệu bitmap nhị phân (1 bit/pixel) dùng để trao đổi giữa Extractor và bên ngoài.</summary>
 [Serializable]
 public struct ProjectionSnapshot
 {
@@ -23,26 +23,9 @@ public struct ProjectionSnapshot
 
     public bool GetPixel(int x, int y)
     {
-        if (!IsValid) return false;
-        x = Mathf.Clamp(x, 0, width - 1);
-        y = Mathf.Clamp(y, 0, height - 1);
+        if (!IsValid || x < 0 || x >= width || y < 0 || y >= height) return false;
         int idx = y * width + x;
         return (packedBits[idx >> 3] & (1 << (idx & 7))) != 0;
-    }
-
-    public bool SampleUV(float u, float v)
-    {
-        int x = Mathf.Clamp(Mathf.FloorToInt(u * width), 0, width - 1);
-        int y = Mathf.Clamp(Mathf.FloorToInt(v * height), 0, height - 1);
-        return GetPixel(x, y);
-    }
-
-    public bool SampleUVStrict(float u, float v)
-    {
-        if (!IsValid || u < 0f || u >= 1f || v < 0f || v >= 1f) return false;
-        int x = Mathf.FloorToInt(u * width);
-        int y = Mathf.FloorToInt(v * height);
-        return GetPixel(x, y);
     }
 
     public ProjectionSnapshot Clone()
@@ -60,53 +43,6 @@ public struct ProjectionSnapshot
 [CreateAssetMenu(fileName = "NewProjectionMaskData", menuName = "ShadowPuzzle/Projection Mask Data")]
 public class ProjectionMaskData : ScriptableObject
 {
-    private struct ShapeStats
-    {
-        public int activeCount;
-        public int sampledTotal;
-        public Vector2 centroidUV;
-        public int minX, maxX, minY, maxY;
-    }
-
-    private static ShapeStats AnalyzeShape(ProjectionSnapshot snap, int step)
-    {
-        ShapeStats stats = new ShapeStats
-        {
-            minX = snap.width,
-            minY = snap.height,
-            maxX = -1,
-            maxY = -1
-        };
-
-        double sumU = 0.0;
-        double sumV = 0.0;
-
-        for (int y = 0; y < snap.height; y += step)
-        {
-            float v = (y + 0.5f) / snap.height;
-            for (int x = 0; x < snap.width; x += step)
-            {
-                stats.sampledTotal++;
-                if (!snap.GetPixel(x, y)) continue;
-
-                float u = (x + 0.5f) / snap.width;
-                stats.activeCount++;
-                sumU += u;
-                sumV += v;
-
-                if (x < stats.minX) stats.minX = x;
-                if (x > stats.maxX) stats.maxX = x;
-                if (y < stats.minY) stats.minY = y;
-                if (y > stats.maxY) stats.maxY = y;
-            }
-        }
-
-        if (stats.activeCount > 0)
-            stats.centroidUV = new Vector2((float)(sumU / stats.activeCount), (float)(sumV / stats.activeCount));
-
-        return stats;
-    }
-
     [Header("Thông tin")]
     public string dataName = "New Mask";
 
@@ -127,6 +63,8 @@ public class ProjectionMaskData : ScriptableObject
     private byte[] packedBits;
 
     public string LastModifiedTime => lastModifiedTime;
+    public int Width => width;
+    public int Height => height;
     public bool HasData => packedBits != null && width > 0 && height > 0;
 
     /// <summary>Ghi dữ liệu từ Snapshot vào ScriptableObject.</summary>
@@ -157,29 +95,27 @@ public class ProjectionMaskData : ScriptableObject
         };
     }
 
-
     // ==================== SO KHỚP VỊ TRÍ TUYỆT ĐỐI ====================
 
-    /// <summary>So khớp 2 Snapshot theo đúng vị trí tuyệt đối trên tường (0% -> 100%).</summary>
+    /// <summary>So từng bit tại cùng index (x, y) bằng && và || (yêu cầu cùng kích thước bitmap).</summary>
     public static float CompareSnapshotsAbsolute(ProjectionSnapshot a, ProjectionSnapshot b)
     {
         if (!a.IsValid || !b.IsValid) return 0f;
-
-        int sampleW = Mathf.Min(a.width, b.width);
-        int sampleH = Mathf.Min(a.height, b.height);
-        int step = sampleW >= 256 ? 2 : 1;
-        bool sameSize = (a.width == b.width && a.height == b.height);
+        if (a.width != b.width || a.height != b.height)
+        {
+            Debug.LogWarning($"[ProjectionMaskData] Khác kích thước bitmap: ({a.width}x{a.height}) vs ({b.width}x{b.height}).");
+            return 0f;
+        }
 
         int intersection = 0;
         int union = 0;
 
-        for (int y = 0; y < sampleH; y += step)
+        for (int y = 0; y < a.height; y++)
         {
-            float v = (y + 0.5f) / sampleH;
-            for (int x = 0; x < sampleW; x += step)
+            for (int x = 0; x < a.width; x++)
             {
-                bool pa = sameSize ? a.GetPixel(x, y) : a.SampleUV((x + 0.5f) / sampleW, v);
-                bool pb = sameSize ? b.GetPixel(x, y) : b.SampleUV((x + 0.5f) / sampleW, v);
+                bool pa = a.GetPixel(x, y);
+                bool pb = b.GetPixel(x, y);
 
                 if (pa && pb) intersection++;
                 if (pa || pb) union++;
@@ -203,41 +139,67 @@ public class ProjectionMaskData : ScriptableObject
 
     // ==================== SO KHỚP VỊ TRÍ TƯƠNG ĐỐI ====================
 
-    /// <summary>So khớp 2 Snapshot theo vị trí tương đối (bỏ qua tịnh tiến, vẫn kiểm tra chặt hình dạng + diện tích + góc).</summary>
+    /// <summary>Căn tâm theo pixel nguyên (offsetX, offsetY) rồi so từng bit (x, y) bằng && và ||.</summary>
     public static float CompareSnapshotsRelative(ProjectionSnapshot a, ProjectionSnapshot b)
     {
         if (!a.IsValid || !b.IsValid) return 0f;
+        if (a.width != b.width || a.height != b.height)
+        {
+            Debug.LogWarning($"[ProjectionMaskData] Khác kích thước bitmap: ({a.width}x{a.height}) vs ({b.width}x{b.height}).");
+            return 0f;
+        }
 
-        int stepA = a.width >= 256 ? 2 : 1;
-        int stepB = b.width >= 256 ? 2 : 1;
+        int areaA = GetCenterAndArea(a, out int cxA, out int cyA);
+        int areaB = GetCenterAndArea(b, out int cxB, out int cyB);
 
-        ShapeStats statsA = AnalyzeShape(a, stepA);
-        ShapeStats statsB = AnalyzeShape(b, stepB);
+        if (areaA == 0 || areaB == 0) return 0f;
 
-        if (statsA.activeCount == 0 || statsB.activeCount == 0) return 0f;
-
-        Vector2 offsetUV = statsB.centroidUV - statsA.centroidUV;
+        int offsetX = cxB - cxA;
+        int offsetY = cyB - cyA;
 
         int intersection = 0;
-        for (int y = statsA.minY; y <= statsA.maxY; y += stepA)
+        for (int y = 0; y < a.height; y++)
         {
-            float vB = (y + 0.5f) / a.height + offsetUV.y;
-            for (int x = statsA.minX; x <= statsA.maxX; x += stepA)
+            for (int x = 0; x < a.width; x++)
             {
-                if (!a.GetPixel(x, y)) continue;
+                bool pa = a.GetPixel(x, y);
+                bool pb = b.GetPixel(x + offsetX, y + offsetY);
 
-                float uB = (x + 0.5f) / a.width + offsetUV.x;
-                if (b.SampleUVStrict(uB, vB))
-                    intersection++;
+                if (pa && pb) intersection++;
             }
         }
 
-        float areaA = statsA.activeCount / (float)statsA.sampledTotal;
-        float areaB = statsB.activeCount / (float)statsB.sampledTotal;
-        float interArea = intersection / (float)statsA.sampledTotal;
+        int union = areaA + areaB - intersection;
+        return union == 0 ? 0f : (intersection / (float)union) * 100f;
+    }
 
-        float unionArea = Mathf.Max(interArea, areaA + areaB - interArea);
-        return unionArea <= 0f ? 0f : Mathf.Clamp01(interArea / unionArea) * 100f;
+    private static int GetCenterAndArea(ProjectionSnapshot snap, out int centerX, out int centerY)
+    {
+        long sumX = 0;
+        long sumY = 0;
+        int count = 0;
+
+        for (int y = 0; y < snap.height; y++)
+        {
+            for (int x = 0; x < snap.width; x++)
+            {
+                if (!snap.GetPixel(x, y)) continue;
+                sumX += x;
+                sumY += y;
+                count++;
+            }
+        }
+
+        if (count == 0)
+        {
+            centerX = 0;
+            centerY = 0;
+            return 0;
+        }
+
+        centerX = Mathf.RoundToInt(sumX / (float)count);
+        centerY = Mathf.RoundToInt(sumY / (float)count);
+        return count;
     }
 
     public float CompareRelativeMatchPercent(ProjectionSnapshot other)
@@ -252,7 +214,7 @@ public class ProjectionMaskData : ScriptableObject
     public bool IsRelativeMatched(ProjectionMaskData other, float requiredPercent)
         => CompareRelativeMatchPercent(other) >= requiredPercent;
 
-    // ==================== HÀM GỌI CHUNG (TÙY CHỌN CHẾ ĐỘ) ====================
+    // ==================== HÀM GỌI CHUNG ====================
 
     public float CompareMatchPercent(ProjectionSnapshot other, bool relativePosition = true)
         => relativePosition ? CompareRelativeMatchPercent(other) : CompareAbsoluteMatchPercent(other);
