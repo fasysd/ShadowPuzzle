@@ -62,15 +62,53 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4896533545015583168}
+      addedObject: {fileID: 4979044033757998047}
+    - targetCorrespondingSourceObject: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7795315812393752172}
+    - targetCorrespondingSourceObject: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8854500777175816124}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
 --- !u!1 &6427155401620646853 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
   m_PrefabInstance: {fileID: 5944383361284410900}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &4896533545015583168
-BoxCollider:
+--- !u!114 &4979044033757998047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6427155401620646853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _outline: {fileID: -7795315812393752172}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 78f638ef53f78f841a4f5f54e3c9a0c1, type: 2}
+--- !u!114 &-7795315812393752172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6427155401620646853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &8854500777175816124
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -87,6 +125,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.9972566, y: 0.9972566, z: 1}
-  m_Center: {x: 0.0013717115, y: -0.0013717115, z: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5742725444181631164, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
