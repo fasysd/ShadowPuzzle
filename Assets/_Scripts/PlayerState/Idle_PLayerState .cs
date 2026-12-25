@@ -19,7 +19,6 @@ public class Idle_PLayerState : IPlayerState
         {
             Vector2 deltaPosScreenPointer = Mouse.current.delta.ReadValue();
             ctx.MainCamera.RotateAroundTarget(deltaPosScreenPointer.normalized, 120 * Time.fixedDeltaTime);
-            return;
         }
 
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
