@@ -68,7 +68,7 @@ PrefabInstance:
       addedObject: {fileID: -7234410290588304922}
     - targetCorrespondingSourceObject: {fileID: -1328162987050321052, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -1843430151205745966}
+      addedObject: {fileID: -7412771907481321224}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
 --- !u!1 &4924105250784222121 stripped
 GameObject:
@@ -87,6 +87,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: 0, y: 0, z: 0}
+  _puzzleBlockManager: {fileID: 0}
+  _isStartBlock: 0
   _outline: {fileID: -7234410290588304922}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 78f638ef53f78f841a4f5f54e3c9a0c1, type: 2}
 --- !u!114 &-7234410290588304922
@@ -107,8 +111,8 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &-1843430151205745966
-MeshCollider:
+--- !u!65 &-7412771907481321224
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -125,7 +129,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -8424961857699401548, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}

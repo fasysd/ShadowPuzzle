@@ -80,14 +80,16 @@ public class EditingBlock_PLayerState : IPlayerState
             {
                 ctx.CommandHandleController.Execute(
                     new RotateBlock_Command(
-                        ctx.EditBlock,
+                        ctx.PuzzleBlockManager,
+                        ctx.EditBlock.GridPos,
                         isFront ? BlockRotateDirection.UpX : BlockRotateDirection.DownX));
             }
             else
             {
                 ctx.CommandHandleController.Execute(
                     new RotateBlock_Command(
-                        ctx.EditBlock,
+                        ctx.PuzzleBlockManager,
+                        ctx.EditBlock.GridPos,
                         isFront ? BlockRotateDirection.UpZ : BlockRotateDirection.DownZ));
             }
             return;
@@ -99,14 +101,16 @@ public class EditingBlock_PLayerState : IPlayerState
             {
                 ctx.CommandHandleController.Execute(
                     new RotateBlock_Command(
-                        ctx.EditBlock,
+                        ctx.PuzzleBlockManager,
+                        ctx.EditBlock.GridPos,
                         isFront ? BlockRotateDirection.DownX : BlockRotateDirection.UpX));
             }
             else
             {
                 ctx.CommandHandleController.Execute(
                     new RotateBlock_Command(
-                        ctx.EditBlock,
+                        ctx.PuzzleBlockManager,
+                        ctx.EditBlock.GridPos,
                         isFront ? BlockRotateDirection.DownZ : BlockRotateDirection.UpZ));
             }
             return;
@@ -116,7 +120,8 @@ public class EditingBlock_PLayerState : IPlayerState
         {
             ctx.CommandHandleController.Execute(
                 new RotateBlock_Command(
-                    ctx.EditBlock,
+                    ctx.PuzzleBlockManager,
+                        ctx.EditBlock.GridPos,
                     BlockRotateDirection.Left));
             return;
         }
@@ -125,13 +130,18 @@ public class EditingBlock_PLayerState : IPlayerState
         {
             ctx.CommandHandleController.Execute(
                 new RotateBlock_Command(
-                    ctx.EditBlock,
+                    ctx.PuzzleBlockManager,
+                    ctx.EditBlock.GridPos,
                     BlockRotateDirection.Right));
             return;
         }
 
         if (Keyboard.current.backspaceKey.wasReleasedThisFrame)
         {
+            ctx.CommandHandleController.Execute(
+                new RecallBlock_Command(
+                    ctx.PuzzleBlockManager,
+                    ctx.EditBlock.GridPos));
             ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
             return;
         }

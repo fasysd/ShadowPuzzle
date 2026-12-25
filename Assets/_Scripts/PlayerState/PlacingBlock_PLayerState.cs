@@ -5,9 +5,9 @@ public class PlacingBlock_PLayerState : IPlayerState
 {
     public void Enter(PlayerContext ctx)
     {
-        if (ctx.PlaceBlock != null)
+        if (ctx.PlaceBlockID != -1)
         {
-            Debug.Log("Đang đặt Block: " + ctx.PlaceBlock);
+            Debug.Log("Đang đặt Block: " + ctx.PlaceBlockID);
         }
         else
         {
@@ -17,9 +17,9 @@ public class PlacingBlock_PLayerState : IPlayerState
 
     public void Exit(PlayerContext ctx)
     {
-        if (ctx.PlaceBlock != null)
+        if (ctx.PlaceBlockID != -1)
         {
-            Debug.Log("Kết thúc đặt Block: " + ctx.PlaceBlock);
+            Debug.Log("Kết thúc đặt Block: " + ctx.PlaceBlockID);
             ctx.RemovePlaceBlock();
         }
         else
@@ -51,11 +51,13 @@ public class PlacingBlock_PLayerState : IPlayerState
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
-            var block = ctx.PlaceBlock;
-            ctx.SetEditBlock(block);
-            Debug.Log("Đã đặt Block: " + ctx.EditBlock.name);
-            ctx.StateMachine.ChangeState(ctx.StateMachine.EditingBlock_PLayerState);
-            return;
+            var block = PuzzleBlockController.RaycastFacePuzzleBlockControler(Mouse.current.position.ReadValue(), out BlockFace localFace);
+            if (block != null)
+            {
+                ctx.CommandHandleController.Execute(new PlaceBlock_Command(ctx.PuzzleBlockManager, block.GridPos, localFace, ctx.PlaceBlockID));
+                ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
+                return;
+            }
         }
 
         //Chọn khối khác
@@ -65,6 +67,32 @@ public class PlacingBlock_PLayerState : IPlayerState
             Debug.Log("Thoát đặt Block, trở về Idle");
             ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
             return;
+        }
+
+        if(Keyboard.current.digit1Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(0);
+            Debug.Log(ctx.PlaceBlockID);
+        }
+        if (Keyboard.current.digit2Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(1);
+            Debug.Log(ctx.PlaceBlockID);
+        }
+        if (Keyboard.current.digit3Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(2);
+            Debug.Log(ctx.PlaceBlockID);
+        }
+        if (Keyboard.current.digit4Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(3);
+            Debug.Log(ctx.PlaceBlockID);
+        }
+        if (Keyboard.current.digit5Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(4);
+            Debug.Log(ctx.PlaceBlockID);
         }
     }
 

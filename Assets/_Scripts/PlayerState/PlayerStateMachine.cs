@@ -14,24 +14,26 @@ public sealed class PlayerContext
     public PlayerStateMachine StateMachine { get; }
     public CameraController MainCamera { get; }
     public CommandHandleController CommandHandleController { get; }
-    public PuzzleBlockController PlaceBlock { get; private set; }
+    public PuzzleBlockManager PuzzleBlockManager { get; }
+    public int PlaceBlockID { get; private set; }
     public PuzzleBlockController EditBlock { get; private set; }
 
-    public PlayerContext(PlayerStateMachine sm, CameraController camera, CommandHandleController commandHandleController)
+    public PlayerContext(PlayerStateMachine sm, CameraController camera, CommandHandleController commandHandleController, PuzzleBlockManager puzzleBlockManager)
     {
         StateMachine = sm;
         MainCamera = camera;
         CommandHandleController = commandHandleController;
+        PuzzleBlockManager = puzzleBlockManager;
     }
 
-    public void SetPlaceBlock(PuzzleBlockController block)
+    public void SetPlaceBlock(int block)
     {
-        PlaceBlock = block;
+        PlaceBlockID = block;
     }
 
     public void RemovePlaceBlock()
     {
-        PlaceBlock = null;
+        PlaceBlockID = -1;
     }
 
     public void SetEditBlock(PuzzleBlockController block)
@@ -50,6 +52,7 @@ public class PlayerStateMachine: MonoBehaviour
     [SerializeField, ReadOnly] private string _currentStateName;
     [SerializeField] private CameraController _cameraController;
     [SerializeField] private CommandHandleController _commandHandleController;
+    [SerializeField] private PuzzleBlockManager _puzzleBlockManager;
 
     public IPlayerState CurrentState { get; private set; }
 
@@ -60,10 +63,9 @@ public class PlayerStateMachine: MonoBehaviour
     public PlacingBlock_PLayerState PlacingBlock_PLayerState { get; private set; }
     public EditingBlock_PLayerState EditingBlock_PLayerState{ get; private set; }
 
-
     private void Awake()
     {
-        _playerContext = new PlayerContext(this, _cameraController, _commandHandleController);
+        _playerContext = new PlayerContext(this, _cameraController, _commandHandleController, _puzzleBlockManager);
 
         this.Idle_PLayerState = new();
         this.PlacingBlock_PLayerState = new();

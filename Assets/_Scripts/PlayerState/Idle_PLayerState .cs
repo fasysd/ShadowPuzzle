@@ -44,13 +44,37 @@ public class Idle_PLayerState : IPlayerState
                 ctx.StateMachine.ChangeState(ctx.StateMachine.EditingBlock_PLayerState);
                 return;
             }
-            else
-            {
-                //ctx.SetPlaceBlock(new PuzzleBlockController());
-                //Debug.Log("Chọn đặt Block " + ctx.PlaceBlock + " để đặt!!!");
-                //ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
-                //return;
-            }
+        }
+
+        if (Keyboard.current.digit1Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(0);
+            Debug.Log(ctx.PlaceBlockID);
+            ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
+        }
+        if (Keyboard.current.digit2Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(1);
+            Debug.Log(ctx.PlaceBlockID);
+            ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
+        }
+        if (Keyboard.current.digit3Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(2);
+            Debug.Log(ctx.PlaceBlockID);
+            ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
+        }
+        if (Keyboard.current.digit4Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(3);
+            Debug.Log(ctx.PlaceBlockID);
+            ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
+        }
+        if (Keyboard.current.digit5Key.wasReleasedThisFrame)
+        {
+            ctx.SetPlaceBlock(4);
+            Debug.Log(ctx.PlaceBlockID);
+            ctx.StateMachine.ChangeState(ctx.StateMachine.PlacingBlock_PLayerState);
         }
 
         if (Keyboard.current.escapeKey.wasReleasedThisFrame)

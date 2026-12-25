@@ -1,12 +1,15 @@
+using UnityEngine;
 using UnityEngine.UIElements;
 
 public class RotateBlock_Command : Command
 {
-    private PuzzleBlockController _puzzleBlock;
+    private PuzzleBlockManager _puzzleBlockManager;
+    private Vector3Int _puzzleBlockGridPos;
     private BlockRotateDirection _rotateDirection;
-    public RotateBlock_Command(PuzzleBlockController puzzleBlock, BlockRotateDirection rotateDirection)
+    public RotateBlock_Command(PuzzleBlockManager puzzleBlockManager, Vector3Int puzzleBlockGridPos, BlockRotateDirection rotateDirection)
     {
-        _puzzleBlock = puzzleBlock;
+        _puzzleBlockManager = puzzleBlockManager;
+        _puzzleBlockGridPos = puzzleBlockGridPos;
         _rotateDirection = rotateDirection;
     }
 
@@ -14,17 +17,19 @@ public class RotateBlock_Command : Command
 
     public override bool TryExecute()
     {
-        if (!_puzzleBlock.CanAction)
+        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockGridPos);
+        if (!block.CanAction)
             return false;
 
-        _puzzleBlock.RotateBlock(_rotateDirection);
+        block.RotateBlock(_rotateDirection);
         return true;
 
     }
 
     public override bool TryUndo()
     {
-        if (!_puzzleBlock.CanAction)
+        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockGridPos);
+        if (!block.CanAction)
             return false;
 
         BlockRotateDirection inverseRotateDirection;
@@ -58,7 +63,7 @@ public class RotateBlock_Command : Command
                 inverseRotateDirection = BlockRotateDirection.None;
                 break;
         }
-        _puzzleBlock.RotateBlock(inverseRotateDirection);
+        block.RotateBlock(inverseRotateDirection);
         return true;
     }
 }
