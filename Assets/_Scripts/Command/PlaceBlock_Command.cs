@@ -36,6 +36,9 @@ public class PlaceBlock_Command: Command
     }
     public override bool TryUndo()
     {
-        return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_placeBlockGridPos);
+        if (_puzzleBlockManager.GetPuzzleBlockWithGridPos(_placeBlockGridPos).IsStable)
+            return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_placeBlockGridPos);
+        else
+            return false;
     }
 }

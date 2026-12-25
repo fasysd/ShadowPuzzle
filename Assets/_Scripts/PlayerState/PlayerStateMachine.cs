@@ -5,7 +5,6 @@ public interface IPlayerState
 {
     void Enter(PlayerContext ctx);
     void HandleInput(PlayerContext ctx);
-    void Tick(PlayerContext ctx);
     void Exit(PlayerContext ctx);
 }
 
@@ -91,6 +90,5 @@ public class PlayerStateMachine: MonoBehaviour
             return;
 
         CurrentState.HandleInput(_playerContext);
-        CurrentState.Tick(_playerContext);
     }
 }

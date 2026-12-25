@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static Unity.Collections.AllocatorManager;
 
@@ -17,12 +18,13 @@ public class PuzzleBlockSlot
         return GameObject.Instantiate(_puzzleBlockPrefab);
     }
 
-    public void Get()
+    public bool TryGet()
     {
         if (_quantity <= 0)
-            return;
+            return false;
 
-        _quantity--;
+        _quantity = _quantity - 1;
+        return true;
     }
 
     public void Return()
@@ -79,34 +81,17 @@ public class PuzzleBlockManager : MonoBehaviour
             Debug.LogWarning("Block nguồn không tồn tại");
             return null;
         }
+        Vector3Int newGridPos = _gridPuzzleBlock[sourceBlockGridPos].GridPos + PuzzleBlockController.GetFaceDirectionInt(_gridPuzzleBlock[sourceBlockGridPos].GetWorldFace(souceFace));
 
-        Vector3Int newGridPos = _gridPuzzleBlock[sourceBlockGridPos].GridPos + PuzzleBlockController.GetFaceDirectionInt(souceFace);
-        if (!IsInsideGrid(newGridPos))
-        {
-            Debug.LogWarning("Vượt quá phạm vi đặt khối!!!");
-            return null;
-        }
+        return PlaceBlockWithGridPos(id, newGridPos);
+    }
 
-        if(id < 0 || id >= _inventory.Count)
-        {
-            Debug.LogWarning("Khối không tồn tại!!!");
-            return null;
-        }
-
-        var newBlock = _inventory[id].InitializePrefab();
-        if (newBlock != null)
-        {
-            newBlock.Initialize(id, this, newGridPos);
-
-            _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
-
-            return newBlock;
-        }
-        else
-        {
-            Debug.LogWarning("Block không còn hoặc không tồn tại!!!");
-            return null;
-        }
+    public PuzzleBlockController PlaceBlockWithBlockData(PuzzleBlockData blockData)
+    {
+        var resultBlock = PlaceBlockWithGridPos(blockData.BlockID, blockData.GridPos);
+        if (resultBlock != null)
+            resultBlock.transform.rotation = blockData.Rotation;
+        return resultBlock;
     }
 
     public PuzzleBlockController PlaceBlockWithGridPos(int id, Vector3Int gridPos)
@@ -123,13 +108,24 @@ public class PuzzleBlockManager : MonoBehaviour
             return null;
         }
 
-        var newBlock = _inventory[id].InitializePrefab();
-        if (newBlock != null)
+        if (!IsInsideGrid(gridPos))
         {
-            newBlock.Initialize(id, this, gridPos);
-            _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
+            Debug.LogWarning("Vượt quá phạm vi đặt khối!!!");
+            return null;
+        }
 
-            return newBlock;
+        if (_inventory[id].TryGet())
+        {
+            var newBlock = _inventory[id].InitializePrefab();
+            if (newBlock != null)
+            {
+                newBlock.Initialize(id, this, gridPos);
+                _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
+                newBlock.PlaceBlock();
+
+                return newBlock;
+            }
+            return null;
         }
         else
         {
@@ -147,7 +143,7 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         var block = _gridPuzzleBlock[gridPos];
-        if(block.IsStartBlock)
+        if (block.IsStartBlock)
         {
             Debug.LogWarning("Không thể thu hồi Khối khởi đầu!!!");
             return false;
@@ -155,9 +151,124 @@ public class PuzzleBlockManager : MonoBehaviour
 
         _inventory[block.BlockID].Return();
         _gridPuzzleBlock.Remove(gridPos);
-        Destroy(block.gameObject);
+        block.RecallBlock();
+
+        Queue<Vector3Int> queueBlock = new Queue<Vector3Int>();
+        HashSet<Vector3Int> checkedBlock = new HashSet<Vector3Int>();
+        foreach (var item in _startBlock)
+        {
+            queueBlock.Enqueue(item.GridPos);
+            checkedBlock.Add(item.GridPos);
+        }
+        while (queueBlock.Count > 0)
+        {
+            PuzzleBlockController checkBlock = _gridPuzzleBlock[queueBlock.Dequeue()];
+            List<Vector3Int> neighbor = new List<Vector3Int>() {
+                checkBlock.GridPos + Vector3Int.forward,
+                checkBlock.GridPos + Vector3Int.back,
+                checkBlock.GridPos + Vector3Int.up,
+                checkBlock.GridPos + Vector3Int.down,
+                checkBlock.GridPos + Vector3Int.left,
+                checkBlock.GridPos + Vector3Int.right,
+            };
+            foreach (var item in neighbor)
+            {
+                if (_gridPuzzleBlock.ContainsKey(item) && !checkedBlock.Contains(item))
+                {
+                    queueBlock.Enqueue(item);
+                    checkedBlock.Add(item);
+                }
+            }
+        }
+
+        List<PuzzleBlockController> deletingBlock = new();
+        foreach (var itemKey in _gridPuzzleBlock.Keys)
+        {
+            if (!checkedBlock.Contains(itemKey))
+            {
+                deletingBlock.Add(_gridPuzzleBlock[itemKey]);
+            }
+        }
+        foreach (var item in deletingBlock)
+        {
+            _inventory[item.BlockID].Return();
+            _gridPuzzleBlock.Remove(item.GridPos);
+            item.RecallBlock();
+        }
         return true;
     }
+
+    public bool TryRecallPuzzleBlockWithGridPos(Vector3Int gridPos, out List<PuzzleBlockData> deletedBlockDataList)
+    {
+        deletedBlockDataList = null;
+        if (!_gridPuzzleBlock.ContainsKey(gridPos))
+        {
+            Debug.LogWarning("Block không tồn tại");
+            return false;
+        }
+
+        var block = _gridPuzzleBlock[gridPos];
+        if(block.IsStartBlock)
+        {
+            Debug.LogWarning("Không thể thu hồi Khối khởi đầu!!!");
+            return false;
+        }
+
+        deletedBlockDataList = new();
+        PuzzleBlockData oldBlockData = block.GetData();
+
+        _inventory[block.BlockID].Return();
+        _gridPuzzleBlock.Remove(gridPos);
+        block.RecallBlock();
+
+        Queue<Vector3Int> queueBlock = new Queue<Vector3Int>();
+        HashSet<Vector3Int> checkedBlock = new HashSet<Vector3Int>();
+        foreach (var item in _startBlock)
+        {
+            queueBlock.Enqueue(item.GridPos);
+            checkedBlock.Add(item.GridPos);
+        }
+        while (queueBlock.Count > 0)
+        {
+            PuzzleBlockController checkBlock = _gridPuzzleBlock[queueBlock.Dequeue()];
+            List<Vector3Int> neighbor = new List<Vector3Int>() { 
+                checkBlock.GridPos + Vector3Int.forward,
+                checkBlock.GridPos + Vector3Int.back,
+                checkBlock.GridPos + Vector3Int.up,
+                checkBlock.GridPos + Vector3Int.down,
+                checkBlock.GridPos + Vector3Int.left,
+                checkBlock.GridPos + Vector3Int.right,
+            };
+            foreach (var item in neighbor)
+            {
+                if(_gridPuzzleBlock.ContainsKey(item) && !checkedBlock.Contains(item))
+                {
+                    queueBlock.Enqueue(item);
+                    checkedBlock.Add(item);
+                }
+            }
+        }
+        foreach (var itemKey in _gridPuzzleBlock.Keys)
+        {
+            if (!checkedBlock.Contains(itemKey))
+            {
+                deletedBlockDataList.Add(_gridPuzzleBlock[itemKey].GetData());
+            }
+        }
+        foreach (var item in deletedBlockDataList)
+        {
+            var deleteBlock = _gridPuzzleBlock[item.GridPos];
+            _inventory[deleteBlock.BlockID].Return();
+            _gridPuzzleBlock.Remove(deleteBlock.GridPos);
+            deleteBlock.RecallBlock();
+        }
+        deletedBlockDataList.Add(oldBlockData);
+
+        return true;
+    }
+
+
+
     private bool IsInsideGrid(Vector3Int gridPos)
     {
         return gridPos.x >= _minPos.x &&

@@ -67,11 +67,6 @@ public class EditingBlock_PLayerState : IPlayerState
                     return;
                 }
             }
-            //else
-            //{
-            //    ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
-            //    return;
-            //}
         }
 
         if (Keyboard.current.wKey.wasReleasedThisFrame)
@@ -141,20 +136,16 @@ public class EditingBlock_PLayerState : IPlayerState
             ctx.CommandHandleController.Execute(
                 new RecallBlock_Command(
                     ctx.PuzzleBlockManager,
-                    ctx.EditBlock.GridPos));
+                    ctx.EditBlock.GetData()));
             ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
             return;
         }
 
-        if (Keyboard.current.escapeKey.wasReleasedThisFrame)
+        if (Keyboard.current.escapeKey.wasReleasedThisFrame || ctx.EditBlock == null)
         {
             ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
             return;
         }
-    }
-
-    public void Tick(PlayerContext ctx)
-    {
     }
 
     public bool IsCameraFacingOXY(Transform block, Transform camera, out bool isFront)

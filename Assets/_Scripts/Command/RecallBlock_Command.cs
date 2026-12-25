@@ -1,39 +1,36 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RecallBlock_Command : Command
 {
     private PuzzleBlockManager _puzzleBlockManager;
-    private Vector3Int _gridPos;
+    private PuzzleBlockData _puzzleBlockData;
 
-    private int _idBlock;
-    private Quaternion _rotation;
+    private List<PuzzleBlockData> _deletedBlockDataList;
 
-    public RecallBlock_Command( PuzzleBlockManager puzzleBlockManager, Vector3Int gridPos)
+    public RecallBlock_Command( PuzzleBlockManager puzzleBlockManager, PuzzleBlockData block)
     {
         _puzzleBlockManager = puzzleBlockManager;
-        _gridPos = gridPos;
-        _idBlock = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos).BlockID;
-        _rotation = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos).transform.rotation;
+        _puzzleBlockData = block;
     }
 
     public override bool TryExecute()
     {
-        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos);
-        if(block.CanAction)
+        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockData.GridPos);
+        if(block.IsStable)
         {
-            return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_gridPos);
+            return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_puzzleBlockData.GridPos, out _deletedBlockDataList);
         }
         else
             return false;
     }
     public override bool TryUndo()
     {
-        var result = _puzzleBlockManager.PlaceBlockWithGridPos(_idBlock, _gridPos);
-        if (result)
+        foreach (var item in _deletedBlockDataList)
         {
-            var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos);
-            block.transform.rotation = _rotation;
+            _puzzleBlockManager.PlaceBlockWithBlockData(item);
         }
-        return result;
+
+        return true;
     }
 }

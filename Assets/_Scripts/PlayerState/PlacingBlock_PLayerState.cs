@@ -95,8 +95,4 @@ public class PlacingBlock_PLayerState : IPlayerState
             Debug.Log(ctx.PlaceBlockID);
         }
     }
-
-    public void Tick(PlayerContext ctx)
-    {
-    }
 }

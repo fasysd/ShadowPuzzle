@@ -26,6 +26,20 @@ public enum BlockRotateDirection
     None
 }
 
+public struct PuzzleBlockData
+{
+    public int BlockID { get; }
+    public Vector3Int GridPos { get; }
+    public Quaternion Rotation { get; }
+
+    public PuzzleBlockData(int blockID, Vector3Int gridPos, Quaternion rotation)
+    {
+        BlockID = blockID;
+        GridPos = gridPos;
+        Rotation = rotation;
+    }
+}
+
 public class PuzzleBlockController : MonoBehaviour
 {
     #region Static API
@@ -131,33 +145,19 @@ public class PuzzleBlockController : MonoBehaviour
     [SerializeField] private VoidEventChannelSO _onAnyPuzzleBlockChangeState;
 
     public PuzzleBlockManager PuzzleBlockManager => _puzzleBlockManager;
-    public bool CanAction => _isRotating == false;
+    public bool IsStable => _isActing == false;
     public bool IsStartBlock => _isStartBlock;
     public int BlockID => _blockID;
     public Vector3Int GridPos => _gridPos;
 
     private bool _isInitialized;
-    private bool _isRotating;
-    private Coroutine _rotatingCoroutine;
+    private bool _isActing;
 
     private void Awake()
     {
         _outline.enabled = false;
         if(_isStartBlock)
             _isInitialized = true;
-    }
-
-    private void OnEnable()
-    {
-        _onAnyPuzzleBlockChangeState.RaiseEvent();
-    }
-
-    private void OnDisable()
-    {
-        _onAnyPuzzleBlockChangeState.RaiseEvent();
-        if(_rotatingCoroutine != null)
-            StopCoroutine(_rotatingCoroutine);
-        
     }
 
     private void OnDestroy()
@@ -176,11 +176,17 @@ public class PuzzleBlockController : MonoBehaviour
         _gridPos = gridPos;
         this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * puzzleBlockManager.CellSize;
         _onAnyPuzzleBlockChangeState.RaiseEvent();
+        this.transform.localScale = Vector3.zero;
     }
 
     public void SetEditing(bool enable)
     {
         _outline.enabled = enable;
+    }
+
+    public PuzzleBlockData GetData()
+    {
+        return new PuzzleBlockData(_blockID, _gridPos, transform.rotation);
     }
 
     public BlockFace GetHitLocalFace(RaycastHit hit)
@@ -203,6 +209,15 @@ public class PuzzleBlockController : MonoBehaviour
         return result;
     }
 
+    public BlockFace GetWorldFace(BlockFace localFace)
+    {
+        Vector3 worldDirection = transform.TransformDirection(
+            GetFaceDirection(localFace)
+        );
+
+        return GetFaceFromDirection(worldDirection);
+    }
+
     private void CheckFace(
         Vector3 normal,
         Vector3 faceDirection,
@@ -219,9 +234,51 @@ public class PuzzleBlockController : MonoBehaviour
         }
     }
 
+    public void PlaceBlock()
+    {
+        if (_isActing)
+            return;
+
+        StartCoroutine(PlayScaling(0, 1));
+    }
+
+    public void RecallBlock()
+    {
+        if (_isActing)
+            return;
+
+        this.GetComponent<Collider>().enabled = false;
+        StartCoroutine(PlayScaling(1, 0));
+        Destroy(this.gameObject, 0.25f);
+    }
+
+    private IEnumerator PlayScaling(float from, float to)
+    {
+        _isActing = true;
+
+        float elapsed = 0f;
+        float rotateDuration = 0.25f;
+
+        while (elapsed < rotateDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / rotateDuration);
+
+            transform.localScale = Vector3.one * Mathf.MoveTowards(from, to, t);
+            _onAnyPuzzleBlockChangeState.RaiseEvent();
+
+            yield return null;
+        }
+
+        transform.localScale = Vector3.one;
+
+        _isActing = false;
+    }
+
     public void RotateBlock(BlockRotateDirection direction)
     {
-        if (_isRotating)
+        if (_isActing)
             return;
 
         Vector3 axis;
@@ -267,16 +324,16 @@ public class PuzzleBlockController : MonoBehaviour
 
         Quaternion targetRotation = deltaRotation * transform.rotation;
 
-        _rotatingCoroutine = StartCoroutine(PlayRotate(targetRotation));
+        StartCoroutine(PlayRotate(targetRotation));
     }
 
     private IEnumerator PlayRotate(Quaternion to)
     {
-        _isRotating = true;
+        _isActing = true;
 
         Quaternion from = transform.rotation;
         float elapsed = 0f;
-        float rotateDuration = 0.5f;
+        float rotateDuration = 0.25f;
 
         while (elapsed < rotateDuration)
         {
@@ -292,6 +349,8 @@ public class PuzzleBlockController : MonoBehaviour
 
         transform.rotation = to;
 
-        _isRotating = false;
+        _isActing = false;
     }
+
+    
 }

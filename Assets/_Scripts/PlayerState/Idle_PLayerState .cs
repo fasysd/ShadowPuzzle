@@ -82,8 +82,4 @@ public class Idle_PLayerState : IPlayerState
             Debug.Log("Thoát màn");
         }
     }
-
-    public void Tick(PlayerContext ctx)
-    {
-    }
 }

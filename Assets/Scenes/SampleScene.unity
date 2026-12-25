@@ -270,8 +270,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   targetPosition: {x: 0, y: 0, z: 0}
-  minVerticalAngle: -89
-  maxVerticalAngle: 89
+  minVerticalAngle: -80
+  maxVerticalAngle: 80
 --- !u!1001 &779801553
 PrefabInstance:
   m_ObjectHideFlags: 0
