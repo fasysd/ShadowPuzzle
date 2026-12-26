@@ -29,6 +29,7 @@
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "SeeThroughCommon.hlsl"
 
             TEXTURE2D(_SourceTex);
             SAMPLER(sampler_SourceTex);
@@ -69,6 +70,8 @@
 
             half4 frag(Varyings IN) : SV_Target
             {
+                ApplySeeThroughClip(IN.posWS, IN.positionCS, 1.0);
+
                 // Chỉ chiếu lên mặt hướng về phía nguồn sáng
                 float ndotl = dot(normalize(IN.normalWS), -_ProjForward);
                 if (ndotl <= 0.001) discard;

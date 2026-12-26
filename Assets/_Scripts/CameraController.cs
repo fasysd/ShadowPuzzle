@@ -6,6 +6,8 @@ public class CameraController : MonoBehaviour
     [Header("Orbit Target")]
     [SerializeField] private Vector3 targetPosition;
 
+    public Vector3 TargetPosition => targetPosition;
+
     [SerializeField, Range(0f, -89f)] private float minVerticalAngle = -45f;
     [SerializeField, Range(0f, 89f)] private float maxVerticalAngle = 45f;
 
