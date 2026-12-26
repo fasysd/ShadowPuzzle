@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.Search;
 using UnityEngine;
+using UnityEngine.Pool;
 
 [Serializable]
 public class PuzzleBlockSlot
@@ -33,11 +36,21 @@ public class PuzzleBlockSlot
 
 public class PuzzleBlockManager : MonoBehaviour
 {
+    private static List<Vector3Int> _Neighbor = new List<Vector3Int>() {
+        Vector3Int.forward,
+        Vector3Int.back,
+        Vector3Int.up,
+        Vector3Int.down,
+        Vector3Int.left,
+        Vector3Int.right,
+    };
+
     [SerializeField] private List<PuzzleBlockSlot> _inventory;
     [SerializeField] private Vector3Int _minPos;
     [SerializeField] private Vector3Int _maxPos;
     [SerializeField] private float _cellSize;
     [SerializeField] private List<PuzzleBlockController> _startBlock;
+    [SerializeField] private PlaceableBlockHitBox _placeableBlockHitBoxPrefab;
 
     public Vector3Int MinPos => _minPos;
     public Vector3Int MaxPos => _maxPos;
@@ -48,6 +61,9 @@ public class PuzzleBlockManager : MonoBehaviour
     private List<PuzzleBlockController> _previewBlock = new();
     private bool _isPreviewingBlock = false;
     private PuzzleBlockController _blockPreviewing;
+
+    private HashSet<Vector3Int> _activePlaceableBlockHitBox = new();
+    private List<PlaceableBlockHitBox> _placeableBlockHitBoxPool = new();
 
     private void Awake()
     {
@@ -60,10 +76,15 @@ public class PuzzleBlockManager : MonoBehaviour
 
         foreach (var item in _startBlock)
         {
-            if(!_gridPuzzleBlock.TryAdd(item.GridPos, item))
+            if (!_gridPuzzleBlock.TryAdd(item.GridPos, item))
             {
                 Debug.LogWarning("Trùng grid pos!!!");
             }
+        }
+
+        foreach (var item in _startBlock)
+        {
+            SpawnPlaceableBlockHitBox(item);
         }
     }
 
@@ -84,14 +105,13 @@ public class PuzzleBlockManager : MonoBehaviour
         return _gridPuzzleBlock[gridPos];
     }
 
-    public void PreviewBlockWithSourceBlockAndFace(int id, Vector3Int sourceBlockGridPos, BlockFace souceFace)
+    public void PreviewBlock(int id, Vector3Int gridPos)
     {
-        if (!_gridPuzzleBlock.ContainsKey(sourceBlockGridPos))
+        if (_gridPuzzleBlock.ContainsKey(gridPos))
         {
-            Debug.LogWarning("Block nguồn không tồn tại");
+            Debug.LogWarning("Block đã tồn tại");
             return;
         }
-        Vector3Int newGridPos = _gridPuzzleBlock[sourceBlockGridPos].GridPos + PuzzleBlockController.GetFaceDirectionInt(_gridPuzzleBlock[sourceBlockGridPos].GetWorldFace(souceFace));
 
         if (id < 0 || id >= _inventory.Count)
         {
@@ -99,7 +119,7 @@ public class PuzzleBlockManager : MonoBehaviour
             return;
         }
 
-        if (!IsInsideGrid(newGridPos))
+        if (!IsInsideGrid(gridPos))
         {
             Debug.LogWarning("Vượt quá phạm vi đặt khối!!!");
             return;
@@ -109,40 +129,28 @@ public class PuzzleBlockManager : MonoBehaviour
         {
             _blockPreviewing = _previewBlock[id];
             _blockPreviewing.gameObject.SetActive(true);
-            _blockPreviewing.PreviewBlock(newGridPos);
+            _blockPreviewing.PreviewBlock(gridPos);
         }
-        else if(_blockPreviewing.BlockID != id)
+        else if (_blockPreviewing.BlockID != id)
         {
             _blockPreviewing.gameObject.SetActive(false);
             _blockPreviewing = _previewBlock[id];
             _blockPreviewing.gameObject.SetActive(true);
-            _blockPreviewing.PreviewBlock(newGridPos);
+            _blockPreviewing.PreviewBlock(gridPos);
         }
-        else if (_blockPreviewing.GridPos != newGridPos)
+        else if (_blockPreviewing.GridPos != gridPos)
         {
-            _blockPreviewing.PreviewBlock(newGridPos);
+            _blockPreviewing.PreviewBlock(gridPos);
         }
     }
 
     public void StopPreviewingBlock()
     {
-        if(_blockPreviewing != null)
+        if (_blockPreviewing != null)
         {
             _blockPreviewing.gameObject.SetActive(false);
             _blockPreviewing = null;
         }
-    }
-
-    public PuzzleBlockController PlaceBlockWithSourceBlockAndFace(int id, Vector3Int sourceBlockGridPos, BlockFace souceFace)
-    {
-        if (!_gridPuzzleBlock.ContainsKey(sourceBlockGridPos))
-        {
-            Debug.LogWarning("Block nguồn không tồn tại");
-            return null;
-        }
-        Vector3Int newGridPos = _gridPuzzleBlock[sourceBlockGridPos].GridPos + PuzzleBlockController.GetFaceDirectionInt(_gridPuzzleBlock[sourceBlockGridPos].GetWorldFace(souceFace));
-
-        return PlaceBlockWithGridPos(id, newGridPos);
     }
 
     public PuzzleBlockController PlaceBlockWithBlockData(PuzzleBlockData blockData)
@@ -181,6 +189,8 @@ public class PuzzleBlockManager : MonoBehaviour
                 newBlock.Initialize(id, this, gridPos);
                 _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
                 newBlock.PlaceBlock();
+                RecallPlaceableBlockHitBox(newBlock.GridPos);
+                SpawnPlaceableBlockHitBox(newBlock);
 
                 return newBlock;
             }
@@ -222,15 +232,7 @@ public class PuzzleBlockManager : MonoBehaviour
         while (queueBlock.Count > 0)
         {
             PuzzleBlockController checkBlock = _gridPuzzleBlock[queueBlock.Dequeue()];
-            List<Vector3Int> neighbor = new List<Vector3Int>() {
-                checkBlock.GridPos + Vector3Int.forward,
-                checkBlock.GridPos + Vector3Int.back,
-                checkBlock.GridPos + Vector3Int.up,
-                checkBlock.GridPos + Vector3Int.down,
-                checkBlock.GridPos + Vector3Int.left,
-                checkBlock.GridPos + Vector3Int.right,
-            };
-            foreach (var item in neighbor)
+            foreach (var item in _Neighbor)
             {
                 if (_gridPuzzleBlock.ContainsKey(item) && !checkedBlock.Contains(item))
                 {
@@ -254,6 +256,8 @@ public class PuzzleBlockManager : MonoBehaviour
             _gridPuzzleBlock.Remove(item.GridPos);
             item.RecallBlock();
         }
+        RecallAllPlaceableBlockHitBoxNotSuitable();
+
         return true;
     }
 
@@ -267,7 +271,7 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         var block = _gridPuzzleBlock[gridPos];
-        if(block.IsStartBlock)
+        if (block.IsStartBlock)
         {
             Debug.LogWarning("Không thể thu hồi Khối khởi đầu!!!");
             return false;
@@ -290,20 +294,13 @@ public class PuzzleBlockManager : MonoBehaviour
         while (queueBlock.Count > 0)
         {
             PuzzleBlockController checkBlock = _gridPuzzleBlock[queueBlock.Dequeue()];
-            List<Vector3Int> neighbor = new List<Vector3Int>() { 
-                checkBlock.GridPos + Vector3Int.forward,
-                checkBlock.GridPos + Vector3Int.back,
-                checkBlock.GridPos + Vector3Int.up,
-                checkBlock.GridPos + Vector3Int.down,
-                checkBlock.GridPos + Vector3Int.left,
-                checkBlock.GridPos + Vector3Int.right,
-            };
-            foreach (var item in neighbor)
+            foreach (var item in _Neighbor)
             {
-                if(_gridPuzzleBlock.ContainsKey(item) && !checkedBlock.Contains(item))
+                Vector3Int neighborPos = checkBlock.GridPos + item;
+                if (_gridPuzzleBlock.ContainsKey(neighborPos) && !checkedBlock.Contains(neighborPos))
                 {
-                    queueBlock.Enqueue(item);
-                    checkedBlock.Add(item);
+                    queueBlock.Enqueue(neighborPos);
+                    checkedBlock.Add(neighborPos);
                 }
             }
         }
@@ -323,10 +320,10 @@ public class PuzzleBlockManager : MonoBehaviour
         }
         deletedBlockDataList.Add(oldBlockData);
 
+        RecallAllPlaceableBlockHitBoxNotSuitable();
+
         return true;
     }
-
-
 
     private bool IsInsideGrid(Vector3Int gridPos)
     {
@@ -336,5 +333,87 @@ public class PuzzleBlockManager : MonoBehaviour
                gridPos.x <= _maxPos.x &&
                gridPos.y <= _maxPos.y &&
                gridPos.z <= _maxPos.z;
+    }
+
+    private PlaceableBlockHitBox GetPlaceableBlockHitBox()
+    {
+        foreach (var item in _placeableBlockHitBoxPool)
+        {
+            if (!item.gameObject.activeSelf)
+            {
+                return item;
+            }
+        }
+
+        PlaceableBlockHitBox result = GameObject.Instantiate(_placeableBlockHitBoxPrefab);
+        _placeableBlockHitBoxPool.Add(result);
+        for (global::System.Int32 i = 0; i < 5; i++)
+        {
+            _placeableBlockHitBoxPool.Add(GameObject.Instantiate(_placeableBlockHitBoxPrefab));
+        }
+
+        return result;
+    }
+
+    private void RecallPlaceableBlockHitBox(Vector3Int gridPos)
+    {
+        if (_activePlaceableBlockHitBox.Contains(gridPos))
+        {
+            foreach (var item in _placeableBlockHitBoxPool)
+            {
+                if(item.gameObject.activeSelf && item.GridPos == gridPos)
+                {
+                    _activePlaceableBlockHitBox.Remove(gridPos);
+                    item.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
+    private void RecallPlaceableBlockHitBox(PlaceableBlockHitBox placeableBlockHitBox)
+    {
+        if (_activePlaceableBlockHitBox.Contains(placeableBlockHitBox.GridPos))
+        {
+            _activePlaceableBlockHitBox.Remove(placeableBlockHitBox.GridPos);
+            placeableBlockHitBox.gameObject.SetActive(false);
+        }
+    }
+
+    private void SpawnPlaceableBlockHitBox(PuzzleBlockController puzzleBlockController)
+    {
+        if (_gridPuzzleBlock.ContainsKey(puzzleBlockController.GridPos))
+        {
+            foreach (var item in _Neighbor)
+            {
+                Vector3Int neighborPos = puzzleBlockController.GridPos + item;
+                if (!_gridPuzzleBlock.ContainsKey(neighborPos) && !_activePlaceableBlockHitBox.Contains(neighborPos))
+                {
+                    _activePlaceableBlockHitBox.Add(neighborPos);
+
+                    var hitbox = GetPlaceableBlockHitBox();
+                    hitbox.gameObject.SetActive(true);
+                    hitbox.SetGridPos(neighborPos, _cellSize);
+                }
+            }
+        }
+    }
+
+    private void RecallAllPlaceableBlockHitBoxNotSuitable()
+    {
+        foreach (var placeableBlockHitBox in _placeableBlockHitBoxPool)
+        {
+            bool placeableBlockHitBoxHasBlock = false;
+            foreach (var item in _Neighbor)
+            {
+                Vector3Int neighborPos = placeableBlockHitBox.GridPos + item;
+                if (_gridPuzzleBlock.ContainsKey(neighborPos))
+                {
+                    placeableBlockHitBoxHasBlock = true;
+                    break;
+                }
+            }
+            if (!placeableBlockHitBoxHasBlock)
+                RecallPlaceableBlockHitBox(placeableBlockHitBox);
+        }
     }
 }

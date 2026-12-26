@@ -3,30 +3,22 @@ using UnityEngine;
 public class PlaceBlock_Command: Command
 {
     private PuzzleBlockManager _puzzleBlockManager;
-    private Vector3Int _sourceBlockGridPos;
-    private BlockFace _sourceWorldFace;
+    private Vector3Int _gridPos;
     private int _blockID;
 
-    private Vector3Int _placeBlockGridPos;
-
-    public PlaceBlock_Command(PuzzleBlockManager puzzleBlockManager, Vector3Int sourceBlockGridPos, BlockFace sourceLocalFace, int blockID) 
+    public PlaceBlock_Command(PuzzleBlockManager puzzleBlockManager, Vector3Int sourceBlockGridPos, int blockID) 
     {
         _puzzleBlockManager = puzzleBlockManager;
-        _sourceBlockGridPos = sourceBlockGridPos;
-        _sourceWorldFace = sourceLocalFace;
+        _gridPos = sourceBlockGridPos;
         _blockID = blockID;
     }
 
     public override bool TryExecute()
     {
-        var placeBlock = _puzzleBlockManager.PlaceBlockWithSourceBlockAndFace(
-            _blockID,
-            _sourceBlockGridPos,
-            _sourceWorldFace);
+        var placeBlock = _puzzleBlockManager.PlaceBlockWithGridPos(_blockID, _gridPos);
 
         if (placeBlock != null)
         {
-            _placeBlockGridPos = placeBlock.GridPos;
             return true;
         }
         else
@@ -36,8 +28,8 @@ public class PlaceBlock_Command: Command
     }
     public override bool TryUndo()
     {
-        if (_puzzleBlockManager.GetPuzzleBlockWithGridPos(_placeBlockGridPos).IsStable)
-            return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_placeBlockGridPos);
+        if (_puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos).IsStable)
+            return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_gridPos);
         else
             return false;
     }

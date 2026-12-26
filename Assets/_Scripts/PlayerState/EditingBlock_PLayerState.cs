@@ -52,7 +52,7 @@ public class EditingBlock_PLayerState : IPlayerState
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
-            var block = PuzzleBlockController.RaycastFacePuzzleBlockControler(Mouse.current.position.ReadValue(), out BlockFace face);
+            var block = PuzzleBlockController.RaycastPuzzleBlockControler(Mouse.current.position.ReadValue());
             if (block != null)
             {
                 if (block != ctx.EditBlock)
@@ -61,7 +61,6 @@ public class EditingBlock_PLayerState : IPlayerState
                     ctx.SetEditBlock(block);
                     ctx.EditBlock.SetEditing(true);
 
-                    Debug.Log("Tùy chỉnh Block " + ctx.EditBlock.name + "/" + face);
                     ctx.StateMachine.ChangeState(ctx.StateMachine.EditingBlock_PLayerState);
                     return;
                 }

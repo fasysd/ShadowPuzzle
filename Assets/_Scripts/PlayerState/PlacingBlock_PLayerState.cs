@@ -31,10 +31,10 @@ public class PlacingBlock_PLayerState : IPlayerState
 
     public void HandleInput(PlayerContext ctx)
     {
-        var block = PuzzleBlockController.RaycastFacePuzzleBlockControler(Mouse.current.position.ReadValue(), out BlockFace localFace);
-        if (block != null)
+        var placeableBlock = PlaceableBlockHitBox.RaycastPuzzleBlockControler(Mouse.current.position.ReadValue());
+        if (placeableBlock != null)
         {
-            ctx.PuzzleBlockManager.PreviewBlockWithSourceBlockAndFace(ctx.PlaceBlockID, block.GridPos, localFace);
+            ctx.PuzzleBlockManager.PreviewBlock(ctx.PlaceBlockID, placeableBlock.GridPos);
         }
         else
         {
@@ -61,9 +61,9 @@ public class PlacingBlock_PLayerState : IPlayerState
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
-            if (block != null)
+            if (placeableBlock != null)
             {
-                ctx.CommandHandleController.Execute(new PlaceBlock_Command(ctx.PuzzleBlockManager, block.GridPos, localFace, ctx.PlaceBlockID));
+                ctx.CommandHandleController.Execute(new PlaceBlock_Command(ctx.PuzzleBlockManager, placeableBlock.GridPos, ctx.PlaceBlockID));
                 ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
                 return;
             }
