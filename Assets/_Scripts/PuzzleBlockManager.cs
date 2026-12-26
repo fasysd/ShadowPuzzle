@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using static Unity.Collections.AllocatorManager;
 
 [Serializable]
 public class PuzzleBlockSlot
@@ -44,10 +42,22 @@ public class PuzzleBlockManager : MonoBehaviour
     public Vector3Int MinPos => _minPos;
     public Vector3Int MaxPos => _maxPos;
     public float CellSize => _cellSize;
-    Dictionary<Vector3Int, PuzzleBlockController> _gridPuzzleBlock = new();
+    public bool IsPreviewingBlock => _isPreviewingBlock;
+
+    private Dictionary<Vector3Int, PuzzleBlockController> _gridPuzzleBlock = new();
+    private List<PuzzleBlockController> _previewBlock = new();
+    private bool _isPreviewingBlock = false;
+    private PuzzleBlockController _blockPreviewing;
 
     private void Awake()
     {
+        for (int i = 0; i < _inventory.Count; i++)
+        {
+            _previewBlock.Add(_inventory[i].InitializePrefab());
+            _previewBlock[i].InitializePreviewBlock(i, this);
+            _previewBlock[i].gameObject.SetActive(false);
+        }
+
         foreach (var item in _startBlock)
         {
             if(!_gridPuzzleBlock.TryAdd(item.GridPos, item))
@@ -72,6 +82,55 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         return _gridPuzzleBlock[gridPos];
+    }
+
+    public void PreviewBlockWithSourceBlockAndFace(int id, Vector3Int sourceBlockGridPos, BlockFace souceFace)
+    {
+        if (!_gridPuzzleBlock.ContainsKey(sourceBlockGridPos))
+        {
+            Debug.LogWarning("Block nguồn không tồn tại");
+            return;
+        }
+        Vector3Int newGridPos = _gridPuzzleBlock[sourceBlockGridPos].GridPos + PuzzleBlockController.GetFaceDirectionInt(_gridPuzzleBlock[sourceBlockGridPos].GetWorldFace(souceFace));
+
+        if (id < 0 || id >= _inventory.Count)
+        {
+            Debug.LogWarning("Khối không tồn tại!!!");
+            return;
+        }
+
+        if (!IsInsideGrid(newGridPos))
+        {
+            Debug.LogWarning("Vượt quá phạm vi đặt khối!!!");
+            return;
+        }
+
+        if (_blockPreviewing == null)
+        {
+            _blockPreviewing = _previewBlock[id];
+            _blockPreviewing.gameObject.SetActive(true);
+            _blockPreviewing.PreviewBlock(newGridPos);
+        }
+        else if(_blockPreviewing.BlockID != id)
+        {
+            _blockPreviewing.gameObject.SetActive(false);
+            _blockPreviewing = _previewBlock[id];
+            _blockPreviewing.gameObject.SetActive(true);
+            _blockPreviewing.PreviewBlock(newGridPos);
+        }
+        else if (_blockPreviewing.GridPos != newGridPos)
+        {
+            _blockPreviewing.PreviewBlock(newGridPos);
+        }
+    }
+
+    public void StopPreviewingBlock()
+    {
+        if(_blockPreviewing != null)
+        {
+            _blockPreviewing.gameObject.SetActive(false);
+            _blockPreviewing = null;
+        }
     }
 
     public PuzzleBlockController PlaceBlockWithSourceBlockAndFace(int id, Vector3Int sourceBlockGridPos, BlockFace souceFace)

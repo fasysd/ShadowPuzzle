@@ -144,6 +144,8 @@ public class PuzzleBlockController : MonoBehaviour
     [SerializeField] private Outline _outline;
     [SerializeField] private VoidEventChannelSO _onAnyPuzzleBlockChangeState;
 
+    [SerializeField] private bool _isPreviewBlock = false;
+
     public PuzzleBlockManager PuzzleBlockManager => _puzzleBlockManager;
     public bool IsStable => _isActing == false;
     public bool IsStartBlock => _isStartBlock;
@@ -165,16 +167,30 @@ public class PuzzleBlockController : MonoBehaviour
         _onAnyPuzzleBlockChangeState.RaiseEvent();
     }
 
+    public void InitializePreviewBlock(int blockID, PuzzleBlockManager puzzleBlockManager)
+    {
+        if (_isInitialized)
+            return;
+
+        _isInitialized = true;
+        _blockID = blockID;
+        _puzzleBlockManager = puzzleBlockManager;
+        _isPreviewBlock = true;
+        this.GetComponent<Collider>().enabled = false;
+        this.transform.localScale = Vector3.one * 0.5f;
+    }
+
     public void Initialize(int blockID, PuzzleBlockManager puzzleBlockManager, Vector3Int gridPos)
     {
         if (_isInitialized)
             return;
 
-        _blockID = blockID;
         _isInitialized = true;
+        _blockID = blockID;
         _puzzleBlockManager = puzzleBlockManager;
         _gridPos = gridPos;
-        this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * puzzleBlockManager.CellSize;
+
+        this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * _puzzleBlockManager.CellSize;
         _onAnyPuzzleBlockChangeState.RaiseEvent();
         this.transform.localScale = Vector3.zero;
     }
@@ -232,6 +248,15 @@ public class PuzzleBlockController : MonoBehaviour
             maxDot = dot;
             result = face;
         }
+    }
+
+    public void PreviewBlock(Vector3Int gridPos)
+    {
+        if (!_isPreviewBlock)
+            return;
+
+        this._gridPos = gridPos;
+        this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * _puzzleBlockManager.CellSize;
     }
 
     public void PlaceBlock()

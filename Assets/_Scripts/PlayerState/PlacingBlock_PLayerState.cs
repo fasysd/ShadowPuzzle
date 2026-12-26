@@ -20,6 +20,7 @@ public class PlacingBlock_PLayerState : IPlayerState
         if (ctx.PlaceBlockID != -1)
         {
             Debug.Log("Kết thúc đặt Block: " + ctx.PlaceBlockID);
+            ctx.PuzzleBlockManager.StopPreviewingBlock();
             ctx.RemovePlaceBlock();
         }
         else
@@ -30,6 +31,16 @@ public class PlacingBlock_PLayerState : IPlayerState
 
     public void HandleInput(PlayerContext ctx)
     {
+        var block = PuzzleBlockController.RaycastFacePuzzleBlockControler(Mouse.current.position.ReadValue(), out BlockFace localFace);
+        if (block != null)
+        {
+            ctx.PuzzleBlockManager.PreviewBlockWithSourceBlockAndFace(ctx.PlaceBlockID, block.GridPos, localFace);
+        }
+        else
+        {
+            ctx.PuzzleBlockManager.StopPreviewingBlock();
+        }
+
         if (Mouse.current.middleButton.isPressed)
         {
             Vector2 deltaPosScreenPointer = Mouse.current.delta.ReadValue();
@@ -50,7 +61,6 @@ public class PlacingBlock_PLayerState : IPlayerState
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
-            var block = PuzzleBlockController.RaycastFacePuzzleBlockControler(Mouse.current.position.ReadValue(), out BlockFace localFace);
             if (block != null)
             {
                 ctx.CommandHandleController.Execute(new PlaceBlock_Command(ctx.PuzzleBlockManager, block.GridPos, localFace, ctx.PlaceBlockID));
