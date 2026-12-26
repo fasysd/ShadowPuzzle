@@ -28,7 +28,8 @@ public class PlaceBlock_Command: Command
     }
     public override bool TryUndo()
     {
-        if (_puzzleBlockManager.GetPuzzleBlockWithGridPos(_gridPos).IsStable)
+        var block = _puzzleBlockManager.GetPuzzleBlock(_gridPos);
+        if (block != null && block.IsStable)
             return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_gridPos);
         else
             return false;

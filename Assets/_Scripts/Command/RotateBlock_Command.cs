@@ -13,11 +13,9 @@ public class RotateBlock_Command : Command
         _rotateDirection = rotateDirection;
     }
 
-
-
     public override bool TryExecute()
     {
-        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockGridPos);
+        var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockGridPos);
         if (!block.IsStable)
             return false;
 
@@ -28,8 +26,8 @@ public class RotateBlock_Command : Command
 
     public override bool TryUndo()
     {
-        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockGridPos);
-        if (!block.IsStable)
+        var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockGridPos);
+        if (block == null || !block.IsStable)
             return false;
 
         BlockRotateDirection inverseRotateDirection;

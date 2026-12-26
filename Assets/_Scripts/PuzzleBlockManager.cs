@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEditor.Search;
 using UnityEngine;
-using UnityEngine.Pool;
 
 [Serializable]
 public class PuzzleBlockSlot
@@ -88,17 +85,17 @@ public class PuzzleBlockManager : MonoBehaviour
         }
     }
 
-    public PuzzleBlockController GetPuzzleBlockWithGridPos(Vector3Int gridPos)
+    public PuzzleBlockController GetPuzzleBlock(Vector3Int gridPos)
     {
-        if (!_gridPuzzleBlock.ContainsKey(gridPos))
-        {
-            Debug.LogWarning("Block không tồn tại");
-            return null;
-        }
-
         if (!IsInsideGrid(gridPos))
         {
             Debug.LogWarning("Vượt quá phạm vi đặt khối!!!");
+            return null;
+        }
+
+        if (!_gridPuzzleBlock.ContainsKey(gridPos))
+        {
+            Debug.LogWarning("Block không tồn tại");
             return null;
         }
 
@@ -234,10 +231,11 @@ public class PuzzleBlockManager : MonoBehaviour
             PuzzleBlockController checkBlock = _gridPuzzleBlock[queueBlock.Dequeue()];
             foreach (var item in _Neighbor)
             {
-                if (_gridPuzzleBlock.ContainsKey(item) && !checkedBlock.Contains(item))
+                Vector3Int neighborPos = checkBlock.GridPos + item;
+                if (_gridPuzzleBlock.ContainsKey(neighborPos) && !checkedBlock.Contains(neighborPos))
                 {
-                    queueBlock.Enqueue(item);
-                    checkedBlock.Add(item);
+                    queueBlock.Enqueue(neighborPos);
+                    checkedBlock.Add(neighborPos);
                 }
             }
         }
@@ -256,7 +254,7 @@ public class PuzzleBlockManager : MonoBehaviour
             _gridPuzzleBlock.Remove(item.GridPos);
             item.RecallBlock();
         }
-        RecallAllPlaceableBlockHitBoxNotSuitable();
+        RefreshPlaceableBlockHitBox();
 
         return true;
     }
@@ -320,7 +318,7 @@ public class PuzzleBlockManager : MonoBehaviour
         }
         deletedBlockDataList.Add(oldBlockData);
 
-        RecallAllPlaceableBlockHitBoxNotSuitable();
+        RefreshPlaceableBlockHitBox();
 
         return true;
     }
@@ -347,9 +345,11 @@ public class PuzzleBlockManager : MonoBehaviour
 
         PlaceableBlockHitBox result = GameObject.Instantiate(_placeableBlockHitBoxPrefab);
         _placeableBlockHitBoxPool.Add(result);
-        for (global::System.Int32 i = 0; i < 5; i++)
+        result.gameObject.SetActive(false);
+        for (int i = 0; i < 5; i++)
         {
             _placeableBlockHitBoxPool.Add(GameObject.Instantiate(_placeableBlockHitBoxPrefab));
+            _placeableBlockHitBoxPool[_placeableBlockHitBoxPool.Count - 1].gameObject.SetActive(false);
         }
 
         return result;
@@ -386,7 +386,7 @@ public class PuzzleBlockManager : MonoBehaviour
             foreach (var item in _Neighbor)
             {
                 Vector3Int neighborPos = puzzleBlockController.GridPos + item;
-                if (!_gridPuzzleBlock.ContainsKey(neighborPos) && !_activePlaceableBlockHitBox.Contains(neighborPos))
+                if (IsInsideGrid(neighborPos) && !_gridPuzzleBlock.ContainsKey(neighborPos) && !_activePlaceableBlockHitBox.Contains(neighborPos))
                 {
                     _activePlaceableBlockHitBox.Add(neighborPos);
 
@@ -398,22 +398,18 @@ public class PuzzleBlockManager : MonoBehaviour
         }
     }
 
-    private void RecallAllPlaceableBlockHitBoxNotSuitable()
+    private void RefreshPlaceableBlockHitBox()
     {
-        foreach (var placeableBlockHitBox in _placeableBlockHitBoxPool)
+        foreach (var item in _placeableBlockHitBoxPool)
         {
-            bool placeableBlockHitBoxHasBlock = false;
-            foreach (var item in _Neighbor)
-            {
-                Vector3Int neighborPos = placeableBlockHitBox.GridPos + item;
-                if (_gridPuzzleBlock.ContainsKey(neighborPos))
-                {
-                    placeableBlockHitBoxHasBlock = true;
-                    break;
-                }
-            }
-            if (!placeableBlockHitBoxHasBlock)
-                RecallPlaceableBlockHitBox(placeableBlockHitBox);
+            RecallPlaceableBlockHitBox(item);
+        }
+
+        _activePlaceableBlockHitBox.Clear();
+
+        foreach (var block in _gridPuzzleBlock.Values)
+        {
+            SpawnPlaceableBlockHitBox(block);
         }
     }
 }

@@ -36,7 +36,7 @@ public class PuzzleBlockController : MonoBehaviour
     {
         Ray ray = Camera.main.ScreenPointToRay(pointerScreenPosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 30, LayerMask.GetMask("PuzzleBlocker")))
+        if (Physics.Raycast(ray, out RaycastHit hit, 30, LayerMask.GetMask("PuzzleBlock")))
         {
             PuzzleBlockController block = hit.collider.GetComponent<PuzzleBlockController>();
 

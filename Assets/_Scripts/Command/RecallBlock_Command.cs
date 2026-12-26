@@ -16,7 +16,7 @@ public class RecallBlock_Command : Command
 
     public override bool TryExecute()
     {
-        var block = _puzzleBlockManager.GetPuzzleBlockWithGridPos(_puzzleBlockData.GridPos);
+        var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockData.GridPos);
         if(block.IsStable)
         {
             return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_puzzleBlockData.GridPos, out _deletedBlockDataList);

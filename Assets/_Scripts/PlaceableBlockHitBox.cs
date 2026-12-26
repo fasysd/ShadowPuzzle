@@ -1,18 +1,55 @@
+﻿using System.Linq;
 using UnityEngine;
 
 public class PlaceableBlockHitBox : MonoBehaviour
 {
-    public static PlaceableBlockHitBox RaycastPuzzleBlockControler(Vector2 pointerScreenPosition)
+    public static PlaceableBlockHitBox RaycastPlaceableBlockHitBoxSuitable(Vector2 pointerScreenPosition)
     {
         Ray ray = Camera.main.ScreenPointToRay(pointerScreenPosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 30, LayerMask.GetMask("PlaceableBlockHitBox")))
-        {
-            PlaceableBlockHitBox block = hit.collider.GetComponent<PlaceableBlockHitBox>();
+        int layerMask = LayerMask.GetMask("PlaceableBlockHitBox", "PuzzleBlock");
 
-            return block;
+        RaycastHit[] hits = Physics.RaycastAll(ray, 30f, layerMask);
+
+        // Tìm PuzzleBlockController đầu tiên mà Ray gặp
+        float firstBlockDistance = float.MaxValue;
+
+        foreach (RaycastHit hit in hits)
+        {
+            PuzzleBlockController block = hit.collider.GetComponent<PuzzleBlockController>();
+
+            if (block != null)
+            {
+                firstBlockDistance = Mathf.Min(firstBlockDistance, hit.distance);
+            }
         }
-        return null;
+
+        // Tìm HitBox gần đường Ray nhất, nhưng phải nằm trước Block
+        PlaceableBlockHitBox nearestHitBox = null;
+        float minDistance = float.MaxValue;
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.distance >= firstBlockDistance)
+                continue;
+
+            PlaceableBlockHitBox hitBox = hit.collider.GetComponentInParent<PlaceableBlockHitBox>();
+
+            if (hitBox == null)
+                continue;
+
+            Vector3 offset = hitBox.transform.position - ray.origin;
+
+            float distance = Vector3.Cross(offset, ray.direction).magnitude;
+
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                nearestHitBox = hitBox;
+            }
+        }
+
+        return nearestHitBox;
     }
 
     [SerializeField] Vector3Int _gridPos;
