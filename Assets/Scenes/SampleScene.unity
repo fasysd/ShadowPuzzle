@@ -180,7 +180,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -207,7 +207,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.92387956, z: 0, w: 0.38268343}
-  m_LocalPosition: {x: 8, y: 0, z: 8}
+  m_LocalPosition: {x: 12.89, y: 0, z: 12.89}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -898,21 +898,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelSetting
   _inventory:
   - _puzzleBlockPrefab: {fileID: -7495671279347082480, guid: 337de9568a7b3f54dbf8c991a8d54228, type: 3}
-    _quantity: 5
+    _quantity: 10
   - _puzzleBlockPrefab: {fileID: 3606904646037994946, guid: f4b1ad75e6ec5da4c957ca6f93e62e45, type: 3}
-    _quantity: 5
+    _quantity: 10
   - _puzzleBlockPrefab: {fileID: 4979044033757998047, guid: 09f4ccabd8bed654188cb2203b258a5b, type: 3}
-    _quantity: 5
+    _quantity: 10
   - _puzzleBlockPrefab: {fileID: -6232790969286664772, guid: f0a5c7ab8a4b97540940b74620a71211, type: 3}
-    _quantity: 5
+    _quantity: 10
   - _puzzleBlockPrefab: {fileID: 131658070088114257, guid: 547779674350c7d4493f2b3ee565f43f, type: 3}
-    _quantity: 5
+    _quantity: 10
   _minPos: {x: -3, y: -3, z: -3}
   _maxPos: {x: 3, y: 3, z: 3}
   _cellSize: 1
   _startBlock:
   - {fileID: 1710132551}
   - {fileID: 1074400013}
+  _placeableBlockHitBoxPrefab: {fileID: -5824439530116628921, guid: f67917f7ddefb1b4ab73c1ade3a1e088, type: 3}
 --- !u!1 &2004799033
 GameObject:
   m_ObjectHideFlags: 0
