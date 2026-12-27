@@ -68,7 +68,7 @@ PrefabInstance:
       addedObject: {fileID: -7234410290588304922}
     - targetCorrespondingSourceObject: {fileID: -1328162987050321052, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -7412771907481321224}
+      addedObject: {fileID: 5617812794352040899}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
 --- !u!1 &4924105250784222121 stripped
 GameObject:
@@ -93,6 +93,7 @@ MonoBehaviour:
   _isStartBlock: 0
   _outline: {fileID: -7234410290588304922}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 78f638ef53f78f841a4f5f54e3c9a0c1, type: 2}
+  _isPreviewBlock: 0
 --- !u!114 &-7234410290588304922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,8 +112,8 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!65 &-7412771907481321224
-BoxCollider:
+--- !u!64 &5617812794352040899
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -129,6 +130,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8424961857699401548, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}

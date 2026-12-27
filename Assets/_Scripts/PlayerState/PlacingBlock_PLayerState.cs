@@ -31,7 +31,7 @@ public class PlacingBlock_PLayerState : IPlayerState
 
     public void HandleInput(PlayerContext ctx)
     {
-        var placeableBlock = PlaceableBlockHitBox.RaycastPlaceableBlockHitBoxSuitable(Mouse.current.position.ReadValue());
+        var placeableBlock = PlaceableBlockHitBox.RaycastPlaceableBlockHitBox(Mouse.current.position.ReadValue());
         if (placeableBlock != null)
         {
             ctx.PuzzleBlockManager.PreviewBlock(ctx.PlaceBlockID, placeableBlock.GridPos);
@@ -39,6 +39,7 @@ public class PlacingBlock_PLayerState : IPlayerState
         else
         {
             ctx.PuzzleBlockManager.StopPreviewingBlock();
+            Debug.Log(1);
         }
 
         if (Mouse.current.middleButton.isPressed)
