@@ -19,11 +19,11 @@ MonoBehaviour:
       m_Bits: 12544
     renderPassEvent: 500
     tintColor: {r: 0.9221514, g: 0.9221514, b: 0.9221514, a: 1}
-    bloomIntensity: 2
-    surfaceBoost: 0.44
+    bloomIntensity: 1
+    surfaceBoost: 1.37
     downsample: 2
-    blurIterations: 5
-    blurSpread: 1.32
+    blurIterations: 3
+    blurSpread: 1.17
     bloomShader: {fileID: 4800000, guid: 0e03d3105c1602e4a9bc71f05fb64c53, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:

@@ -23,7 +23,7 @@ public class Idle_PLayerState : IPlayerState
 
         if (Mouse.current.scroll.ReadValue().y != 0)
         {
-            ctx.MainCamera.ScaleCamera( -Mouse.current.scroll.ReadValue().y * 20 * Time.fixedDeltaTime);
+            ctx.MainCamera.ScaleCamera( -Mouse.current.scroll.ReadValue().y * 40 * Time.fixedDeltaTime);
         }
 
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame)

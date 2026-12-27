@@ -154,9 +154,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
   includeChildren: 1
   disableBloom: 0
-  overrideTintColor: 0
+  overrideTintColor: 1
   tintColor: {r: 1, g: 1, b: 1, a: 1}
-  overrideBloomIntensity: 0
-  bloomIntensity: 1.4
-  overrideSurfaceBoost: 0
-  surfaceBoost: 0.35
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1

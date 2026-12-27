@@ -222,7 +222,7 @@ public class PuzzleBlockController : MonoBehaviour
 
         Quaternion deltaRotation = Quaternion.AngleAxis(angle, axis);
 
-        Quaternion targetRotation = deltaRotation * transform.rotation;
+        Quaternion targetRotation = deltaRotation * this.transform.rotation;
 
         StartCoroutine(PlayRotate(targetRotation));
     }

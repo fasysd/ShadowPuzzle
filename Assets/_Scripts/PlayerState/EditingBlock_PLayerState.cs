@@ -38,6 +38,11 @@ public class EditingBlock_PLayerState : IPlayerState
             ctx.MainCamera.RotateAroundTarget(deltaPosScreenPointer.normalized, 120 * Time.fixedDeltaTime);
         }
 
+        if (Mouse.current.scroll.ReadValue().y != 0)
+        {
+            ctx.MainCamera.ScaleCamera(-Mouse.current.scroll.ReadValue().y * 40 * Time.fixedDeltaTime);
+        }
+
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
         {
             ctx.CommandHandleController.Undo();
