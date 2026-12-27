@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using ShadowPuzzle;
+using System.Collections;
 using UnityEngine;
 
 public enum BlockRotateDirection
@@ -54,6 +55,7 @@ public class PuzzleBlockController : MonoBehaviour
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockChangeState;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockPlaced;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRecalled;
+    [SerializeField] private SelectiveBloomOverride _selectiveBloomOverride;
 
     [SerializeField] private bool _isPreviewBlock = false;
 
@@ -250,9 +252,10 @@ public class PuzzleBlockController : MonoBehaviour
         _isActing = false;
     }
 
-    public void StartSparkle()
+    public void StartSparkle(Color color)
     {
         this.gameObject.layer = LayerMask.NameToLayer("GlowPuzzleBlock");
+        _selectiveBloomOverride.SetTintColor(color);
     }
 
     public void StopSparkle()

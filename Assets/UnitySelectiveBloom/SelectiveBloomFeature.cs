@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 #if UNITY_6000_0_OR_NEWER
@@ -77,7 +78,7 @@ namespace ShadowPuzzle
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
             if (settings.glowLayerMask.value == 0) return;
-            if (settings.bloomIntensity <= 0.001f && settings.surfaceBoost <= 0.001f) return;
+            if (settings.bloomIntensity <= 0.001f && settings.surfaceBoost <= 0.001f && !SelectiveBloomOverride.HasActiveOverrides) return;
 
             var cameraType = renderingData.cameraData.cameraType;
             if (cameraType != CameraType.Game && cameraType != CameraType.SceneView) return;
@@ -114,6 +115,11 @@ namespace ShadowPuzzle
             private static readonly int SurfaceBoostId = Shader.PropertyToID("_SurfaceBoost");
             private static readonly int TintColorId = Shader.PropertyToID("_TintColor");
             private static readonly int SelectiveMaskTexId = Shader.PropertyToID("_SelectiveMaskTex");
+            private static readonly int BloomParamsTexId = Shader.PropertyToID("_SelectiveBloomParamsTex");
+            private static readonly int SurfaceParamsTexId = Shader.PropertyToID("_SelectiveSurfaceParamsTex");
+            private static readonly int OverrideBloomFactorId = Shader.PropertyToID("_OverrideBloomFactor");
+            private static readonly int OverrideSurfaceFactorId = Shader.PropertyToID("_OverrideSurfaceFactor");
+            private static readonly int OverrideUseAlphaClipId = Shader.PropertyToID("_OverrideUseAlphaClip");
             private static readonly int BlitTextureId = Shader.PropertyToID("_BlitTexture");
             private static readonly int BlitScaleBiasId = Shader.PropertyToID("_BlitScaleBias");
 
@@ -129,6 +135,17 @@ namespace ShadowPuzzle
             private Material _material;
             private FilteringSettings _filteringSettings;
             private readonly MaterialPropertyBlock _mpb = new MaterialPropertyBlock();
+
+            private struct OverrideDrawEntry
+            {
+                public Renderer renderer;
+                public int submeshCount;
+                public bool isSprite;
+                public Vector4 bloomFactor;
+                public Vector4 surfaceFactor;
+            }
+
+            private readonly List<OverrideDrawEntry> _overrideEntries = new List<OverrideDrawEntry>();
 
 #if !UNITY_6000_0_OR_NEWER
             // Compatibility-mode (URP 14 / Unity 2022.3) temporary RTs
@@ -171,14 +188,53 @@ namespace ShadowPuzzle
             }
 
 #if UNITY_6000_0_OR_NEWER
+            private void CollectOverrideEntries()
+            {
+                _overrideEntries.Clear();
+                if (!SelectiveBloomOverride.HasActiveOverrides) return;
+
+                int layerMask = _settings.glowLayerMask.value;
+                foreach (var ov in SelectiveBloomOverride.ActiveOverrides)
+                {
+                    if (ov == null || !ov.isActiveAndEnabled) continue;
+
+                    ov.ResolveFactors(_settings, out Vector4 bloomFactor, out Vector4 surfaceFactor);
+                    var renderers = ov.Renderers;
+                    for (int i = 0; i < renderers.Count; i++)
+                    {
+                        var r = renderers[i];
+                        if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+                        if ((layerMask & (1 << r.gameObject.layer)) == 0) continue;
+
+                        var mats = r.sharedMaterials;
+                        _overrideEntries.Add(new OverrideDrawEntry
+                        {
+                            renderer = r,
+                            submeshCount = (mats != null && mats.Length > 0) ? mats.Length : 1,
+                            isSprite = r is SpriteRenderer,
+                            bloomFactor = bloomFactor,
+                            surfaceFactor = surfaceFactor
+                        });
+                    }
+                }
+            }
+
             private class DrawMaskPassData
             {
                 public RendererListHandle rendererList;
             }
 
+            private class DrawOverridesPassData
+            {
+                public List<OverrideDrawEntry> entries;
+                public Material material;
+            }
+
             private class BlurPassData
             {
                 public TextureHandle source;
+                public TextureHandle bloomParamsTex;
+                public bool useWeightedPass;
                 public Material material;
                 public MaterialPropertyBlock mpb;
                 public float blurOffset;
@@ -188,6 +244,8 @@ namespace ShadowPuzzle
             {
                 public TextureHandle blurTex;
                 public TextureHandle maskTex;
+                public TextureHandle surfaceParamsTex;
+                public bool hasOverrides;
                 public Material material;
                 public MaterialPropertyBlock mpb;
                 public float bloomIntensity;
@@ -206,6 +264,8 @@ namespace ShadowPuzzle
                 if (resourceData.isActiveTargetBackBuffer) return;
 
                 _filteringSettings = new FilteringSettings(RenderQueueRange.all, _settings.glowLayerMask);
+                CollectOverrideEntries();
+                bool hasOverrides = _overrideEntries.Count > 0;
 
                 var baseDesc = renderGraph.GetTextureDesc(resourceData.activeColorTexture);
                 var maskDesc = baseDesc;
@@ -241,6 +301,71 @@ namespace ShadowPuzzle
                     });
                 }
 
+                // 1b. Optional MRT pass for per-object SelectiveBloomOverride parameters
+                TextureHandle bloomParamsTex = TextureHandle.nullHandle;
+                TextureHandle surfaceParamsTex = TextureHandle.nullHandle;
+                if (hasOverrides)
+                {
+                    Color defaultLinearTint = (QualitySettings.activeColorSpace == ColorSpace.Linear)
+                        ? _settings.tintColor.linear
+                        : _settings.tintColor;
+                    Color defaultBloomClear = new Color(
+                        defaultLinearTint.r * _settings.bloomIntensity,
+                        defaultLinearTint.g * _settings.bloomIntensity,
+                        defaultLinearTint.b * _settings.bloomIntensity,
+                        1f);
+                    Color defaultSurfaceClear = new Color(
+                        defaultLinearTint.r * _settings.surfaceBoost,
+                        defaultLinearTint.g * _settings.surfaceBoost,
+                        defaultLinearTint.b * _settings.surfaceBoost,
+                        1f);
+
+                    var paramsDesc = maskDesc;
+                    paramsDesc.colorFormat = GraphicsFormat.R16G16B16A16_SFloat;
+                    paramsDesc.clearBuffer = true;
+                    paramsDesc.bindTextureMS = false;
+
+                    paramsDesc.name = "_SelectiveBloomParams";
+                    paramsDesc.clearColor = defaultBloomClear;
+                    bloomParamsTex = renderGraph.CreateTexture(paramsDesc);
+
+                    paramsDesc.name = "_SelectiveSurfaceParams";
+                    paramsDesc.clearColor = defaultSurfaceClear;
+                    surfaceParamsTex = renderGraph.CreateTexture(paramsDesc);
+
+                    using (var builder = renderGraph.AddRasterRenderPass<DrawOverridesPassData>("SelectiveBloom_DrawOverrides", out var passData))
+                    {
+                        passData.entries = _overrideEntries;
+                        passData.material = _material;
+
+                        builder.SetRenderAttachment(bloomParamsTex, 0, AccessFlags.Write);
+                        builder.SetRenderAttachment(surfaceParamsTex, 1, AccessFlags.Write);
+                        if (resourceData.activeDepthTexture.IsValid())
+                        {
+                            builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Read);
+                        }
+                        builder.AllowGlobalStateModification(true);
+
+                        builder.SetRenderFunc((DrawOverridesPassData data, RasterGraphContext ctx) =>
+                        {
+                            var entries = data.entries;
+                            for (int i = 0; i < entries.Count; i++)
+                            {
+                                var e = entries[i];
+                                if (e.renderer == null) continue;
+
+                                ctx.cmd.SetGlobalVector(OverrideBloomFactorId, e.bloomFactor);
+                                ctx.cmd.SetGlobalVector(OverrideSurfaceFactorId, e.surfaceFactor);
+                                ctx.cmd.SetGlobalFloat(OverrideUseAlphaClipId, e.isSprite ? 1f : 0f);
+                                for (int s = 0; s < e.submeshCount; s++)
+                                {
+                                    ctx.cmd.DrawRenderer(e.renderer, data.material, s, 2);
+                                }
+                            }
+                        });
+                    }
+                }
+
                 // 2. Downsampled Kawase blur ping-pong
                 int ds = Mathf.Max(1, _settings.downsample);
                 var blurDesc = baseDesc;
@@ -264,14 +389,21 @@ namespace ShadowPuzzle
                 for (int i = 0; i < iterations; i++)
                 {
                     float offset = i * _settings.blurSpread + 0.5f;
+                    bool useWeightedPass = hasOverrides && i == 0;
                     using (var builder = renderGraph.AddRasterRenderPass<BlurPassData>($"SelectiveBloom_Blur_{i}", out var passData))
                     {
                         passData.source = currentSrc;
+                        passData.bloomParamsTex = bloomParamsTex;
+                        passData.useWeightedPass = useWeightedPass;
                         passData.material = _material;
                         passData.mpb = _mpb;
                         passData.blurOffset = offset;
 
                         builder.UseTexture(currentSrc, AccessFlags.Read);
+                        if (useWeightedPass)
+                        {
+                            builder.UseTexture(bloomParamsTex, AccessFlags.Read);
+                        }
                         builder.SetRenderAttachment(currentDst, 0, AccessFlags.Write);
 
                         builder.SetRenderFunc((BlurPassData data, RasterGraphContext ctx) =>
@@ -280,7 +412,12 @@ namespace ShadowPuzzle
                             data.mpb.SetTexture(BlitTextureId, data.source);
                             data.mpb.SetVector(BlitScaleBiasId, new Vector4(1f, 1f, 0f, 0f));
                             data.mpb.SetFloat(BlurOffsetId, data.blurOffset);
-                            ctx.cmd.DrawProcedural(Matrix4x4.identity, data.material, 0, MeshTopology.Triangles, 3, 1, data.mpb);
+                            if (data.useWeightedPass)
+                            {
+                                data.mpb.SetTexture(BloomParamsTexId, data.bloomParamsTex);
+                            }
+                            int passIndex = data.useWeightedPass ? 3 : 0;
+                            ctx.cmd.DrawProcedural(Matrix4x4.identity, data.material, passIndex, MeshTopology.Triangles, 3, 1, data.mpb);
                         });
                     }
 
@@ -293,6 +430,8 @@ namespace ShadowPuzzle
                 {
                     passData.blurTex = currentSrc;
                     passData.maskTex = maskTex;
+                    passData.surfaceParamsTex = surfaceParamsTex;
+                    passData.hasOverrides = hasOverrides;
                     passData.material = _material;
                     passData.mpb = _mpb;
                     passData.bloomIntensity = _settings.bloomIntensity;
@@ -301,6 +440,10 @@ namespace ShadowPuzzle
 
                     builder.UseTexture(currentSrc, AccessFlags.Read);
                     builder.UseTexture(maskTex, AccessFlags.Read);
+                    if (hasOverrides)
+                    {
+                        builder.UseTexture(surfaceParamsTex, AccessFlags.Read);
+                    }
                     builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.Write);
 
                     builder.SetRenderFunc((CompositePassData data, RasterGraphContext ctx) =>
@@ -309,10 +452,18 @@ namespace ShadowPuzzle
                         data.mpb.SetTexture(BlitTextureId, data.blurTex);
                         data.mpb.SetVector(BlitScaleBiasId, new Vector4(1f, 1f, 0f, 0f));
                         data.mpb.SetTexture(SelectiveMaskTexId, data.maskTex);
-                        data.mpb.SetFloat(BloomIntensityId, data.bloomIntensity);
-                        data.mpb.SetFloat(SurfaceBoostId, data.surfaceBoost);
-                        data.mpb.SetColor(TintColorId, data.tintColor);
-                        ctx.cmd.DrawProcedural(Matrix4x4.identity, data.material, 1, MeshTopology.Triangles, 3, 1, data.mpb);
+                        if (data.hasOverrides)
+                        {
+                            data.mpb.SetTexture(SurfaceParamsTexId, data.surfaceParamsTex);
+                            ctx.cmd.DrawProcedural(Matrix4x4.identity, data.material, 4, MeshTopology.Triangles, 3, 1, data.mpb);
+                        }
+                        else
+                        {
+                            data.mpb.SetFloat(BloomIntensityId, data.bloomIntensity);
+                            data.mpb.SetFloat(SurfaceBoostId, data.surfaceBoost);
+                            data.mpb.SetColor(TintColorId, data.tintColor);
+                            ctx.cmd.DrawProcedural(Matrix4x4.identity, data.material, 1, MeshTopology.Triangles, 3, 1, data.mpb);
+                        }
                     });
                 }
             }

@@ -7,6 +7,8 @@ public class SparkleController : MonoBehaviour
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRecalled;
     [SerializeField] private Animator _animator;
     [SerializeField] private Transform _object;
+    [ColorUsage(false, true)]
+    public Color _tintColor = Color.white;
 
     private void OnEnable()
     {
@@ -25,7 +27,7 @@ public class SparkleController : MonoBehaviour
         var block = other as PuzzleBlockController;
         if (block != null && !block.IsPreviewBlock && block.GridPos == this._gridPos)
         {
-            block.StartSparkle();
+            block.StartSparkle(_tintColor);
             _animator.enabled = false;
             _object.gameObject.SetActive(false);
         }

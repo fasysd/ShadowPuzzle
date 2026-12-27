@@ -69,6 +69,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7257874850046280904, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
       insertIndex: -1
       addedObject: {fileID: -5521288169230414026}
+    - targetCorrespondingSourceObject: {fileID: -7257874850046280904, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8138581882696160194}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
 --- !u!1 &3850080092459746067 stripped
 GameObject:
@@ -95,6 +98,7 @@ MonoBehaviour:
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _selectiveBloomOverride: {fileID: 8138581882696160194}
   _isPreviewBlock: 0
 --- !u!114 &-145300405408731621
 MonoBehaviour:
@@ -136,3 +140,23 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+--- !u!114 &8138581882696160194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3850080092459746067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 0
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideBloomIntensity: 0
+  bloomIntensity: 1.4
+  overrideSurfaceBoost: 0
+  surfaceBoost: 0.35

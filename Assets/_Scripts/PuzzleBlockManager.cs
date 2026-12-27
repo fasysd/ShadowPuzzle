@@ -196,7 +196,6 @@ public class PuzzleBlockManager : MonoBehaviour
                 _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
                 newBlock.PlaceBlock();
                 RecallPlaceableBlockHitBox(newBlock.GridPos);
-                SpawnPlaceableBlockHitBox(newBlock);
 
                 return newBlock;
             }

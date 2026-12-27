@@ -318,6 +318,7 @@ MonoBehaviour:
   _onAnyPuzzleBlockChangeState: {fileID: 0}
   _onAnyPuzzleBlockPlaced: {fileID: 0}
   _onAnyPuzzleBlockRecalled: {fileID: 0}
+  _selectiveBloomOverride: {fileID: 0}
   _isPreviewBlock: 0
 --- !u!114 &959648401
 MonoBehaviour:
@@ -532,6 +533,7 @@ MonoBehaviour:
   _onAnyPuzzleBlockChangeState: {fileID: 0}
   _onAnyPuzzleBlockPlaced: {fileID: 0}
   _onAnyPuzzleBlockRecalled: {fileID: 0}
+  _selectiveBloomOverride: {fileID: 0}
   _isPreviewBlock: 0
 --- !u!114 &1047028765
 MonoBehaviour:
@@ -1202,6 +1204,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5934798921895649993, guid: 3cf2df9da51b1164f834f23de79b5b04, type: 3}
+      propertyPath: _tintColor.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 5934798921895649993, guid: 3cf2df9da51b1164f834f23de79b5b04, type: 3}
+      propertyPath: _tintColor.g
+      value: 0.64705884
+      objectReference: {fileID: 0}
+    - target: {fileID: 5934798921895649993, guid: 3cf2df9da51b1164f834f23de79b5b04, type: 3}
+      propertyPath: _tintColor.r
+      value: 0.3764706
+      objectReference: {fileID: 0}
     - target: {fileID: 7811622714591348839, guid: 3cf2df9da51b1164f834f23de79b5b04, type: 3}
       propertyPath: m_Name
       value: Sparkle_CrescentMoon
@@ -1259,6 +1273,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6654415605877488320, guid: 7025697d1e2509b4194153a5b75a206f, type: 3}
+      propertyPath: _tintColor.b
+      value: 0.9490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 6654415605877488320, guid: 7025697d1e2509b4194153a5b75a206f, type: 3}
+      propertyPath: _tintColor.g
+      value: 0.94509804
+      objectReference: {fileID: 0}
     - target: {fileID: 7614334752255857224, guid: 7025697d1e2509b4194153a5b75a206f, type: 3}
       propertyPath: m_Name
       value: Sparkle_CandleLantern
@@ -1282,15 +1304,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5202158493584670190, guid: cd73658966375944bb690ecfaae3058e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.83
-      objectReference: {fileID: 0}
-    - target: {fileID: 5202158493584670190, guid: cd73658966375944bb690ecfaae3058e, type: 3}
-      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5202158493584670190, guid: cd73658966375944bb690ecfaae3058e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5202158493584670190, guid: cd73658966375944bb690ecfaae3058e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.25
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5202158493584670190, guid: cd73658966375944bb690ecfaae3058e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1320,6 +1342,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7526085804771425579, guid: cd73658966375944bb690ecfaae3058e, type: 3}
+      propertyPath: _tintColor.b
+      value: 0.46666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 7526085804771425579, guid: cd73658966375944bb690ecfaae3058e, type: 3}
+      propertyPath: _tintColor.g
+      value: 0.83137256
+      objectReference: {fileID: 0}
+    - target: {fileID: 7526085804771425579, guid: cd73658966375944bb690ecfaae3058e, type: 3}
+      propertyPath: _tintColor.r
+      value: 0.1764706
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1337,6 +1371,6 @@ SceneRoots:
   - {fileID: 18339316}
   - {fileID: 1047028769}
   - {fileID: 959648405}
-  - {fileID: 3040137019129871718}
   - {fileID: 5596380211912154226}
+  - {fileID: 3040137019129871718}
   - {fileID: 4882714760193611127}
