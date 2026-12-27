@@ -14,8 +14,6 @@ public class PlaceableBlockHitBox : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, 40f, layerMask))
         {
-            Debug.Log(hit.collider.name);
-
             // Nếu collider đầu tiên thuộc PuzzleBlock thì không chọn gì
             if (hit.collider.gameObject.layer == LayerMask.NameToLayer("PuzzleBlock") )
                 return null;
@@ -34,5 +32,15 @@ public class PlaceableBlockHitBox : MonoBehaviour
     {
         _gridPos = gridPos;
         this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * cellSize;
+    }
+
+    private void LateUpdate()
+    {
+        Transform cam = Camera.main.transform;
+
+        transform.rotation = Quaternion.LookRotation(
+            transform.position - cam.position,
+            cam.up
+        );
     }
 }

@@ -10,6 +10,8 @@ public class CameraController : MonoBehaviour
 
     [SerializeField, Range(0f, -89f)] private float minVerticalAngle = -45f;
     [SerializeField, Range(0f, 89f)] private float maxVerticalAngle = 45f;
+    [SerializeField, Min(0)] private float minSize = 10f;
+    [SerializeField, Min(1)] private float maxSize = 30f;
 
     private float _horizontalAngle;
     private float _verticalAngle;
@@ -44,6 +46,11 @@ public class CameraController : MonoBehaviour
         );
 
         UpdateCameraTransform();
+    }
+
+    public void ScaleCamera(float delta)
+    {
+        Camera.main.fieldOfView = Mathf.Clamp(Camera.main.fieldOfView + delta, minSize, maxSize);
     }
 
     private void UpdateCameraTransform()
