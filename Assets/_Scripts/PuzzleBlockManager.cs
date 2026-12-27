@@ -263,7 +263,6 @@ public class PuzzleBlockManager : MonoBehaviour
             _gridPuzzleBlock.Remove(item.GridPos);
             item.RecallBlock();
         }
-        RefreshPlaceableBlockHitBox();
 
         return true;
     }
@@ -326,8 +325,6 @@ public class PuzzleBlockManager : MonoBehaviour
             deleteBlock.RecallBlock();
         }
         deletedBlockDataList.Add(oldBlockData);
-
-        RefreshPlaceableBlockHitBox();
 
         return true;
     }

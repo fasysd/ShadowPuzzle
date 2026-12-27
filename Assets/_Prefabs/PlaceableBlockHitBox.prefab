@@ -78,7 +78,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6957732522808635640}
   - component: {fileID: 1711948397870457688}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PlaceableBlockHitBox_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

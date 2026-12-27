@@ -1,5 +1,30 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7174038182655241015
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 668cdb1609ac3f64f9a3b647de9c2843, type: 3}
+  m_Name: SelectiveBloomFeature
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomFeature
+  m_Active: 1
+  settings:
+    glowLayerMask:
+      serializedVersion: 2
+      m_Bits: 4096
+    renderPassEvent: 500
+    tintColor: {r: 1024, g: 1024, b: 1024, a: 1}
+    bloomIntensity: 2.09
+    surfaceBoost: 1.1
+    downsample: 2
+    blurIterations: 4
+    blurSpread: 1.25
+    bloomShader: {fileID: 4800000, guid: 0e03d3105c1602e4a9bc71f05fb64c53, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +52,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 2128171736052122580}
-  m_RendererFeatureMap: ad6b866f10d7b46cd4c3691cebc8881dl
+  - {fileID: -7174038182655241015}
+  m_RendererFeatureMap: ad6b866f10d7b46cd4c3691cebc8881dc9d4be5548b2709cl
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

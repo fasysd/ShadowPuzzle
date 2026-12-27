@@ -9,13 +9,14 @@ public class PlaceableBlockHitBox : MonoBehaviour
 
         int layerMask = LayerMask.GetMask(
             "PlaceableBlockHitBox",
-            "PuzzleBlock"
+            "PuzzleBlock",
+            "GlowPuzzleBlock"
         );
 
         if (Physics.Raycast(ray, out RaycastHit hit, 40f, layerMask))
         {
             // Nếu collider đầu tiên thuộc PuzzleBlock thì không chọn gì
-            if (hit.collider.gameObject.layer == LayerMask.NameToLayer("PuzzleBlock") )
+            if (hit.collider.gameObject.layer == LayerMask.NameToLayer("PuzzleBlock") || hit.collider.gameObject.layer == LayerMask.NameToLayer("GlowPuzzleBlock"))
                 return null;
 
             return hit.collider.GetComponent<PlaceableBlockHitBox>();
