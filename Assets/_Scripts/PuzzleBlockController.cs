@@ -51,13 +51,16 @@ public class PuzzleBlockController : MonoBehaviour
     [SerializeField] private PuzzleBlockManager _puzzleBlockManager;
     [SerializeField] private bool _isStartBlock;
     [SerializeField] private Outline _outline;
-    [SerializeField] private VoidEventChannelSO _onAnyPuzzleBlockChangeState;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockChangeState;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockPlaced;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRecalled;
 
     [SerializeField] private bool _isPreviewBlock = false;
 
     public PuzzleBlockManager PuzzleBlockManager => _puzzleBlockManager;
     public bool IsStable => _isActing == false;
     public bool IsStartBlock => _isStartBlock;
+    public bool IsPreviewBlock => _isPreviewBlock;
     public int BlockID => _blockID;
     public Vector3Int GridPos => _gridPos;
 
@@ -73,7 +76,11 @@ public class PuzzleBlockController : MonoBehaviour
 
     private void OnDestroy()
     {
-        _onAnyPuzzleBlockChangeState.RaiseEvent();
+        if (_onAnyPuzzleBlockChangeState != null)
+            _onAnyPuzzleBlockChangeState.RaiseEvent(this);
+
+        if (_onAnyPuzzleBlockRecalled != null)
+            _onAnyPuzzleBlockRecalled.RaiseEvent(this);
     }
 
     public void InitializePreviewBlock(int blockID, PuzzleBlockManager puzzleBlockManager)
@@ -100,8 +107,10 @@ public class PuzzleBlockController : MonoBehaviour
         _gridPos = gridPos;
 
         this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * _puzzleBlockManager.CellSize;
-        _onAnyPuzzleBlockChangeState.RaiseEvent();
+        _onAnyPuzzleBlockChangeState.RaiseEvent(this);
         this.transform.localScale = Vector3.zero;
+        _onAnyPuzzleBlockChangeState.RaiseEvent(this);
+        _onAnyPuzzleBlockPlaced.RaiseEvent(this);
     }
 
     public void SetEditing(bool enable)
@@ -155,7 +164,7 @@ public class PuzzleBlockController : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / rotateDuration);
 
             transform.localScale = Vector3.one * Mathf.MoveTowards(from, to, t);
-            _onAnyPuzzleBlockChangeState.RaiseEvent();
+            _onAnyPuzzleBlockChangeState.RaiseEvent(this);
 
             yield return null;
         }
@@ -231,7 +240,7 @@ public class PuzzleBlockController : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / rotateDuration);
 
             transform.rotation = Quaternion.Slerp(from, to, t);
-            _onAnyPuzzleBlockChangeState.RaiseEvent();
+            _onAnyPuzzleBlockChangeState.RaiseEvent(this);
 
             yield return null;
         }
@@ -241,5 +250,13 @@ public class PuzzleBlockController : MonoBehaviour
         _isActing = false;
     }
 
-    
+    public void StartSparkle()
+    {
+        this.gameObject.layer = LayerMask.NameToLayer("GlowPuzzleBlock");
+    }
+
+    public void StopSparkle()
+    {
+        this.gameObject.layer = LayerMask.NameToLayer("PuzzleBlock");
+    }
 }

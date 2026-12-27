@@ -8,7 +8,7 @@ public class GameController : MonoBehaviour
     [SerializeField] float _cellSize = 1f;
 
     //Projecter Settings
-    [SerializeField] private VoidEventChannelSO _onAnyPuzzleBlockChangeState;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockChangeState;
     [SerializeField] private List<ParallelTextureProjector> _projectorList = new();
 
     private float _lastTimeUpdateShadow = -5;
@@ -23,7 +23,7 @@ public class GameController : MonoBehaviour
         _onAnyPuzzleBlockChangeState.OnEventRaised -= HandleOnAnyPuzzleBlockChangeState;
     }
 
-    private void HandleOnAnyPuzzleBlockChangeState()
+    private void HandleOnAnyPuzzleBlockChangeState(object value)
     {
         if (Time.time - _lastTimeUpdateShadow < Time.deltaTime)
             return;

@@ -92,7 +92,9 @@ MonoBehaviour:
   _puzzleBlockManager: {fileID: 0}
   _isStartBlock: 0
   _outline: {fileID: -7795315812393752172}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 78f638ef53f78f841a4f5f54e3c9a0c1, type: 2}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _isPreviewBlock: 0
 --- !u!114 &-7795315812393752172
 MonoBehaviour:

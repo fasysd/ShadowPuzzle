@@ -16,14 +16,14 @@ MonoBehaviour:
   settings:
     glowLayerMask:
       serializedVersion: 2
-      m_Bits: 4096
+      m_Bits: 12544
     renderPassEvent: 500
-    tintColor: {r: 1024, g: 1024, b: 1024, a: 1}
-    bloomIntensity: 2.09
-    surfaceBoost: 1.1
+    tintColor: {r: 0.9221514, g: 0.9221514, b: 0.9221514, a: 1}
+    bloomIntensity: 2
+    surfaceBoost: 0.44
     downsample: 2
-    blurIterations: 4
-    blurSpread: 1.25
+    blurIterations: 5
+    blurSpread: 1.32
     bloomShader: {fileID: 4800000, guid: 0e03d3105c1602e4a9bc71f05fb64c53, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:

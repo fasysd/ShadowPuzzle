@@ -13,9 +13,9 @@ TagManager:
   - UI
   - 
   - PuzzleBlock
-  - 'WallTop '
-  - WallLeft
-  - Floor
+  - GlowPuzzleBlock
+  - 
+  - Wall
   - PlaceableBlockHitBox
   - Glow
   - 
