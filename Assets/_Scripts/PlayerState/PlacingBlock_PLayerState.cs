@@ -13,6 +13,7 @@ public class PlacingBlock_PLayerState : IPlayerState
         {
             Debug.Log("Chưa chọn block để đặt!!!");
         }
+        ctx.PuzzleBlockManager.ShowPlaceableHitbox();
     }
 
     public void Exit(PlayerContext ctx)
@@ -27,6 +28,7 @@ public class PlacingBlock_PLayerState : IPlayerState
         {
             Debug.Log("Chưa có place block!!!");
         }
+        ctx.PuzzleBlockManager.HidePlaceableHitbox();
     }
 
     public void HandleInput(PlayerContext ctx)
@@ -39,7 +41,6 @@ public class PlacingBlock_PLayerState : IPlayerState
         else
         {
             ctx.PuzzleBlockManager.StopPreviewingBlock();
-            Debug.Log(1);
         }
 
         if (Mouse.current.middleButton.isPressed)

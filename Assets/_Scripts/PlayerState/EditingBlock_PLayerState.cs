@@ -65,6 +65,12 @@ public class EditingBlock_PLayerState : IPlayerState
                     return;
                 }
             }
+            else
+            {
+                ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
+                return;
+            }
+
         }
 
         if (Keyboard.current.wKey.wasReleasedThisFrame)

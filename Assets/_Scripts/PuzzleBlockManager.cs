@@ -78,11 +78,6 @@ public class PuzzleBlockManager : MonoBehaviour
                 Debug.LogWarning("Trùng grid pos!!!");
             }
         }
-
-        foreach (var item in _startBlock)
-        {
-            SpawnPlaceableBlockHitBox(item);
-        }
     }
 
     public PuzzleBlockController GetPuzzleBlock(Vector3Int gridPos)
@@ -100,6 +95,20 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         return _gridPuzzleBlock[gridPos];
+    }
+
+    public void ShowPlaceableHitbox()
+    {
+        RefreshPlaceableBlockHitBox();
+    }
+
+    public void HidePlaceableHitbox()
+    {
+        foreach (var item in _placeableBlockHitBoxPool)
+        {
+            if(item.gameObject.activeSelf)
+                item.gameObject.SetActive(false);
+        }
     }
 
     public void PreviewBlock(int id, Vector3Int gridPos)
