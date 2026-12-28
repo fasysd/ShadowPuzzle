@@ -62,6 +62,8 @@ public class PlayerStateMachine: MonoBehaviour
     public PlacingBlock_PLayerState PlacingBlock_PLayerState { get; private set; }
     public EditingBlock_PLayerState EditingBlock_PLayerState{ get; private set; }
 
+    private bool _lockHandleInput;
+
     private void Awake()
     {
         _playerContext = new PlayerContext(this, _cameraController, _commandHandleController, _puzzleBlockManager);
@@ -84,9 +86,11 @@ public class PlayerStateMachine: MonoBehaviour
         _currentStateName = nextState.GetType().Name;
     }
 
+    public void LockHandleInput(bool lockHandleInput) => _lockHandleInput = lockHandleInput;
+
     private void Update()
     {
-        if (CurrentState == null)
+        if (CurrentState == null || _lockHandleInput)
             return;
 
         CurrentState.HandleInput(_playerContext);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -48,6 +48,7 @@ public class ProjectionDataExtractor : MonoBehaviour
     /// <summary>
     /// Hàm 1: Phân tích ShadowDepthRT hiện tại và lưu dữ liệu vào bộ nhớ nội bộ.
     /// (Nếu chạy ở Play Mode sẽ dùng AsyncGPUReadback để không giật FPS; ở Edit Mode sẽ đọc đồng bộ).
+    /// Lưu ý: cần chờ vài frame mới có thể dùng Data
     /// </summary>
     public void CaptureData(bool alsoSaveToAsset = false)
     {
@@ -76,7 +77,7 @@ public class ProjectionDataExtractor : MonoBehaviour
     }
 
     /// <summary>
-    /// Hàm 2: Trích xuất dữ liệu bóng/ánh sáng đang được lưu nội bộ cho hệ thống bên ngoài sử dụng.
+    /// Hàm 2: Trích xuất dữ liệu bóng/ánh sáng đang được lưu nội bộ cho hệ thống bên ngoài sử dụng. Lưu ý: cần chạy CaptureData để lấy Data mới nhất.
     /// </summary>
     public ProjectionSnapshot ExtractData()
     {
