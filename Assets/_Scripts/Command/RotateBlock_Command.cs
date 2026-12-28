@@ -15,6 +15,9 @@ public class RotateBlock_Command : Command
 
     public override bool TryExecute()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockGridPos);
         if (!block.IsStable)
             return false;
@@ -26,6 +29,9 @@ public class RotateBlock_Command : Command
 
     public override bool TryUndo()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockGridPos);
         if (block == null || !block.IsStable)
             return false;

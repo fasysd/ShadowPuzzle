@@ -15,6 +15,9 @@ public class PlaceBlock_Command: Command
 
     public override bool TryExecute()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         var placeBlock = _puzzleBlockManager.PlaceBlockWithGridPos(_blockID, _gridPos);
 
         if (placeBlock != null)
@@ -28,6 +31,9 @@ public class PlaceBlock_Command: Command
     }
     public override bool TryUndo()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         var block = _puzzleBlockManager.GetPuzzleBlock(_gridPos);
         if (block != null && block.IsStable)
             return _puzzleBlockManager.TryRecallPuzzleBlockWithGridPos(_gridPos);

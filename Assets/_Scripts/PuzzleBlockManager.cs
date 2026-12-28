@@ -48,11 +48,15 @@ public class PuzzleBlockManager : MonoBehaviour
     [SerializeField] private float _cellSize;
     [SerializeField] private List<PuzzleBlockController> _startBlock;
     [SerializeField] private PlaceableBlockHitBox _placeableBlockHitBoxPrefab;
+    [SerializeField] private VoidEventChannelSO _onAllPuzzleBlockStable;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockStable;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockUnstable;
 
     public Vector3Int MinPos => _minPos;
     public Vector3Int MaxPos => _maxPos;
     public float CellSize => _cellSize;
     public bool IsPreviewingBlock => _isPreviewingBlock;
+    public bool IsAllPuzzleBlockStable => _unstablePuzzleBlock.Count == 0;
 
     private Dictionary<Vector3Int, PuzzleBlockController> _gridPuzzleBlock = new();
     private List<PuzzleBlockController> _previewBlock = new();
@@ -61,6 +65,7 @@ public class PuzzleBlockManager : MonoBehaviour
 
     private HashSet<Vector3Int> _activePlaceableBlockHitBox = new();
     private List<PlaceableBlockHitBox> _placeableBlockHitBoxPool = new();
+    private HashSet<Vector3Int> _unstablePuzzleBlock = new();
 
     private void Awake()
     {
@@ -78,6 +83,18 @@ public class PuzzleBlockManager : MonoBehaviour
                 Debug.LogWarning("Trùng grid pos!!!");
             }
         }
+    }
+
+    private void OnEnable()
+    {
+        _onAnyPuzzleBlockStable.OnEventRaised += HandleOnAnyPuzzleBlockStable;
+        _onAnyPuzzleBlockUnstable.OnEventRaised += HandleOnAnyPuzzleBlockUnstable;
+    }
+
+    private void OnDinable()
+    {
+        _onAnyPuzzleBlockStable.OnEventRaised -= HandleOnAnyPuzzleBlockStable;
+        _onAnyPuzzleBlockUnstable.OnEventRaised -= HandleOnAnyPuzzleBlockUnstable;
     }
 
     public PuzzleBlockController GetPuzzleBlock(Vector3Int gridPos)
@@ -416,5 +433,33 @@ public class PuzzleBlockManager : MonoBehaviour
         {
             SpawnPlaceableBlockHitBox(block);
         }
+    }
+
+    private void HandleOnAnyPuzzleBlockStable(object value)
+    {
+        PuzzleBlockController block = value as PuzzleBlockController;
+        if(block)
+        {
+            if (_unstablePuzzleBlock.Remove(block.GridPos))
+            {
+                if (IsAllPuzzleBlockStable)
+                    _onAllPuzzleBlockStable.RaiseEvent();
+            }
+            else
+                Debug.LogWarning("Block " + block.GridPos.ToString() + " không tồn tại!!!");
+        }
+        else
+            Debug.LogWarning("Không có Block được gửi vào OnAnyPuzzleBlockStable!!!");
+    }
+
+    private void HandleOnAnyPuzzleBlockUnstable(object value)
+    {
+        PuzzleBlockController block = value as PuzzleBlockController;
+        if (block)
+        {
+            _unstablePuzzleBlock.Add(block.GridPos);
+        }
+        else
+            Debug.LogWarning("Không có Block được gửi vào OnAnyPuzzleBlockUnstable!!!");
     }
 }

@@ -16,6 +16,9 @@ public class RecallBlock_Command : Command
 
     public override bool TryExecute()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         var block = _puzzleBlockManager.GetPuzzleBlock(_puzzleBlockData.GridPos);
         if(block.IsStable)
         {
@@ -26,6 +29,9 @@ public class RecallBlock_Command : Command
     }
     public override bool TryUndo()
     {
+        if (!_puzzleBlockManager.IsAllPuzzleBlockStable)
+            return false;
+
         foreach (var item in _deletedBlockDataList)
         {
             _puzzleBlockManager.PlaceBlockWithBlockData(item);

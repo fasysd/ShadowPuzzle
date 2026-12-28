@@ -55,6 +55,8 @@ public class PuzzleBlockController : MonoBehaviour
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockChangeState;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockPlaced;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRecalled;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockStable;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockUnstable;
     [SerializeField] private SelectiveBloomOverride _selectiveBloomOverride;
 
     [SerializeField] private bool _isPreviewBlock = false;
@@ -74,15 +76,6 @@ public class PuzzleBlockController : MonoBehaviour
         _outline.enabled = false;
         if(_isStartBlock)
             _isInitialized = true;
-    }
-
-    private void OnDestroy()
-    {
-        if (_onAnyPuzzleBlockChangeState != null)
-            _onAnyPuzzleBlockChangeState.RaiseEvent(this);
-
-        if (_onAnyPuzzleBlockRecalled != null)
-            _onAnyPuzzleBlockRecalled.RaiseEvent(this);
     }
 
     public void InitializePreviewBlock(int blockID, PuzzleBlockManager puzzleBlockManager)
@@ -109,10 +102,7 @@ public class PuzzleBlockController : MonoBehaviour
         _gridPos = gridPos;
 
         this.transform.position = new Vector3(gridPos.x, gridPos.y, gridPos.z) * _puzzleBlockManager.CellSize;
-        _onAnyPuzzleBlockChangeState.RaiseEvent(this);
         this.transform.localScale = Vector3.zero;
-        _onAnyPuzzleBlockChangeState.RaiseEvent(this);
-        _onAnyPuzzleBlockPlaced.RaiseEvent(this);
     }
 
     public void SetEditing(bool enable)
@@ -139,6 +129,7 @@ public class PuzzleBlockController : MonoBehaviour
         if (_isActing)
             return;
 
+        _onAnyPuzzleBlockPlaced.RaiseEvent(this);
         StartCoroutine(PlayScaling(0, 1));
     }
 
@@ -148,8 +139,9 @@ public class PuzzleBlockController : MonoBehaviour
             return;
 
         this.GetComponent<Collider>().enabled = false;
+        _onAnyPuzzleBlockRecalled.RaiseEvent(this);
         StartCoroutine(PlayScaling(1, 0));
-        Destroy(this.gameObject, 0.25f);
+        Destroy(this.gameObject, 0.3f);
     }
 
     private IEnumerator PlayScaling(float from, float to)
@@ -158,6 +150,7 @@ public class PuzzleBlockController : MonoBehaviour
 
         float elapsed = 0f;
         float rotateDuration = 0.25f;
+        _onAnyPuzzleBlockUnstable.RaiseEvent(this);
 
         while (elapsed < rotateDuration)
         {
@@ -171,9 +164,8 @@ public class PuzzleBlockController : MonoBehaviour
             yield return null;
         }
 
-        transform.localScale = Vector3.one;
-
         _isActing = false;
+        _onAnyPuzzleBlockStable.RaiseEvent(this);
     }
 
     public void RotateBlock(BlockRotateDirection direction)
@@ -230,6 +222,7 @@ public class PuzzleBlockController : MonoBehaviour
     private IEnumerator PlayRotate(Quaternion to)
     {
         _isActing = true;
+        _onAnyPuzzleBlockUnstable.RaiseEvent(this);
 
         Quaternion from = transform.rotation;
         float elapsed = 0f;
@@ -250,6 +243,7 @@ public class PuzzleBlockController : MonoBehaviour
         transform.rotation = to;
 
         _isActing = false;
+        _onAnyPuzzleBlockStable.RaiseEvent(this);
     }
 
     public void StartSparkle(Color color)
