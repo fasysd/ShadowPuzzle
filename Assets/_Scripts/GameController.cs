@@ -13,7 +13,7 @@ public class WinConditionChecker
 
     public bool CheckCondition()
     {
-        return _conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 95);
+        return _conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 98);
     }
 }
 
@@ -98,9 +98,11 @@ public class GameController : MonoBehaviour
         {
             Debug.Log("Điều kiện " + i + " :" + conditions[i].CheckCondition());
         }
-        if(doWin) 
-            _playerStateMachine.LockHandleInput(true);
-        else
-            _playerStateMachine.LockHandleInput(false);
+        if(doWin)
+        {
+            Debug.Log("Đủ điều kiện qua màn!!!");
+        }
+
+        _playerStateMachine.LockHandleInput(false);
     }
 }

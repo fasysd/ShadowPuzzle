@@ -48,13 +48,13 @@ public class PuzzleBlockController : MonoBehaviour
     #endregion
 
     [SerializeField] private int _blockID;
-    [SerializeField] private Vector3Int _gridPos;
-    [SerializeField] private PuzzleBlockManager _puzzleBlockManager;
-    [SerializeField] private bool _isStartBlock;
+    [SerializeField, ReadOnly] private Vector3Int _gridPos;
+    [SerializeField, ReadOnly] private PuzzleBlockManager _puzzleBlockManager;
     [SerializeField] private Outline _outline;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockChangeState;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockPlaced;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRecalled;
+    [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockRotated;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockStable;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockUnstable;
     [SerializeField] private SelectiveBloomOverride _selectiveBloomOverride;
@@ -63,7 +63,6 @@ public class PuzzleBlockController : MonoBehaviour
 
     public PuzzleBlockManager PuzzleBlockManager => _puzzleBlockManager;
     public bool IsStable => _isActing == false;
-    public bool IsStartBlock => _isStartBlock;
     public bool IsPreviewBlock => _isPreviewBlock;
     public int BlockID => _blockID;
     public Vector3Int GridPos => _gridPos;
@@ -74,8 +73,6 @@ public class PuzzleBlockController : MonoBehaviour
     private void Awake()
     {
         _outline.enabled = false;
-        if(_isStartBlock)
-            _isInitialized = true;
     }
 
     public void InitializePreviewBlock(int blockID, PuzzleBlockManager puzzleBlockManager)
@@ -217,6 +214,7 @@ public class PuzzleBlockController : MonoBehaviour
         Quaternion targetRotation = deltaRotation * this.transform.rotation;
 
         StartCoroutine(PlayRotate(targetRotation));
+        _onAnyPuzzleBlockRotated.RaiseEvent(this);
     }
 
     private IEnumerator PlayRotate(Quaternion to)

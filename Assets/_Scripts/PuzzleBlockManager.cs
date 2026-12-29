@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -46,7 +47,6 @@ public class PuzzleBlockManager : MonoBehaviour
     [SerializeField] private Vector3Int _minPos;
     [SerializeField] private Vector3Int _maxPos;
     [SerializeField] private float _cellSize;
-    [SerializeField] private List<PuzzleBlockController> _startBlock;
     [SerializeField] private PlaceableBlockHitBox _placeableBlockHitBoxPrefab;
     [SerializeField] private VoidEventChannelSO _onAllPuzzleBlockStable;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockStable;
@@ -66,22 +66,30 @@ public class PuzzleBlockManager : MonoBehaviour
     private HashSet<Vector3Int> _activePlaceableBlockHitBox = new();
     private List<PlaceableBlockHitBox> _placeableBlockHitBoxPool = new();
     private HashSet<Vector3Int> _unstablePuzzleBlock = new();
+    private Transform _puzzleBlockContainer, _placeableHitboxContainer;
+    private List<PuzzleBlockController> _startBlock;
 
     private void Awake()
     {
+        _puzzleBlockContainer = new GameObject("Puzzle Block Container").transform;
+        _placeableHitboxContainer = new GameObject("Placeable Hitbox Container").transform;
+        _startBlock = FindObjectsByType<PuzzleBlockController>().ToList();
+        foreach (var item in _startBlock)
+        {
+            item.transform.SetParent(_puzzleBlockContainer);
+            var pos = item.transform.position;
+            var gridPos = new Vector3Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y), Mathf.RoundToInt(pos.z));
+            item.Initialize(0, this, gridPos);
+            item.PlaceBlock();
+
+            _gridPuzzleBlock.TryAdd(item.GridPos, item);
+        }
+
         for (int i = 0; i < _inventory.Count; i++)
         {
             _previewBlock.Add(_inventory[i].InitializePrefab());
             _previewBlock[i].InitializePreviewBlock(i, this);
             _previewBlock[i].gameObject.SetActive(false);
-        }
-
-        foreach (var item in _startBlock)
-        {
-            if (!_gridPuzzleBlock.TryAdd(item.GridPos, item))
-            {
-                Debug.LogWarning("Trùng grid pos!!!");
-            }
         }
     }
 
@@ -95,6 +103,15 @@ public class PuzzleBlockManager : MonoBehaviour
     {
         _onAnyPuzzleBlockStable.OnEventRaised -= HandleOnAnyPuzzleBlockStable;
         _onAnyPuzzleBlockUnstable.OnEventRaised -= HandleOnAnyPuzzleBlockUnstable;
+    }
+
+    /// <summary>
+    /// Trả về ID cao nhất của PlaceBlockID trong màn, có thể xác định ID hợp lệ hoặc số lượng loại Block được chọn
+    /// </summary>
+    /// <returns></returns>
+    public int GetMaxPlaceBlockID()
+    {
+        return _inventory.Count - 1;
     }
 
     public PuzzleBlockController GetPuzzleBlock(Vector3Int gridPos)
@@ -212,6 +229,7 @@ public class PuzzleBlockManager : MonoBehaviour
                 newBlock.Initialize(id, this, gridPos);
                 _gridPuzzleBlock.Add(newBlock.GridPos, newBlock);
                 newBlock.PlaceBlock();
+                newBlock.transform.SetParent(_puzzleBlockContainer);
                 RecallPlaceableBlockHitBox(newBlock.GridPos);
 
                 return newBlock;
@@ -234,7 +252,7 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         var block = _gridPuzzleBlock[gridPos];
-        if (block.IsStartBlock)
+        if (_startBlock.Contains(block))
         {
             Debug.LogWarning("Không thể thu hồi Khối khởi đầu!!!");
             return false;
@@ -293,7 +311,7 @@ public class PuzzleBlockManager : MonoBehaviour
         }
 
         var block = _gridPuzzleBlock[gridPos];
-        if (block.IsStartBlock)
+        if (_startBlock.Contains(block))
         {
             Debug.LogWarning("Không thể thu hồi Khối khởi đầu!!!");
             return false;
@@ -365,12 +383,12 @@ public class PuzzleBlockManager : MonoBehaviour
             }
         }
 
-        PlaceableBlockHitBox result = GameObject.Instantiate(_placeableBlockHitBoxPrefab);
+        PlaceableBlockHitBox result = GameObject.Instantiate(_placeableBlockHitBoxPrefab, _placeableHitboxContainer);
         _placeableBlockHitBoxPool.Add(result);
         result.gameObject.SetActive(false);
         for (int i = 0; i < 5; i++)
         {
-            _placeableBlockHitBoxPool.Add(GameObject.Instantiate(_placeableBlockHitBoxPrefab));
+            _placeableBlockHitBoxPool.Add(GameObject.Instantiate(_placeableBlockHitBoxPrefab, _placeableHitboxContainer));
             _placeableBlockHitBoxPool[_placeableBlockHitBoxPool.Count - 1].gameObject.SetActive(false);
         }
 
@@ -440,8 +458,9 @@ public class PuzzleBlockManager : MonoBehaviour
         PuzzleBlockController block = value as PuzzleBlockController;
         if(block)
         {
-            if (_unstablePuzzleBlock.Remove(block.GridPos))
+            if (_unstablePuzzleBlock.Contains(block.GridPos))
             {
+                _unstablePuzzleBlock.Remove(block.GridPos);
                 if (IsAllPuzzleBlockStable)
                     _onAllPuzzleBlockStable.RaiseEvent();
             }

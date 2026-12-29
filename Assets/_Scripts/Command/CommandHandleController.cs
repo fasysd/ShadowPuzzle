@@ -12,6 +12,9 @@ public class CommandHandleController : MonoBehaviour
 {
     private Stack<Command> _history = new();
     private Stack<Command> _recalls = new();
+    [SerializeField] private ObjectEventChannelSO _onAnyCommandExecuted;
+    [SerializeField] private ObjectEventChannelSO _onAnyCommandUndone;
+    [SerializeField] private ObjectEventChannelSO _onAnyCommandRecalled;
 
     public void Execute(Command command)
     {
@@ -20,6 +23,7 @@ public class CommandHandleController : MonoBehaviour
 
         if (command.TryExecute())
         {
+            _onAnyCommandExecuted.RaiseEvent(command);
             _history.Push(command);
 
             if (_recalls.Count > 0)
@@ -37,6 +41,7 @@ public class CommandHandleController : MonoBehaviour
         var command = _history.Peek();
         if(command.TryUndo())
         {
+            _onAnyCommandUndone.RaiseEvent(command);
             _history.Pop();
             _recalls.Push(command);
         }
@@ -53,6 +58,7 @@ public class CommandHandleController : MonoBehaviour
         Command command = _recalls.Peek();
         if(command.TryExecute())
         {
+            _onAnyCommandRecalled.RaiseEvent(command);
             _recalls.Pop();
             _history.Push(command);
         }
