@@ -331,7 +331,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &918332463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,9 +590,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallelTextureProjector
   width: 18
   height: 18
-  maxDistance: 18.5
+  maxDistance: 20
   sourceSprite: {fileID: 0}
-  sourceTexture: {fileID: 2800000, guid: 9292f23f8f99f404d972deb576aedf75, type: 3}
+  sourceTexture: {fileID: 2800000, guid: 67ee67177b6aac743b7d311dc775826d, type: 3}
   color: {r: 1, g: 0.8330219, b: 0.6462264, a: 0.29803923}
   intensity: 45
   blockerLayers:
