@@ -20,6 +20,8 @@ public class SparkleController : MonoBehaviour
     [ColorUsage(false, true)]
     public Color _tintColor = Color.white;
 
+    public SparkleType Type => _sparkleType;
+
     private void Awake()
     {
         var pos = this.transform.position;

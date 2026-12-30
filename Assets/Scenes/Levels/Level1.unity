@@ -296,7 +296,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 41039154}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 41039157}
+        m_TargetAssemblyTypeName: InventorySlotUIController, Assembly-CSharp
+        m_MethodName: SelectBlockID
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &41039157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2612,7 +2624,7 @@ MonoBehaviour:
   _puzzleBlockManager: {fileID: 1787866473}
   _onAnyPlaceBlockSelected: {fileID: 11400000, guid: f9cdfec6b97d24e4ba062f2c52662ca7, type: 2}
   _onAnyEditingBlockSelected: {fileID: 11400000, guid: 522812e2202a5b34d83ce8039d20466b, type: 2}
-  _onAnyInventorySlotClicked: {fileID: 0}
+  _onAnyInventorySlotClicked: {fileID: 11400000, guid: bb3fb64a3f7cfff449bc1f8348c87d71, type: 2}
 --- !u!1 &1785600724
 GameObject:
   m_ObjectHideFlags: 0

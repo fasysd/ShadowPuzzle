@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockDataSO
   _displayName: "Kh\u1ED1i l\u0103ng k\xEDnh"
   _displayImage: {fileID: 8837741902864431926, guid: 6c88398b5799deb4aadaf2587ad75815, type: 3}
-  _prefab: {fileID: 630360651160715116, guid: bf8c443f391041a4a9c71584cc752df7, type: 3}
+  _prefab: {fileID: 6164086217675755803, guid: bf8c443f391041a4a9c71584cc752df7, type: 3}
