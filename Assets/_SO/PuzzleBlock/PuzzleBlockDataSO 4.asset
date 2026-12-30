@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510319ce20a2a1747bebaa0ef411de67, type: 3}
+  m_Name: PuzzleBlockDataSO 4
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockDataSO
+  _displayName: "Kh\u1ED1i ph\u1EA7n t\u01B0 tr\u1EE5"
+  _displayImage: {fileID: -3858591062223873343, guid: 0ba603edb4e5f354986fefbb6a948661, type: 3}
+  _prefab: {fileID: 6427155401620646853, guid: 09f4ccabd8bed654188cb2203b258a5b, type: 3}

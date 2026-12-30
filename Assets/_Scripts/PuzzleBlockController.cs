@@ -85,7 +85,7 @@ public class PuzzleBlockController : MonoBehaviour
         _puzzleBlockManager = puzzleBlockManager;
         _isPreviewBlock = true;
         this.GetComponent<Collider>().enabled = false;
-        this.transform.localScale = Vector3.one * 0.5f;
+        this.transform.localScale = Vector3.one;
     }
 
     public void Initialize(int blockID, PuzzleBlockManager puzzleBlockManager, Vector3Int gridPos)

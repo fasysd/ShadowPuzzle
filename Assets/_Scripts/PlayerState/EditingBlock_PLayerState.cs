@@ -1,10 +1,11 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EditingBlock_PLayerState : IPlayerState
+public class EditingBlock_PLayerState : PlayerState
 {
-    public void Enter(PlayerContext ctx)
+    public override void Enter(PlayerContext ctx)
     {
+        base.Enter(ctx);
         if (ctx.EditBlock != null)
         {
             Debug.Log("Đang tùy chỉnh Block: " + ctx.EditBlock);
@@ -16,8 +17,9 @@ public class EditingBlock_PLayerState : IPlayerState
         }
     }
 
-    public void Exit(PlayerContext ctx)
+    public override void Exit(PlayerContext ctx)
     {
+        base.Exit(ctx);
         if (ctx.EditBlock != null)
         {
             Debug.Log("Kết thúc tùy chỉnh Block: " + ctx.EditBlock);
@@ -30,30 +32,9 @@ public class EditingBlock_PLayerState : IPlayerState
         }
     }
 
-    public void HandleInput(PlayerContext ctx)
+    public override void HandleInput(PlayerContext ctx)
     {
-        if (Mouse.current.middleButton.isPressed)
-        {
-            Vector2 deltaPosScreenPointer = Mouse.current.delta.ReadValue();
-            ctx.MainCamera.RotateAroundTarget(deltaPosScreenPointer.normalized, 120 * Time.fixedDeltaTime);
-        }
-
-        if (Mouse.current.scroll.ReadValue().y != 0)
-        {
-            ctx.MainCamera.ScaleCamera(-Mouse.current.scroll.ReadValue().y * 160 * Time.fixedDeltaTime);
-        }
-
-        if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
-        {
-            ctx.CommandHandleController.Undo();
-            return;
-        }
-
-        if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
-        {
-            ctx.CommandHandleController.Recall();
-            return;
-        }
+        base.HandleInput(ctx);
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
@@ -73,9 +54,7 @@ public class EditingBlock_PLayerState : IPlayerState
             else
             {
                 ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
-                return;
             }
-
         }
 
         if (Keyboard.current.wKey.wasReleasedThisFrame)

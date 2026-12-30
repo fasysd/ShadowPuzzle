@@ -72,7 +72,7 @@ public class TutorialManager : MonoBehaviour
                     if (Mouse.current.scroll.ReadValue().y != 0)
                     {
                         _tutorialID++;
-                        _tutorialText.text = "Chọn khối bất kỳ để chuẩn bị đặt.";
+                        _tutorialText.text = "Chọn khối bất kỳ trong danh sách khối phía dưới để chuẩn bị đặt.";
                     }
                     break;
                 }

@@ -6,15 +6,15 @@ using UnityEngine;
 [Serializable]
 public class PuzzleBlockSlot
 {
-    [SerializeField] private PuzzleBlockController _puzzleBlockPrefab;
+    [SerializeField] private PuzzleBlockDataSO _puzzleBlockData;
     [SerializeField, Min(1)] private int _quantity;
 
-    public PuzzleBlockController PuzzleBlockPrefab => _puzzleBlockPrefab;
+    public PuzzleBlockDataSO PuzzleBlockData => _puzzleBlockData;
     public int Quantity => _quantity;
 
     public PuzzleBlockController InitializePrefab()
     {
-        return GameObject.Instantiate(_puzzleBlockPrefab);
+        return GameObject.Instantiate(_puzzleBlockData.Prefab).GetComponent<PuzzleBlockController>();
     }
 
     public bool TryGet()
@@ -52,6 +52,7 @@ public class PuzzleBlockManager : MonoBehaviour
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockStable;
     [SerializeField] private ObjectEventChannelSO _onAnyPuzzleBlockUnstable;
 
+    public List<PuzzleBlockSlot> Inventory => _inventory;
     public Vector3Int MinPos => _minPos;
     public Vector3Int MaxPos => _maxPos;
     public float CellSize => _cellSize;
@@ -68,6 +69,7 @@ public class PuzzleBlockManager : MonoBehaviour
     private HashSet<Vector3Int> _unstablePuzzleBlock = new();
     private Transform _puzzleBlockContainer, _placeableHitboxContainer;
     private List<PuzzleBlockController> _startBlock;
+
 
     private void Awake()
     {

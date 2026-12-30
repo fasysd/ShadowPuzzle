@@ -1,10 +1,14 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlacingBlock_PLayerState : IPlayerState
+public class PlacingBlock_PLayerState : PlayerState
 {
-    public void Enter(PlayerContext ctx)
+    bool _hasInventorySlotClickedThisFrame;
+    int _blockIdClicked;
+
+    public override void Enter(PlayerContext ctx)
     {
+        base.Enter(ctx);
         if (ctx.PlaceBlockID != -1)
         {
             Debug.Log("Đang đặt Block: " + ctx.PlaceBlockID);
@@ -16,8 +20,9 @@ public class PlacingBlock_PLayerState : IPlayerState
         ctx.PuzzleBlockManager.ShowPlaceableHitbox();
     }
 
-    public void Exit(PlayerContext ctx)
+    public override void Exit(PlayerContext ctx)
     {
+        base.Exit(ctx);
         if (ctx.PlaceBlockID != -1)
         {
             Debug.Log("Kết thúc đặt Block: " + ctx.PlaceBlockID);
@@ -31,8 +36,10 @@ public class PlacingBlock_PLayerState : IPlayerState
         ctx.PuzzleBlockManager.HidePlaceableHitbox();
     }
 
-    public void HandleInput(PlayerContext ctx)
+    public override void HandleInput(PlayerContext ctx)
     {
+        base.HandleInput(ctx);
+
         var placeableBlock = PlaceableBlockHitBox.RaycastPlaceableBlockHitBox(Mouse.current.position.ReadValue());
         if (placeableBlock != null)
         {
@@ -41,29 +48,6 @@ public class PlacingBlock_PLayerState : IPlayerState
         else
         {
             ctx.PuzzleBlockManager.StopPreviewingBlock();
-        }
-
-        if (Mouse.current.middleButton.isPressed)
-        {
-            Vector2 deltaPosScreenPointer = Mouse.current.delta.ReadValue();
-            ctx.MainCamera.RotateAroundTarget(deltaPosScreenPointer.normalized, 120 * Time.fixedDeltaTime);
-        }
-
-        if (Mouse.current.scroll.ReadValue().y != 0)
-        {
-            ctx.MainCamera.ScaleCamera(-Mouse.current.scroll.ReadValue().y * 160 * Time.fixedDeltaTime);
-        }
-
-        if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
-        {
-            ctx.CommandHandleController.Undo();
-            return;
-        }
-
-        if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
-        {
-            ctx.CommandHandleController.Recall();
-            return;
         }
 
         if (Mouse.current.leftButton.wasReleasedThisFrame)
@@ -76,39 +60,11 @@ public class PlacingBlock_PLayerState : IPlayerState
             }
         }
 
-        //Chọn khối khác
-
         if (Keyboard.current.escapeKey.wasReleasedThisFrame)
         {
             Debug.Log("Thoát đặt Block, trở về Idle");
             ctx.StateMachine.ChangeState(ctx.StateMachine.Idle_PLayerState);
             return;
-        }
-
-        if(Keyboard.current.digit1Key.wasReleasedThisFrame)
-        {
-            ctx.SetPlaceBlock(0);
-            Debug.Log(ctx.PlaceBlockID);
-        }
-        if (Keyboard.current.digit2Key.wasReleasedThisFrame)
-        {
-            ctx.SetPlaceBlock(1);
-            Debug.Log(ctx.PlaceBlockID);
-        }
-        if (Keyboard.current.digit3Key.wasReleasedThisFrame)
-        {
-            ctx.SetPlaceBlock(2);
-            Debug.Log(ctx.PlaceBlockID);
-        }
-        if (Keyboard.current.digit4Key.wasReleasedThisFrame)
-        {
-            ctx.SetPlaceBlock(3);
-            Debug.Log(ctx.PlaceBlockID);
-        }
-        if (Keyboard.current.digit5Key.wasReleasedThisFrame)
-        {
-            ctx.SetPlaceBlock(4);
-            Debug.Log(ctx.PlaceBlockID);
         }
     }
 }
