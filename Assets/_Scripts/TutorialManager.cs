@@ -82,7 +82,7 @@ public class TutorialManager : MonoBehaviour
                     {
                         _hasAnyPlaceBlockSelectedAtThisFrame = false;
                         _tutorialID++;
-                        _tutorialText.text = "Chọn hình dấu cộng ứng với vị trí mong muốn để đặt khối vào đó. Có thể đổi khối khác để đặt.";
+                        _tutorialText.text = "Chọn hình dấu cộng ứng với vị trí mong muốn để đặt khối vào đó. Chỉ có thể đặt khối bên cạnh khối bắt đầu hoặc có liên kết với khối bắt đầu. Có thể đổi khối khác để đặt lại trong danh sách.";
                     }
                     break;
                 }
@@ -112,7 +112,7 @@ public class TutorialManager : MonoBehaviour
                     {
                         _hasAnyEditingBlockRotatedAtThisFrame = false;
                         _tutorialID++;
-                        _tutorialText.text = "Dùng Backspace để thu hồi khối đang được tùy chỉnh. Lưu ý: không thể thu hồi khối bắt đầu!!!";
+                        _tutorialText.text = "Dùng Backspace để thu hồi khối đang được tùy chỉnh. Lưu ý: không thể thu hồi khối bắt đầu và thu hồi một khối có thể thu hồi khối bị mất liên kết với khối bắt đầu";
                     }
                     break;
                 }
@@ -152,7 +152,7 @@ public class TutorialManager : MonoBehaviour
                     {
                         _hasAnySparkleColletedAtThiFrame = false;
                         _tutorialID++;
-                        _tutorialText.text = "Chúc mừng!!! Bây giờ hãy cố gắng hoàn thành hình yêu cầu để qua màn và có thể thu thập hết các Dấu sáng xuất hiện nhé.";
+                        _tutorialText.text = "Chúc mừng!!! Bây giờ hãy cố gắng hoàn thành hình yêu cầu được chiếu trên tường để qua màn.";
                     }
                     break;
                 }

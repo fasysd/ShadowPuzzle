@@ -16,7 +16,7 @@ MonoBehaviour:
   settings:
     glowLayerMask:
       serializedVersion: 2
-      m_Bits: 12544
+      m_Bits: 20736
     renderPassEvent: 500
     tintColor: {r: 0.9221514, g: 0.9221514, b: 0.9221514, a: 1}
     bloomIntensity: 1

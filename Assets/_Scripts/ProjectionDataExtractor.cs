@@ -3,6 +3,7 @@ using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 #if UNITY_EDITOR
+using System.IO;
 using UnityEditor;
 #endif
 
@@ -20,6 +21,11 @@ public class ProjectionDataExtractor : MonoBehaviour
 
     [Header("Lưu ra ScriptableObject (Tùy chọn)")]
     [SerializeField] private ProjectionMaskData targetSaveAsset;
+
+    [Header("Xuất ảnh tham chiếu (Editor PNG)")]
+    [Tooltip("Cạnh lớn nhất (pixel) của ảnh PNG xuất ra, tự giữ đúng tỉ lệ Width/Height của Projector.")]
+    [Range(64, 2048)]
+    [SerializeField] private int exportResolution = 1024;
 
     /// <summary>Phát ra mỗi khi dữ liệu nội bộ vừa được phân tích xong.</summary>
     public event Action<ProjectionSnapshot> OnDataCaptured;
@@ -183,4 +189,201 @@ public class ProjectionDataExtractor : MonoBehaviour
 
         OnDataCaptured?.Invoke(_cachedSnapshot);
     }
+
+#if UNITY_EDITOR
+    /// <summary>
+    /// ContextMenu: Xuất ảnh PNG khớp 1:1 hệ tọa độ UV của Projector gồm bóng + source sprite/texture hiện tại.
+    /// </summary>
+    [ContextMenu("Export Projection PNG (Shadow + Source)")]
+    public void ExportProjectionPngContextMenu()
+    {
+        ExportReferencePng(includeSourceTexture: true);
+    }
+
+    /// <summary>
+    /// ContextMenu: Xuất ảnh PNG khớp 1:1 hệ tọa độ UV của Projector chỉ gồm vùng bóng trên nền trong suốt.
+    /// </summary>
+    [ContextMenu("Export Shadow Silhouette PNG (Transparent BG)")]
+    public void ExportShadowSilhouettePngContextMenu()
+    {
+        ExportReferencePng(includeSourceTexture: false);
+    }
+
+    private void ExportReferencePng(bool includeSourceTexture)
+    {
+        if (projector == null || targetWall == null)
+        {
+            Debug.LogWarning("[ProjectionDataExtractor] Chưa gán Projector hoặc TargetWall!");
+            return;
+        }
+
+        projector.UpdateShadowMap();
+        var shadowRT = projector.ShadowDepthRT;
+        if (shadowRT == null)
+        {
+            Debug.LogWarning("[ProjectionDataExtractor] Không thể cập nhật ShadowDepthRT!");
+            return;
+        }
+
+        int maxRes = Mathf.Clamp(exportResolution, 64, 2048);
+        float projW = Mathf.Max(0.01f, projector.width);
+        float projH = Mathf.Max(0.01f, projector.height);
+
+        int outW;
+        int outH;
+        if (projW >= projH)
+        {
+            outW = maxRes;
+            outH = Mathf.Max(1, Mathf.RoundToInt(maxRes * (projH / projW)));
+        }
+        else
+        {
+            outH = maxRes;
+            outW = Mathf.Max(1, Mathf.RoundToInt(maxRes * (projW / projH)));
+        }
+
+        string title = includeSourceTexture
+            ? "Export Projection PNG (Shadow + Source)"
+            : "Export Shadow Silhouette PNG";
+        string defaultFileName = includeSourceTexture
+            ? $"{projector.name}_Projection"
+            : $"{projector.name}_Shadow";
+
+        string relativePath = EditorUtility.SaveFilePanelInProject(
+            title,
+            defaultFileName,
+            "png",
+            "Chọn nơi lưu ảnh PNG",
+            "Assets");
+
+        if (string.IsNullOrEmpty(relativePath)) return;
+
+        // 1. Đọc depth từ ShadowDepthRT ở kích thước outW x outH
+        Color[] depthPixels;
+        RenderTexture depthRT = RenderTexture.GetTemporary(
+            outW, outH, 0, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear);
+        Texture2D tempDepthTex = null;
+        RenderTexture prevActive = RenderTexture.active;
+        try
+        {
+            Graphics.Blit(shadowRT, depthRT);
+            RenderTexture.active = depthRT;
+            tempDepthTex = new Texture2D(outW, outH, TextureFormat.RGBAFloat, false, true);
+            tempDepthTex.ReadPixels(new Rect(0, 0, outW, outH), 0, 0);
+            tempDepthTex.Apply();
+            depthPixels = tempDepthTex.GetPixels();
+        }
+        finally
+        {
+            RenderTexture.active = prevActive;
+            if (tempDepthTex != null) DestroyImmediate(tempDepthTex);
+            RenderTexture.ReleaseTemporary(depthRT);
+        }
+
+        // 2. Nếu cần, đọc sourceSprite/sourceTexture theo đúng _SpriteUVRect giống ParallelTextureProjector
+        Color[] srcPixels = null;
+        if (includeSourceTexture && (projector.sourceSprite != null || projector.sourceTexture != null))
+        {
+            Texture2D srcTex;
+            Vector2 scale;
+            Vector2 offset;
+
+            if (projector.sourceSprite != null && projector.sourceSprite.texture != null)
+            {
+                srcTex = projector.sourceSprite.texture;
+                Rect r = projector.sourceSprite.textureRect;
+                scale = new Vector2(r.width / srcTex.width, r.height / srcTex.height);
+                offset = new Vector2(r.x / srcTex.width, r.y / srcTex.height);
+            }
+            else
+            {
+                srcTex = projector.sourceTexture;
+                scale = Vector2.one;
+                offset = Vector2.zero;
+            }
+
+            if (srcTex != null && srcTex.width > 0 && srcTex.height > 0)
+            {
+                RenderTexture srcRT = RenderTexture.GetTemporary(
+                    outW, outH, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                Texture2D tempSrcTex = null;
+                prevActive = RenderTexture.active;
+                try
+                {
+                    Graphics.Blit(srcTex, srcRT, scale, offset);
+                    RenderTexture.active = srcRT;
+                    tempSrcTex = new Texture2D(outW, outH, TextureFormat.RGBA32, false);
+                    tempSrcTex.ReadPixels(new Rect(0, 0, outW, outH), 0, 0);
+                    tempSrcTex.Apply();
+                    srcPixels = tempSrcTex.GetPixels();
+                }
+                finally
+                {
+                    RenderTexture.active = prevActive;
+                    if (tempSrcTex != null) DestroyImmediate(tempSrcTex);
+                    RenderTexture.ReleaseTemporary(srcRT);
+                }
+            }
+        }
+
+        // 3. Ghép thành ảnh PNG (không dính texture của tường)
+        float threshold = ComputeWallDepthThreshold();
+        int pixelCount = outW * outH;
+        Color[] outPixels = new Color[pixelCount];
+        Color projColor = projector.color;
+
+        for (int i = 0; i < pixelCount; i++)
+        {
+            bool isShadow = depthPixels[i].r < threshold;
+
+            if (!includeSourceTexture)
+            {
+                outPixels[i] = isShadow
+                    ? new Color(0f, 0f, 0f, 1f)
+                    : new Color(0f, 0f, 0f, 0f);
+            }
+            else if (isShadow)
+            {
+                outPixels[i] = new Color(0f, 0f, 0f, 1f);
+            }
+            else if (srcPixels != null)
+            {
+                Color s = srcPixels[i];
+                float alpha = s.a * projColor.a;
+                outPixels[i] = new Color(
+                    s.r * projColor.r * alpha,
+                    s.g * projColor.g * alpha,
+                    s.b * projColor.b * alpha,
+                    1f);
+            }
+            else
+            {
+                outPixels[i] = new Color(projColor.r, projColor.g, projColor.b, 1f);
+            }
+        }
+
+        Texture2D outTex = new Texture2D(outW, outH, TextureFormat.RGBA32, false);
+        byte[] pngBytes;
+        try
+        {
+            outTex.SetPixels(outPixels);
+            outTex.Apply();
+            pngBytes = outTex.EncodeToPNG();
+        }
+        finally
+        {
+            DestroyImmediate(outTex);
+        }
+
+        string fullPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, relativePath);
+        File.WriteAllBytes(fullPath, pngBytes);
+        AssetDatabase.Refresh();
+
+        var savedAsset = AssetDatabase.LoadAssetAtPath<Texture2D>(relativePath);
+        if (savedAsset != null)
+            EditorGUIUtility.PingObject(savedAsset);
+
+        Debug.Log($"[ProjectionDataExtractor] Đã xuất PNG ({outW}x{outH}) tại '{relativePath}'.");
+    }
+#endif
 }

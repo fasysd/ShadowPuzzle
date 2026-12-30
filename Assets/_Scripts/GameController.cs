@@ -2,14 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Events;
 
 [Serializable]
-public class WinConditionChecker
+public class Condition
 {
+    [SerializeField] private ProjectorController _projector;
     [SerializeField] private ProjectionDataExtractor _projectionDataExtractor;
     [SerializeField] private ProjectionMaskData _conditionMask;
 
     public ProjectionDataExtractor ProjectionDataExtractor => _projectionDataExtractor;
+    public ProjectorController Projector => _projector;
 
     public bool CheckCondition()
     {
@@ -27,9 +30,10 @@ public class GameController : MonoBehaviour
 
     //Level Settings
     [SerializeField] private VoidEventChannelSO _onAllPuzzleBlockStable;
-    [SerializeField] private List<WinConditionChecker> conditions = new();
+    [SerializeField] private List<Condition> conditions = new();
+    [SerializeField] UnityEvent OnAllConditionFinish;
 
-    private bool _shouldCheckCondition, _shouldCheckCondition2;
+    private bool _shouldCheckCondition;
     private bool _shouldUpdateShadowMap;
 
     private void OnEnable()
@@ -91,16 +95,17 @@ public class GameController : MonoBehaviour
             if(!conditions[i].CheckCondition())
             {
                 doWin = false;
-                break;
+                conditions[i].Projector.PlayIdleClip();
+            }
+            else
+            {
+                conditions[i].Projector.PlayWinClip();
             }
         }
-        for (int i = 0; i < conditions.Count; i++)
-        {
-            Debug.Log("Điều kiện " + i + " :" + conditions[i].CheckCondition());
-        }
+
         if(doWin)
         {
-            Debug.Log("Đủ điều kiện qua màn!!!");
+            OnAllConditionFinish?.Invoke();
         }
 
         _playerStateMachine.LockHandleInput(false);

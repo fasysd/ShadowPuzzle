@@ -18,8 +18,8 @@ TagManager:
   - Wall
   - PlaceableBlockHitBox
   - Glow
-  - 
-  - 
+  - Button3D
+  - GlowButton3D
   - 
   - 
   - 
