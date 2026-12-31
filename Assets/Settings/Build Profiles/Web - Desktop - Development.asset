@@ -31,6 +31,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Levels/Level1/Level1.unity
     m_guid: 02f6d8f0d3aeef2479439aa0c6016c08
+  - m_enabled: 1
+    m_path: Assets/Levels/Level2/Level2.unity
+    m_guid: f6659fbac85e1214a8eff476180abde5
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

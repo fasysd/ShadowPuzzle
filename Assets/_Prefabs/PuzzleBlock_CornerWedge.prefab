@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1164447191474913040, guid: 2f0aa3647f83896479d8240048150820, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.133
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1164447191474913040, guid: 2f0aa3647f83896479d8240048150820, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.147
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1164447191474913040, guid: 2f0aa3647f83896479d8240048150820, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3031261822743232212, guid: 2f0aa3647f83896479d8240048150820, type: 3}
       propertyPath: m_Name
-      value: PuzzleBlocker_CornerWedge
+      value: PuzzleBlock_CornerWedge
       objectReference: {fileID: 0}
     - target: {fileID: 3031261822743232212, guid: 2f0aa3647f83896479d8240048150820, type: 3}
       propertyPath: m_Layer

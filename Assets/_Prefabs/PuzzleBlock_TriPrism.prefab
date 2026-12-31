@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8170790979617365673, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.50717
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8170790979617365673, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.89404
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8170790979617365673, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.47863
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8170790979617365673, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5569677229889163477, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_Name
-      value: WoodBlock_TriPrism
+      value: PuzzleBlock_TriPrism
       objectReference: {fileID: 0}
     - target: {fileID: -5569677229889163477, guid: f35ff005328f7784a9e84df586939b45, type: 3}
       propertyPath: m_Layer

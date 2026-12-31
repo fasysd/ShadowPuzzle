@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34679ef2dda3cb847b9a411143b0be57, type: 3}
-  m_Name: Level1_Oz
+  m_Name: 1_Oz
   m_EditorClassIdentifier: Assembly-CSharp::ProjectionMaskData
   dataName: New Mask
   lastModifiedTime: 2026-12-30 16:51:19

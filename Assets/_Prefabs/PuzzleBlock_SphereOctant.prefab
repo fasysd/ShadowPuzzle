@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -5835757572885172970, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
       propertyPath: m_Name
-      value: PuzzleBlocker_SphereOctant
+      value: PuzzleBlock_SphereOctant
       objectReference: {fileID: 0}
     - target: {fileID: -5835757572885172970, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
       propertyPath: m_Layer
@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5623163182454314968, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.164
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5623163182454314968, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
       propertyPath: m_LocalPosition.y

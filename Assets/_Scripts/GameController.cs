@@ -7,21 +7,28 @@ using UnityEngine.Events;
 [Serializable]
 public class Condition
 {
-    [SerializeField] private ProjectorController _projector;
     [SerializeField] private ProjectionDataExtractor _projectionDataExtractor;
     [SerializeField] private ProjectionMaskData _conditionMask;
+    [SerializeField] private UnityEvent _onFinishCondition;
+    [SerializeField] private UnityEvent _onUnfinishCondition;
 
     public ProjectionDataExtractor ProjectionDataExtractor => _projectionDataExtractor;
-    public ProjectorController Projector => _projector;
 
     public bool CheckCondition()
     {
-        return _conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 98);
+        if(_conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 98))
+        {
+            _onFinishCondition?.Invoke();
+            return true;
+        }
+        _onUnfinishCondition?.Invoke();
+        return false;
     }
 }
 
 public class GameController : MonoBehaviour
 {
+    [SerializeField, Range(1, 10)] private int _levelID = 1;
     [SerializeField] private PlayerStateMachine _playerStateMachine;
 
     //Projecter Settings
@@ -29,17 +36,24 @@ public class GameController : MonoBehaviour
     [SerializeField] private List<ParallelTextureProjector> _projectorList = new();
 
     //Level Settings
+    [SerializeField] private ObjectEventChannelSO _onAnySparkleCollected;
+    [SerializeField] private ObjectEventChannelSO _onAnySparkleUnCollected;
     [SerializeField] private VoidEventChannelSO _onAllPuzzleBlockStable;
     [SerializeField] private List<Condition> conditions = new();
     [SerializeField] UnityEvent OnAllConditionFinish;
 
     private bool _shouldCheckCondition;
     private bool _shouldUpdateShadowMap;
+    private bool _lanternCollected;
+    private bool _moonCollected;
+    private bool _starCollected;
 
     private void OnEnable()
     {
         _onAnyPuzzleBlockChangeState.OnEventRaised += HandleOnAnyPuzzleBlockChangeState;
         _onAllPuzzleBlockStable.OnEventRaised += HandleOnAllPuzzleBlockStable;
+        _onAnySparkleCollected.OnEventRaised += HandleOnAnySparkleCollected;
+        _onAnySparkleUnCollected.OnEventRaised += HandleOnAnySparkleUnCollected;
 
     }
 
@@ -47,6 +61,8 @@ public class GameController : MonoBehaviour
     {
         _onAnyPuzzleBlockChangeState.OnEventRaised -= HandleOnAnyPuzzleBlockChangeState;
         _onAllPuzzleBlockStable.OnEventRaised -= HandleOnAllPuzzleBlockStable;
+        _onAnySparkleCollected.OnEventRaised -= HandleOnAnySparkleCollected;
+        _onAnySparkleUnCollected.OnEventRaised -= HandleOnAnySparkleUnCollected;
     }
 
     private void HandleOnAnyPuzzleBlockChangeState(object value)
@@ -95,19 +111,67 @@ public class GameController : MonoBehaviour
             if(!conditions[i].CheckCondition())
             {
                 doWin = false;
-                conditions[i].Projector.PlayIdleClip();
-            }
-            else
-            {
-                conditions[i].Projector.PlayWinClip();
             }
         }
 
         if(doWin)
         {
             OnAllConditionFinish?.Invoke();
+            SaveData();
         }
 
         _playerStateMachine.LockHandleInput(false);
+    }
+
+    private void HandleOnAnySparkleCollected(object value)
+    {
+        SparkleController sparkle = value as SparkleController;
+        if (sparkle)
+        {
+            switch (sparkle.Type)
+            {
+                case SparkleType.Lantern:
+                    _lanternCollected = true; break;
+                case SparkleType.Moon:
+                    _moonCollected = true; break;
+                case SparkleType.Star:
+                    _starCollected = true; break;
+            }
+        }
+    }
+
+    private void HandleOnAnySparkleUnCollected(object value)
+    {
+        SparkleController sparkle = value as SparkleController;
+        if (sparkle)
+        {
+            switch (sparkle.Type)
+            {
+                case SparkleType.Lantern:
+                    _lanternCollected = false; break;
+                case SparkleType.Moon:
+                    _moonCollected = false; break;
+                case SparkleType.Star:
+                    _starCollected = false; break;
+            }
+        }
+    }
+
+    private void SaveData()
+    {
+        LevelSaveData levelData = new LevelSaveData()
+        {
+            levelID = _levelID,
+            finished = true,
+            lanternCollected = _lanternCollected,
+            moonCollected = _moonCollected,
+            starCollected = _starCollected,
+        };
+        LevelSaveData nextLevelData = new LevelSaveData()
+        {
+            levelID = _levelID + 1,
+        };
+        SaveManager.SetLevel(levelData);
+        SaveManager.SetLevel(nextLevelData);
     }
 }

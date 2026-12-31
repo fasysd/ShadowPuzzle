@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -1886136088456747689, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.50717
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1886136088456747689, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.89404
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1886136088456747689, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.47863
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -1886136088456747689, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -205354948770990781, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_Name
-      value: WoodBlock_HalfCylinder
+      value: PuzzleBlock_HalfCylinder
       objectReference: {fileID: 0}
     - target: {fileID: -205354948770990781, guid: f91580b720badf344878f18142994bf7, type: 3}
       propertyPath: m_Layer

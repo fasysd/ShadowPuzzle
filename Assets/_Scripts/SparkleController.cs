@@ -49,6 +49,7 @@ public class SparkleController : MonoBehaviour
             block.StartSparkle(_tintColor);
             _animator.enabled = false;
             _object.gameObject.SetActive(false);
+            SparkleSFXSourceController.Instance.Play();
             _onAnySparkleColleted.RaiseEvent(this);
         }
     }

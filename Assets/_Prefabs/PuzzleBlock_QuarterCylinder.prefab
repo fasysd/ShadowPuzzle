@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 749266267988259389, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.079
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 749266267988259389, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.651
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 749266267988259389, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       propertyPath: m_Name
-      value: PuzzleBlocker_QuarterCylinder
+      value: PuzzleBlock_QuarterCylinder
       objectReference: {fileID: 0}
     - target: {fileID: 814983191978665425, guid: 4c969863ab8af65418d12342d67cb9e0, type: 3}
       propertyPath: m_Layer

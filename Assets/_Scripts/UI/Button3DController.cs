@@ -46,7 +46,6 @@ public class Button3DController : MonoBehaviour
             _onClicked.Invoke();
             _hasPressed = false;
             this.gameObject.layer = LayerMask.NameToLayer("Button3D");
-            Debug.Log(this.name);
         }
     }
 }

@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5907257623404547013, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.50717
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5907257623404547013, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.89404
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5907257623404547013, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.47863
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5907257623404547013, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6782193909951570066, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_Name
-      value: WoodBlock_HalfBox
+      value: PuzzleBlock_HalfBox
       objectReference: {fileID: 0}
     - target: {fileID: 6782193909951570066, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
       propertyPath: m_Layer

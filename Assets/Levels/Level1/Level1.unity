@@ -148,15 +148,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1083d0547cc7ab941ada8518a7aa814b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
+  _levelID: 1
   _playerStateMachine: {fileID: 1763743276}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _projectorList:
   - {fileID: 527346196}
+  _onAnySparkleCollected: {fileID: 11400000, guid: 303b11a2eb5aa1343bfe549967895783, type: 2}
+  _onAnySparkleUnCollected: {fileID: 11400000, guid: c907278a7ff2a254b8484120970d14e3, type: 2}
   _onAllPuzzleBlockStable: {fileID: 11400000, guid: 1a172bb4988f66d4b8206ba38243df70, type: 2}
   conditions:
-  - _projector: {fileID: 527346198}
-    _projectionDataExtractor: {fileID: 1445422778}
+  - _projectionDataExtractor: {fileID: 1445422778}
     _conditionMask: {fileID: 11400000, guid: 8549b872d04d0b94e82bdf810184a46f, type: 2}
+    _onFinishCondition:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1510592267}
+          m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+          m_MethodName: PlayOneShot
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: 57deff8c1e7304d44b2ab53b2980a160, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 527346198}
+          m_TargetAssemblyTypeName: ProjectorController, Assembly-CSharp
+          m_MethodName: PlayWinClip
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    _onUnfinishCondition:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 527346198}
+          m_TargetAssemblyTypeName: ProjectorController, Assembly-CSharp
+          m_MethodName: PlayIdleClip
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   OnAllConditionFinish:
     m_PersistentCalls:
       m_Calls:
@@ -167,6 +211,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1510592267}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: f437db87b6281dc4e8cdf24eb9d8a169, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -316,6 +372,18 @@ MonoBehaviour:
       - m_Target: {fileID: 41039157}
         m_TargetAssemblyTypeName: InventorySlotUIController, Assembly-CSharp
         m_MethodName: SelectBlockID
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1478,6 +1546,17 @@ MonoBehaviour:
   - {fileID: 3876714865743579045, guid: 8cdbabaa69f04ad4aadcd4d5efec00e9, type: 3}
   - {fileID: -5716701899153649975, guid: aa5c39d6704343e48b041d546ecf8c93, type: 3}
   _frameInterval: 0.25
+--- !u!114 &598543672 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3156184020441112784, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+  m_PrefabInstance: {fileID: 8449884199760239285}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f4659d5254199646a44bef12dcd6f15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Willosuna.EssentialUI.RandomSfx
 --- !u!1 &653460743
 GameObject:
   m_ObjectHideFlags: 0
@@ -1754,6 +1833,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: LevelMenu
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &866549320
@@ -2344,6 +2435,68 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 76ae3ad2e62914b4ca3f0f3859455270, type: 3}
+--- !u!1001 &1510592263
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2209753254221541518, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_Name
+      value: Level SFX Source
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 891.18665
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 495.01456
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+--- !u!82 &1510592267 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 5700735059361708600, guid: 69ae639feb9c7364b8554fbdb719352a, type: 3}
+  m_PrefabInstance: {fileID: 1510592263}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1532078303
 GameObject:
   m_ObjectHideFlags: 0
@@ -2909,6 +3062,18 @@ MonoBehaviour:
           m_StringArgument: LevelMenu
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1763743276}
         m_TargetAssemblyTypeName: PlayerStateMachine, Assembly-CSharp
         m_MethodName: LockHandleInput
@@ -3051,6 +3216,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: LevelMenu
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1763743276}
@@ -4140,7 +4317,7 @@ GameObject:
   - component: {fileID: 2009242177}
   - component: {fileID: 2009242176}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Tutorial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4163,7 +4340,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 402}
-  m_SizeDelta: {x: 1827.6, y: 194.9}
+  m_SizeDelta: {x: 1080.8, y: 194.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2009242176
 MonoBehaviour:
@@ -4401,7 +4578,19 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Level5
+          m_StringArgument: Level2
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &2048029800
@@ -4534,6 +4723,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: Level1
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 598543672}
+        m_TargetAssemblyTypeName: Willosuna.EssentialUI.RandomSfx, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2055566852
@@ -4799,6 +5000,124 @@ MonoBehaviour:
   _slotUIControllerPrefab: {fileID: 41039157}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+--- !u!1001 &5203982758538440004
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1157598611475993978, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_Name
+      value: Game Music Source
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 891.18665
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 495.01456
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126393593426265250, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f148dbdae0ff8624f94792a053e9a161, type: 3}
+--- !u!1001 &8449884199760239285
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2209753254221541518, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_Name
+      value: Button Click SFX Source
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.0825
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3032418774176946058, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156184020441112784, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
+      propertyPath: 'variations.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a7aa075e208463e499fc57e36e77b4a7, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6024b42d8691fac4e9f93b1bafb63c7d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4806,6 +5125,9 @@ SceneRoots:
   - {fileID: 1696038261}
   - {fileID: 1445422781}
   - {fileID: 527346197}
+  - {fileID: 5203982758538440004}
+  - {fileID: 1510592263}
+  - {fileID: 8449884199760239285}
   - {fileID: 1464332452}
   - {fileID: 2016571749}
   - {fileID: 18339316}

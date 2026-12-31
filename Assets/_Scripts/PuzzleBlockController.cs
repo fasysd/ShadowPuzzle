@@ -127,6 +127,7 @@ public class PuzzleBlockController : MonoBehaviour
             return;
 
         _onAnyPuzzleBlockPlaced.RaiseEvent(this);
+        BlockSFXSourceController.Instance?.Play();
         StartCoroutine(PlayScaling(0, 1));
     }
 
@@ -137,6 +138,7 @@ public class PuzzleBlockController : MonoBehaviour
 
         this.GetComponent<Collider>().enabled = false;
         _onAnyPuzzleBlockRecalled.RaiseEvent(this);
+        BlockSFXSourceController.Instance?.Play();
         StartCoroutine(PlayScaling(1, 0));
         Destroy(this.gameObject, 0.3f);
     }
@@ -213,6 +215,7 @@ public class PuzzleBlockController : MonoBehaviour
 
         Quaternion targetRotation = deltaRotation * this.transform.rotation;
 
+        BlockSFXSourceController.Instance?.Play();
         StartCoroutine(PlayRotate(targetRotation));
         _onAnyPuzzleBlockRotated.RaiseEvent(this);
     }

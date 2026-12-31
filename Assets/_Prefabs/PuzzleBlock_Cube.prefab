@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1328162987050321052, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
       propertyPath: m_Name
-      value: PuzzleBlocker_Cube
+      value: PuzzleBlock_Cube
       objectReference: {fileID: 0}
     - target: {fileID: -1328162987050321052, guid: fcf13b36c1fb70e46907453a4e93104b, type: 3}
       propertyPath: m_Layer
