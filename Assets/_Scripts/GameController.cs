@@ -16,7 +16,7 @@ public class Condition
 
     public bool CheckCondition()
     {
-        if(_conditionMask.IsRelativeMatched(_projectionDataExtractor.ExtractData(), 98))
+        if(_conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 98))
         {
             _onFinishCondition?.Invoke();
             return true;
