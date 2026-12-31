@@ -16,7 +16,7 @@ public class Condition
 
     public bool CheckCondition()
     {
-        if(_conditionMask.IsAbsoluteMatched(_projectionDataExtractor.ExtractData(), 98))
+        if(_conditionMask.IsRelativeMatched(_projectionDataExtractor.ExtractData(), 98))
         {
             _onFinishCondition?.Invoke();
             return true;
@@ -101,10 +101,10 @@ public class GameController : MonoBehaviour
         _playerStateMachine.LockHandleInput(true);
         for (int i = 0; i < conditions.Count; i++)
         {
-            conditions[i].ProjectionDataExtractor.CaptureData();
+            conditions[i].ProjectionDataExtractor.projector.UpdateShadowMap();
+            await conditions[i].ProjectionDataExtractor.CaptureDataAsync();
         }
 
-        await Task.Delay(20);
         bool doWin = true;
         for (int i = 0; i < conditions.Count; i++)
         {

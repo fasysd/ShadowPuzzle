@@ -44,15 +44,18 @@ public static class SaveManager
         PlayerPrefs.Save();
     }
 
-    // Xóa dữ liệu Level
-    public static void DeleteLevel(int levelID)
-    {
-        PlayerPrefs.DeleteKey(GetKey(levelID));
-        PlayerPrefs.Save();
-    }
-
     private static string GetKey(int levelID)
     {
         return PREFIX + levelID;
+    }
+
+    public static void ResetAllLevels()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            PlayerPrefs.DeleteKey(GetKey(i));
+        }
+
+        PlayerPrefs.Save();
     }
 }

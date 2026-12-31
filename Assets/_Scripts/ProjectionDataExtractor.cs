@@ -2,6 +2,10 @@ using System;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
+using System.Threading;
+
+using System.Threading.Tasks;
+
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
@@ -27,6 +31,14 @@ public class ProjectionDataExtractor : MonoBehaviour
     [Range(64, 2048)]
     [SerializeField] private int exportResolution = 1024;
 
+    private Task<ProjectionSnapshot> _pendingCaptureTask;
+
+    private void HandleProjectorUpdated()
+    {
+        if (autoCaptureOnProjectorUpdate && Application.isPlaying)
+            _ = CaptureDataAsync();
+    }
+
     /// <summary>Phát ra mỗi khi dữ liệu nội bộ vừa được phân tích xong.</summary>
     public event Action<ProjectionSnapshot> OnDataCaptured;
 
@@ -43,12 +55,6 @@ public class ProjectionDataExtractor : MonoBehaviour
     {
         if (projector != null)
             projector.OnShadowMapUpdated -= HandleProjectorUpdated;
-    }
-
-    private void HandleProjectorUpdated()
-    {
-        if (autoCaptureOnProjectorUpdate && Application.isPlaying)
-            CaptureData();
     }
 
     /// <summary>
@@ -80,6 +86,59 @@ public class ProjectionDataExtractor : MonoBehaviour
             NativeArray<Color> pixels = req.GetData<Color>();
             BuildSnapshotFromColors(pixels, res, alsoSaveToAsset);
         });
+    }
+
+    public Task<ProjectionSnapshot> CaptureDataAsync(
+    bool alsoSaveToAsset = false,
+    CancellationToken cancellationToken = default)
+    {
+        if (projector == null || targetWall == null)
+            return Task.FromResult(_cachedSnapshot);
+
+        var rt = projector.ShadowDepthRT;
+        if (rt == null)
+            return Task.FromResult(_cachedSnapshot);
+
+        // Ở Edit Mode: đọc đồng bộ và trả về kết quả ngay
+        if (!Application.isPlaying)
+        {
+            CaptureSync(alsoSaveToAsset);
+            return Task.FromResult(_cachedSnapshot);
+        }
+
+        // Nếu đang có readback chạy sẵn (vd vừa chạy từ HandleProjectorUpdated),
+        // trả về chính Task đang chờ đó thay vì return sớm với dữ liệu cũ
+        if (_pendingCaptureTask != null && !_pendingCaptureTask.IsCompleted)
+            return _pendingCaptureTask;
+
+        var tcs = new TaskCompletionSource<ProjectionSnapshot>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingCaptureTask = tcs.Task;
+
+        // Hủy Task nếu caller hủy hoặc GameObject bị Destroy
+        CancellationTokenRegistration reg = default;
+        if (cancellationToken.CanBeCanceled)
+        {
+            reg = cancellationToken.Register(() => tcs.TrySetCanceled(cancellationToken));
+        }
+
+        int res = rt.width;
+        AsyncGPUReadback.Request(rt, 0, TextureFormat.RGBAFloat, req =>
+        {
+            reg.Dispose();
+            _pendingCaptureTask = null;
+
+            if (req.hasError || this == null || projector == null || targetWall == null)
+            {
+                tcs.TrySetResult(_cachedSnapshot);
+                return;
+            }
+
+            NativeArray<Color> pixels = req.GetData<Color>();
+            BuildSnapshotFromColors(pixels, res, alsoSaveToAsset);
+            tcs.TrySetResult(_cachedSnapshot);
+        });
+
+        return _pendingCaptureTask;
     }
 
     /// <summary>

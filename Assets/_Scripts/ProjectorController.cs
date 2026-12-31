@@ -27,7 +27,7 @@ public class ProjectorController : MonoBehaviour
             StopCoroutine(_coroutineAnimation);
 
         _isPlayingIdleClip = true;
-        _projector.blockerLayers = LayerMask.GetMask("PuzzleBlock", "GlowPuzzleBlock");
+        _projector.SetShadowVisible(true);
         _projector.UpdateShadowMap();
         _coroutineAnimation = StartCoroutine(PlayClip(_idleClip));
     }
@@ -41,7 +41,7 @@ public class ProjectorController : MonoBehaviour
             StopCoroutine(_coroutineAnimation);
 
         _isPlayingIdleClip = false;
-        _projector.blockerLayers = 0;
+        _projector.SetShadowVisible(false);
         _projector.UpdateShadowMap();
         _coroutineAnimation = StartCoroutine(PlayClip(_winClip));
     }

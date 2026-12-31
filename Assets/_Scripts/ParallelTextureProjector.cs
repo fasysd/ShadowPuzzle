@@ -28,6 +28,8 @@ public class ParallelTextureProjector : MonoBehaviour
     [Range(0.0005f, 0.05f)] public float depthBias = 0.005f;
     public bool updateEveryFrame = true;
 
+    [SerializeField] private bool _renderShadowOnWall = true;
+
     public RenderTexture ShadowDepthRT { get; private set; }
     public Material DepthMaterial { get; private set; }
     public Material ProjectionMaterial { get; private set; }
@@ -70,6 +72,13 @@ public class ParallelTextureProjector : MonoBehaviour
         SyncMaterials();
         _shadowCam.Render();
         OnShadowMapUpdated?.Invoke();
+    }
+
+    public void SetShadowVisible(bool visible)
+    {
+        if (_renderShadowOnWall == visible) return;
+        _renderShadowOnWall = visible;
+        SyncMaterials();
     }
 
     private void EnsureResources()
@@ -149,6 +158,9 @@ public class ParallelTextureProjector : MonoBehaviour
             ProjectionMaterial.SetTexture("_ShadowDepthTex", ShadowDepthRT);
             ProjectionMaterial.SetColor("_Color", color);
             ProjectionMaterial.SetFloat("_Intensity", intensity);
+            ProjectionMaterial.SetTexture(
+                "_ShadowDepthTex",
+                _renderShadowOnWall ? ShadowDepthRT : Texture2D.whiteTexture);
 
             // Hỗ trợ cả Sprite lẫn Texture2D; nếu trống thì dùng Texture2D.whiteTexture (đơn màu)
             if (sourceSprite != null)
