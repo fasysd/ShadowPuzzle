@@ -18,6 +18,7 @@ public class ProjectorController : MonoBehaviour
         _coroutineAnimation = StartCoroutine(PlayClip(_idleClip));
     }
 
+    [ContextMenu("Play Idle")]
     public void PlayIdleClip()
     {
         if (_isPlayingIdleClip)
@@ -32,6 +33,7 @@ public class ProjectorController : MonoBehaviour
         _coroutineAnimation = StartCoroutine(PlayClip(_idleClip));
     }
 
+    [ContextMenu("Play Win")]
     public void PlayWinClip()
     {
         if (!_isPlayingIdleClip)
