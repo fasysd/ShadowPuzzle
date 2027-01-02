@@ -181,13 +181,18 @@ public class GameController : MonoBehaviour
         }
         else
         {
-            //Mở khóa cấp mới
-            LevelSaveData nextLevelData = new LevelSaveData()
+            SaveManager.SetLevel(currentLevelData);
+        }
+
+        //Mở khóa cấp mới
+        LevelSaveData nextLevelData = SaveManager.GetLevel(_levelID + 1);
+        if(nextLevelData == null)
+        {
+            nextLevelData = new LevelSaveData()
             {
                 levelID = _levelID + 1,
             };
             SaveManager.SetLevel(nextLevelData);
-            SaveManager.SetLevel(currentLevelData);
         }
 
     }
