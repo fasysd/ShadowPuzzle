@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1148621538083310778
+--- !u!1 &198683662095528884
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,13 +8,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 889497269732112075}
-  - component: {fileID: 6754497875201371990}
-  - component: {fileID: 1918301316305529044}
-  - component: {fileID: 714109121130360962}
-  - component: {fileID: 3192134758436436083}
-  - component: {fileID: 3376742369540685682}
-  - component: {fileID: 1410638329690979959}
+  - component: {fileID: 8775353756360470487}
+  - component: {fileID: 7989792687214821733}
+  - component: {fileID: 4398589383500628508}
+  - component: {fileID: 3587393128250850174}
+  - component: {fileID: 9015321505141389945}
+  - component: {fileID: 4540421093442344504}
+  - component: {fileID: 4471085203796917831}
   m_Layer: 7
   m_Name: PuzzleBlock_SphereOctant(Clone)
   m_TagString: Untagged
@@ -22,36 +22,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &889497269732112075
+--- !u!4 &8775353756360470487
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: -0, w: 0}
-  m_LocalPosition: {x: 1, y: -1, z: -1}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
+  m_LocalPosition: {x: -1, y: -1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6754497875201371990
+--- !u!33 &7989792687214821733
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &1918301316305529044
+--- !u!23 &4398589383500628508
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -94,37 +94,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &714109121130360962
+--- !u!114 &3587393128250850174
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
   _blockID: 0
-  _gridPos: {x: 1, y: -1, z: -1}
+  _gridPos: {x: -1, y: -1, z: 1}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 3192134758436436083}
+  _outline: {fileID: 9015321505141389945}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 1410638329690979959}
+  _selectiveBloomOverride: {fileID: 4471085203796917831}
   _isPreviewBlock: 0
---- !u!114 &3192134758436436083
+--- !u!114 &9015321505141389945
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -136,13 +136,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &3376742369540685682
+--- !u!64 &4540421093442344504
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -158,13 +158,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &1410638329690979959
+--- !u!114 &4471085203796917831
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1148621538083310778}
+  m_GameObject: {fileID: 198683662095528884}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -178,7 +178,7 @@ MonoBehaviour:
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &2608518928415593654
+--- !u!1 &1721533390919973978
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -186,50 +186,50 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5434664078029691180}
-  - component: {fileID: 7644240117216763826}
-  - component: {fileID: 2986278686500407519}
-  - component: {fileID: 8188616435156258186}
-  - component: {fileID: 1809349770996138571}
-  - component: {fileID: 2963038747533482750}
-  - component: {fileID: 4271220686958906156}
+  - component: {fileID: 710469526242614956}
+  - component: {fileID: 2366279709359959671}
+  - component: {fileID: 2515921687046056126}
+  - component: {fileID: 5936306064603470852}
+  - component: {fileID: 179637047459281688}
+  - component: {fileID: 4540850042806203158}
+  - component: {fileID: 4674074669770576541}
   m_Layer: 7
-  m_Name: PuzzleBlock_CornerWedge(Clone)
+  m_Name: PuzzleBlock_CornerWedge(Clone) (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5434664078029691180
+--- !u!4 &710469526242614956
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: -0.5}
+  m_LocalPosition: {x: -1, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &7644240117216763826
+--- !u!33 &2366279709359959671
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!23 &2986278686500407519
+--- !u!23 &2515921687046056126
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -272,37 +272,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8188616435156258186
+--- !u!114 &5936306064603470852
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 2
-  _gridPos: {x: 1, y: 1, z: 0}
+  _blockID: 0
+  _gridPos: {x: -1, y: -1, z: 0}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 1809349770996138571}
+  _outline: {fileID: 179637047459281688}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 4271220686958906156}
+  _selectiveBloomOverride: {fileID: 4674074669770576541}
   _isPreviewBlock: 0
---- !u!114 &1809349770996138571
+--- !u!114 &179637047459281688
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -314,13 +314,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &2963038747533482750
+--- !u!64 &4540850042806203158
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
+  m_GameObject: {fileID: 1721533390919973978}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -336,14 +336,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!114 &4271220686958906156
+--- !u!114 &4674074669770576541
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2608518928415593654}
-  m_Enabled: 1
+  m_GameObject: {fileID: 1721533390919973978}
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
   m_Name: 
@@ -351,12 +351,12 @@ MonoBehaviour:
   includeChildren: 1
   disableBloom: 0
   overrideTintColor: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  tintColor: {r: 0.1764706, g: 0.83137256, b: 0.46666667, a: 1}
   overrideBloomIntensity: 1
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &2664185560316949258
+--- !u!1 &3030295491412028759
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -364,50 +364,50 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8574603424879546446}
-  - component: {fileID: 1291254874660300451}
-  - component: {fileID: 1768898836847156769}
-  - component: {fileID: 8640934509298323207}
-  - component: {fileID: 7598458545127649168}
-  - component: {fileID: 8626436800805152598}
-  - component: {fileID: 3887749253395138456}
-  m_Layer: 8
-  m_Name: PuzzleBlock_Wedge(Clone)
+  - component: {fileID: 5616210903312921890}
+  - component: {fileID: 5170141902126922576}
+  - component: {fileID: 1245301067955390679}
+  - component: {fileID: 8549964154060754726}
+  - component: {fileID: 7282442398413103427}
+  - component: {fileID: 3773271933343647494}
+  - component: {fileID: 1001596690794014756}
+  m_Layer: 7
+  m_Name: PuzzleBlock_Wedge (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8574603424879546446
+--- !u!4 &5616210903312921890
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7071065, z: -0, w: 0.70710707}
+  m_LocalPosition: {x: -1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1291254874660300451
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
+--- !u!33 &5170141902126922576
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!23 &1768898836847156769
+--- !u!23 &1245301067955390679
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -450,37 +450,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8640934509298323207
+--- !u!114 &8549964154060754726
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 1
-  _gridPos: {x: 0, y: 0, z: 0}
+  _blockID: 0
+  _gridPos: {x: -1, y: 0, z: 0}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 7598458545127649168}
+  _outline: {fileID: 7282442398413103427}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 3887749253395138456}
+  _selectiveBloomOverride: {fileID: 1001596690794014756}
   _isPreviewBlock: 0
---- !u!114 &7598458545127649168
+--- !u!114 &7282442398413103427
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -492,13 +492,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &8626436800805152598
+--- !u!64 &3773271933343647494
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -514,13 +514,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!114 &3887749253395138456
+--- !u!114 &1001596690794014756
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2664185560316949258}
+  m_GameObject: {fileID: 3030295491412028759}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -529,12 +529,12 @@ MonoBehaviour:
   includeChildren: 1
   disableBloom: 0
   overrideTintColor: 1
-  tintColor: {r: 1.2533814, g: 0.47140452, b: 0.56568545, a: 1}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   overrideBloomIntensity: 1
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &2909750100700306532
+--- !u!1 &3197453227419195708
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -542,44 +542,177 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6790807984174772636}
-  m_Layer: 0
-  m_Name: Puzzle Block Container
+  - component: {fileID: 4712266491770077024}
+  - component: {fileID: 717971450954576256}
+  - component: {fileID: 7395239742853303702}
+  - component: {fileID: 8154941927147326253}
+  - component: {fileID: 3754428421856194602}
+  - component: {fileID: 1405646297645399458}
+  - component: {fileID: 6756558634172017397}
+  m_Layer: 8
+  m_Name: PuzzleBlock_CornerWedge(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6790807984174772636
+--- !u!4 &4712266491770077024
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2909750100700306532}
+  m_GameObject: {fileID: 3197453227419195708}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -1, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1692852321101441045}
-  - {fileID: 3878774536461823569}
-  - {fileID: 1146801989913754191}
-  - {fileID: 1382223816376016567}
-  - {fileID: 2461635179171838300}
-  - {fileID: 5130622133905154615}
-  - {fileID: 4159190806037559202}
-  - {fileID: 8353950176677641316}
-  - {fileID: 3310080221882546767}
-  - {fileID: 5434664078029691180}
-  - {fileID: 3624630068769283481}
-  - {fileID: 8574603424879546446}
-  - {fileID: 6661557313707197316}
-  - {fileID: 889497269732112075}
-  m_Father: {fileID: 0}
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4682192420376887191
+--- !u!33 &717971450954576256
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+--- !u!23 &7395239742853303702
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8154941927147326253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: -1, y: 1, z: 0}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 3754428421856194602}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 6756558634172017397}
+  _isPreviewBlock: 0
+--- !u!114 &3754428421856194602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &1405646297645399458
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+--- !u!114 &6756558634172017397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197453227419195708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 0.1764706, g: 0.83137256, b: 0.46666667, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &3394957919405632888
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -587,13 +720,369 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1382223816376016567}
-  - component: {fileID: 4912787885684248088}
-  - component: {fileID: 7632507907644927724}
-  - component: {fileID: 9068313558131008271}
-  - component: {fileID: 1245506542852853521}
-  - component: {fileID: 4160870553712899098}
-  - component: {fileID: 8683688246326535093}
+  - component: {fileID: 3379030662673706340}
+  - component: {fileID: 6379500998946178463}
+  - component: {fileID: 5571991177818381879}
+  - component: {fileID: 4701509046648470292}
+  - component: {fileID: 2973699878395125617}
+  - component: {fileID: 123653821538867591}
+  - component: {fileID: 6276769133978565440}
+  m_Layer: 7
+  m_Name: PuzzleBlock_SphereOctant (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3379030662673706340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5007859, y: -0.5000005, z: 0.50050443, w: 0.4987067}
+  m_LocalPosition: {x: -1, y: -1, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: -0.148, y: 450.09, z: -179.942}
+--- !u!33 &6379500998946178463
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!23 &5571991177818381879
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4701509046648470292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: -1, y: -1, z: -1}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 2973699878395125617}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 6276769133978565440}
+  _isPreviewBlock: 0
+--- !u!114 &2973699878395125617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &123653821538867591
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!114 &6276769133978565440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394957919405632888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &3470476167880417829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1059379708862219098}
+  - component: {fileID: 33033217160919080}
+  - component: {fileID: 2696416695187859670}
+  - component: {fileID: 1808551696135443548}
+  - component: {fileID: 559287636485405010}
+  - component: {fileID: 3463814838700139732}
+  - component: {fileID: 8379262270362700049}
+  m_Layer: 7
+  m_Name: PuzzleBlock_Wedge(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1059379708862219098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: -0.5}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &33033217160919080
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+--- !u!23 &2696416695187859670
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1808551696135443548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: 1, y: 0, z: 0}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 559287636485405010}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 8379262270362700049}
+  _isPreviewBlock: 0
+--- !u!114 &559287636485405010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &3463814838700139732
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+--- !u!114 &8379262270362700049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470476167880417829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &3603765865754570751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209568896906164451}
+  - component: {fileID: 7238507731236001352}
+  - component: {fileID: 8262450066469307609}
+  - component: {fileID: 7259767237260905183}
+  - component: {fileID: 182578479172178476}
+  - component: {fileID: 5218377582232059747}
+  - component: {fileID: 843273968482970460}
   m_Layer: 7
   m_Name: PuzzleBlock_HalfBox
   m_TagString: Untagged
@@ -601,36 +1090,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1382223816376016567
+--- !u!4 &1209568896906164451
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4912787885684248088
+--- !u!33 &7238507731236001352
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Mesh: {fileID: 5657205590545562833, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
---- !u!23 &7632507907644927724
+--- !u!23 &8262450066469307609
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -673,13 +1162,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &9068313558131008271
+--- !u!64 &7259767237260905183
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -695,13 +1184,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5657205590545562833, guid: fbb6828f31cda474c9bc142c4b7e5a32, type: 3}
---- !u!114 &1245506542852853521
+--- !u!114 &182578479172178476
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
@@ -710,22 +1199,22 @@ MonoBehaviour:
   _blockID: 0
   _gridPos: {x: 0, y: -1, z: 0}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 4160870553712899098}
+  _outline: {fileID: 5218377582232059747}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 8683688246326535093}
+  _selectiveBloomOverride: {fileID: 843273968482970460}
   _isPreviewBlock: 0
---- !u!114 &4160870553712899098
+--- !u!114 &5218377582232059747
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -737,13 +1226,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!114 &8683688246326535093
+--- !u!114 &843273968482970460
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682192420376887191}
+  m_GameObject: {fileID: 3603765865754570751}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -757,7 +1246,7 @@ MonoBehaviour:
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &4973706577508420518
+--- !u!1 &3609848098053498847
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -765,50 +1254,452 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6661557313707197316}
-  - component: {fileID: 7106792986642724248}
-  - component: {fileID: 3274433712354567765}
-  - component: {fileID: 4035303351855319785}
-  - component: {fileID: 7210864700759078500}
-  - component: {fileID: 3325833022540577900}
-  - component: {fileID: 2861394089525965447}
+  - component: {fileID: 4446603970556863285}
+  - component: {fileID: 9044115014545588480}
+  - component: {fileID: 934043898464240346}
+  - component: {fileID: 8126482052002644743}
+  - component: {fileID: 8134275706061164476}
+  - component: {fileID: 310787518336836783}
+  - component: {fileID: 654955324038844564}
   m_Layer: 8
+  m_Name: PuzzleBlock_Wedge(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4446603970556863285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &9044115014545588480
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+--- !u!23 &934043898464240346
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8126482052002644743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: 0, y: 0, z: 0}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 8134275706061164476}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 654955324038844564}
+  _isPreviewBlock: 0
+--- !u!114 &8134275706061164476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &310787518336836783
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
+--- !u!114 &654955324038844564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609848098053498847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 1.2533814, g: 0.47140452, b: 0.56568545, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &3926465604341599745
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 251461543464088555}
+  - component: {fileID: 6819364675669508057}
+  - component: {fileID: 6252109100684460866}
+  - component: {fileID: 6858827413498610042}
+  - component: {fileID: 3234018761999523552}
+  - component: {fileID: 6195911950388893379}
+  - component: {fileID: 5661393189585113392}
+  m_Layer: 7
+  m_Name: PuzzleBlock_CornerWedge(Clone) (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &251461543464088555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: -0.5}
+  m_LocalPosition: {x: -1, y: -1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &6819364675669508057
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+--- !u!23 &6252109100684460866
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6858827413498610042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: -1, y: -1, z: 0}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 3234018761999523552}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 5661393189585113392}
+  _isPreviewBlock: 0
+--- !u!114 &3234018761999523552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &6195911950388893379
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+--- !u!114 &5661393189585113392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926465604341599745}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 0.1764706, g: 0.83137256, b: 0.46666667, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &4175505805340239383
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8795079917149157285}
+  m_Layer: 0
+  m_Name: Puzzle Block Container 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8795079917149157285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4175505805340239383}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1209568896906164451}
+  - {fileID: 9040401216779155963}
+  - {fileID: 8775353756360470487}
+  - {fileID: 1664731547856709607}
+  - {fileID: 5616210903312921890}
+  - {fileID: 857564731461979396}
+  - {fileID: 4446603970556863285}
+  - {fileID: 4712266491770077024}
+  - {fileID: 1059379708862219098}
+  - {fileID: 3480574935865376431}
+  - {fileID: 710469526242614956}
+  - {fileID: 7340988244947033265}
+  - {fileID: 3379030662673706340}
+  - {fileID: 6983506644671395501}
+  - {fileID: 251461543464088555}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4328752530608118489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6983506644671395501}
+  - component: {fileID: 2343094115421614068}
+  - component: {fileID: 4208764077106758623}
+  - component: {fileID: 965059721499911715}
+  - component: {fileID: 7050817200473222780}
+  - component: {fileID: 4288369888910007260}
+  - component: {fileID: 6360590177690322475}
+  m_Layer: 7
   m_Name: PuzzleBlock_SphereOctant(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6661557313707197316
+--- !u!4 &6983506644671395501
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: -0, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 0, y: -1, z: -1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &7106792986642724248
+--- !u!33 &2343094115421614068
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &3274433712354567765
+--- !u!23 &4208764077106758623
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -851,37 +1742,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4035303351855319785
+--- !u!114 &965059721499911715
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
   _blockID: 0
-  _gridPos: {x: 0, y: -1, z: -1}
+  _gridPos: {x: 0, y: -1, z: 1}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 7210864700759078500}
+  _outline: {fileID: 7050817200473222780}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 2861394089525965447}
+  _selectiveBloomOverride: {fileID: 6360590177690322475}
   _isPreviewBlock: 0
---- !u!114 &7210864700759078500
+--- !u!114 &7050817200473222780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -893,13 +1784,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &3325833022540577900
+--- !u!64 &4288369888910007260
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -915,13 +1806,191 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &2861394089525965447
+--- !u!114 &6360590177690322475
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4973706577508420518}
+  m_GameObject: {fileID: 4328752530608118489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
+  includeChildren: 1
+  disableBloom: 0
+  overrideTintColor: 1
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideBloomIntensity: 1
+  bloomIntensity: 3.5
+  overrideSurfaceBoost: 1
+  surfaceBoost: 1
+--- !u!1 &4932025012948371013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7340988244947033265}
+  - component: {fileID: 8381441631043452704}
+  - component: {fileID: 5974688426150826703}
+  - component: {fileID: 1630281423804889949}
+  - component: {fileID: 4431311619167493882}
+  - component: {fileID: 7790830975608458675}
+  - component: {fileID: 7063961596319536336}
+  m_Layer: 8
+  m_Name: PuzzleBlock_SphereOctant(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7340988244947033265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: -0, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 0, y: -1, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8795079917149157285}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8381441631043452704
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!23 &5974688426150826703
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1630281423804889949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
+  _blockID: 0
+  _gridPos: {x: 0, y: -1, z: -1}
+  _puzzleBlockManager: {fileID: 0}
+  _outline: {fileID: 4431311619167493882}
+  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
+  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
+  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
+  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
+  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
+  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
+  _selectiveBloomOverride: {fileID: 7063961596319536336}
+  _isPreviewBlock: 0
+--- !u!114 &4431311619167493882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 3
+  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!64 &7790830975608458675
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!114 &7063961596319536336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932025012948371013}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -935,7 +2004,7 @@ MonoBehaviour:
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &5064364171092332016
+--- !u!1 &5227785925473033036
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -943,50 +2012,50 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1692852321101441045}
-  - component: {fileID: 1143604579361798472}
-  - component: {fileID: 3064575800661407985}
-  - component: {fileID: 5276534435751616650}
-  - component: {fileID: 7421278885491648525}
-  - component: {fileID: 4419652393311790719}
-  - component: {fileID: 9049225167881279399}
+  - component: {fileID: 9040401216779155963}
+  - component: {fileID: 2278667882154761689}
+  - component: {fileID: 9106894876434653237}
+  - component: {fileID: 2373354545257913203}
+  - component: {fileID: 801878769297045220}
+  - component: {fileID: 2457352219826925664}
+  - component: {fileID: 838764594646037490}
   m_Layer: 7
-  m_Name: PuzzleBlock_CornerWedge(Clone) (1)
+  m_Name: PuzzleBlock_SphereOctant(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1692852321101441045
+--- !u!4 &9040401216779155963
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
+  m_GameObject: {fileID: 5227785925473033036}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: -1, y: -1, z: 0}
+  m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: -0, w: 0}
+  m_LocalPosition: {x: 1, y: -1, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1143604579361798472
+--- !u!33 &2278667882154761689
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
-  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!23 &3064575800661407985
+  m_GameObject: {fileID: 5227785925473033036}
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!23 &9106894876434653237
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
+  m_GameObject: {fileID: 5227785925473033036}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -1005,7 +2074,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4266233292256085930, guid: 2f0aa3647f83896479d8240048150820, type: 3}
+  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1029,37 +2098,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5276534435751616650
+--- !u!114 &2373354545257913203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
+  m_GameObject: {fileID: 5227785925473033036}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
   _blockID: 0
-  _gridPos: {x: -1, y: -1, z: 0}
+  _gridPos: {x: 1, y: -1, z: -1}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 7421278885491648525}
+  _outline: {fileID: 801878769297045220}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 9049225167881279399}
+  _selectiveBloomOverride: {fileID: 838764594646037490}
   _isPreviewBlock: 0
---- !u!114 &7421278885491648525
+--- !u!114 &801878769297045220
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
+  m_GameObject: {fileID: 5227785925473033036}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -1071,13 +2140,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &4419652393311790719
+--- !u!64 &2457352219826925664
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
+  m_GameObject: {fileID: 5227785925473033036}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1092,15 +2161,15 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!114 &9049225167881279399
+  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
+--- !u!114 &838764594646037490
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5064364171092332016}
-  m_Enabled: 0
+  m_GameObject: {fileID: 5227785925473033036}
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
   m_Name: 
@@ -1108,12 +2177,12 @@ MonoBehaviour:
   includeChildren: 1
   disableBloom: 0
   overrideTintColor: 1
-  tintColor: {r: 0.1764706, g: 0.83137256, b: 0.46666667, a: 1}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   overrideBloomIntensity: 1
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &5091882347909878539
+--- !u!1 &7831371990365186993
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1121,50 +2190,50 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5130622133905154615}
-  - component: {fileID: 6814211315808172420}
-  - component: {fileID: 9067393456917393945}
-  - component: {fileID: 1081551683610461371}
-  - component: {fileID: 8072558458158406342}
-  - component: {fileID: 2524692973808151588}
-  - component: {fileID: 6154121114404485516}
-  m_Layer: 8
+  - component: {fileID: 857564731461979396}
+  - component: {fileID: 9114620099862850157}
+  - component: {fileID: 4384648591829390811}
+  - component: {fileID: 5157472410288011721}
+  - component: {fileID: 2090767597884878587}
+  - component: {fileID: 6066674089082002126}
+  - component: {fileID: 9078474773608756486}
+  m_Layer: 7
   m_Name: PuzzleBlock_CornerWedge(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5130622133905154615
+--- !u!4 &857564731461979396
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -1, y: 1, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 1, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6814211315808172420
+--- !u!33 &9114620099862850157
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!23 &9067393456917393945
+--- !u!23 &4384648591829390811
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -1207,37 +2276,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1081551683610461371
+--- !u!114 &5157472410288011721
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 2
-  _gridPos: {x: -1, y: 1, z: 0}
+  _blockID: 0
+  _gridPos: {x: 1, y: 1, z: 0}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 8072558458158406342}
+  _outline: {fileID: 2090767597884878587}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 6154121114404485516}
+  _selectiveBloomOverride: {fileID: 9078474773608756486}
   _isPreviewBlock: 0
---- !u!114 &8072558458158406342
+--- !u!114 &2090767597884878587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -1249,13 +2318,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &2524692973808151588
+--- !u!64 &6066674089082002126
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1271,191 +2340,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2446447599173182029, guid: 2f0aa3647f83896479d8240048150820, type: 3}
---- !u!114 &6154121114404485516
+--- !u!114 &9078474773608756486
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5091882347909878539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
-  includeChildren: 1
-  disableBloom: 0
-  overrideTintColor: 1
-  tintColor: {r: 0.1764706, g: 0.83137256, b: 0.46666667, a: 1}
-  overrideBloomIntensity: 1
-  bloomIntensity: 3.5
-  overrideSurfaceBoost: 1
-  surfaceBoost: 1
---- !u!1 &5734289482924459267
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3310080221882546767}
-  - component: {fileID: 8533269827996614881}
-  - component: {fileID: 6184419619346278551}
-  - component: {fileID: 969076376204184467}
-  - component: {fileID: 2703824918196546951}
-  - component: {fileID: 2041160686952201182}
-  - component: {fileID: 115851881538341709}
-  m_Layer: 7
-  m_Name: PuzzleBlock_SphereOctant(Clone)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3310080221882546767
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -1, w: 0}
-  m_LocalPosition: {x: 1, y: -1, z: 1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8533269827996614881
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &6184419619346278551
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &969076376204184467
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 0
-  _gridPos: {x: 1, y: -1, z: 1}
-  _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 2703824918196546951}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
-  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
-  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
-  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
-  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
-  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 115851881538341709}
-  _isPreviewBlock: 0
---- !u!114 &2703824918196546951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 3
-  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!64 &2041160686952201182
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &115851881538341709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5734289482924459267}
+  m_GameObject: {fileID: 7831371990365186993}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -1469,7 +2360,7 @@ MonoBehaviour:
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &6899219845428025210
+--- !u!1 &9042622808368722825
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1477,191 +2368,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4159190806037559202}
-  - component: {fileID: 6519386804976677936}
-  - component: {fileID: 8219763498397090781}
-  - component: {fileID: 1576180675121340422}
-  - component: {fileID: 8914994987200510132}
-  - component: {fileID: 7129592374091668341}
-  - component: {fileID: 5437054651281781092}
-  m_Layer: 7
-  m_Name: PuzzleBlock_Wedge(Clone)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4159190806037559202
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 1, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6519386804976677936
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!23 &8219763498397090781
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 4266233292256085930, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1576180675121340422
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 1
-  _gridPos: {x: 1, y: 0, z: 0}
-  _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 8914994987200510132}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
-  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
-  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
-  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
-  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
-  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 5437054651281781092}
-  _isPreviewBlock: 0
---- !u!114 &8914994987200510132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 3
-  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!64 &7129592374091668341
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!114 &5437054651281781092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6899219845428025210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
-  includeChildren: 1
-  disableBloom: 0
-  overrideTintColor: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
-  overrideBloomIntensity: 1
-  bloomIntensity: 3.5
-  overrideSurfaceBoost: 1
-  surfaceBoost: 1
---- !u!1 &7179438017140050212
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8353950176677641316}
-  - component: {fileID: 4619042283001645877}
-  - component: {fileID: 6502252361903570605}
-  - component: {fileID: 1021225071842404121}
-  - component: {fileID: 8448918254197002224}
-  - component: {fileID: 2561794762470453956}
-  - component: {fileID: 361275028941441190}
+  - component: {fileID: 1664731547856709607}
+  - component: {fileID: 6899680081345659888}
+  - component: {fileID: 2137430829363457998}
+  - component: {fileID: 2271294669522661300}
+  - component: {fileID: 408590225377838785}
+  - component: {fileID: 2302657753512524803}
+  - component: {fileID: 346332666087064623}
   m_Layer: 7
   m_Name: PuzzleBlock_SphereOctant(Clone)
   m_TagString: Untagged
@@ -1669,36 +2382,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8353950176677641316
+--- !u!4 &1664731547856709607
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0.7071068, w: 0}
   m_LocalPosition: {x: 1, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4619042283001645877
+--- !u!33 &6899680081345659888
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &6502252361903570605
+--- !u!23 &2137430829363457998
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -1741,13 +2454,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1021225071842404121
+--- !u!114 &2271294669522661300
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
@@ -1756,22 +2469,22 @@ MonoBehaviour:
   _blockID: 0
   _gridPos: {x: 1, y: -1, z: 0}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 8448918254197002224}
+  _outline: {fileID: 408590225377838785}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 361275028941441190}
+  _selectiveBloomOverride: {fileID: 346332666087064623}
   _isPreviewBlock: 0
---- !u!114 &8448918254197002224
+--- !u!114 &408590225377838785
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -1783,13 +2496,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &2561794762470453956
+--- !u!64 &2302657753512524803
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1805,13 +2518,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &361275028941441190
+--- !u!114 &346332666087064623
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7179438017140050212}
+  m_GameObject: {fileID: 9042622808368722825}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
@@ -1825,7 +2538,7 @@ MonoBehaviour:
   bloomIntensity: 3.5
   overrideSurfaceBoost: 1
   surfaceBoost: 1
---- !u!1 &7241274133206893700
+--- !u!1 &9181370929111746378
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1833,13 +2546,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2461635179171838300}
-  - component: {fileID: 2318480835649365804}
-  - component: {fileID: 3048905211087651246}
-  - component: {fileID: 8929552429902162889}
-  - component: {fileID: 2164216467438084087}
-  - component: {fileID: 351430725769457172}
-  - component: {fileID: 5498403073947149103}
+  - component: {fileID: 3480574935865376431}
+  - component: {fileID: 3738118138830852101}
+  - component: {fileID: 756737303738361896}
+  - component: {fileID: 3601115987685236971}
+  - component: {fileID: 4735778636525854819}
+  - component: {fileID: 6438794903459393569}
+  - component: {fileID: 4438805961593926569}
   m_Layer: 7
   m_Name: PuzzleBlock_SphereOctant(Clone)
   m_TagString: Untagged
@@ -1847,36 +2560,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2461635179171838300
+--- !u!4 &3480574935865376431
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: -0, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -1, y: -1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -1, w: 0}
+  m_LocalPosition: {x: 1, y: -1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6790807984174772636}
+  m_Father: {fileID: 8795079917149157285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &2318480835649365804
+--- !u!33 &3738118138830852101
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &3048905211087651246
+--- !u!23 &756737303738361896
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -1919,37 +2632,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8929552429902162889
+--- !u!114 &3601115987685236971
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
   _blockID: 0
-  _gridPos: {x: -1, y: -1, z: 1}
+  _gridPos: {x: 1, y: -1, z: 1}
   _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 2164216467438084087}
+  _outline: {fileID: 4735778636525854819}
   _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
   _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
   _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
   _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
   _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
   _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 5498403073947149103}
+  _selectiveBloomOverride: {fileID: 4438805961593926569}
   _isPreviewBlock: 0
---- !u!114 &2164216467438084087
+--- !u!114 &4735778636525854819
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
@@ -1961,13 +2674,13 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!64 &351430725769457172
+--- !u!64 &6438794903459393569
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1983,547 +2696,13 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &5498403073947149103
+--- !u!114 &4438805961593926569
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7241274133206893700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
-  includeChildren: 1
-  disableBloom: 0
-  overrideTintColor: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
-  overrideBloomIntensity: 1
-  bloomIntensity: 3.5
-  overrideSurfaceBoost: 1
-  surfaceBoost: 1
---- !u!1 &7250064008918054090
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3624630068769283481}
-  - component: {fileID: 7247951222858308736}
-  - component: {fileID: 4280758104747151793}
-  - component: {fileID: 1235028439181380266}
-  - component: {fileID: 1517316330832610720}
-  - component: {fileID: 7141801586665614439}
-  - component: {fileID: 2652633516953918814}
-  m_Layer: 7
-  m_Name: PuzzleBlock_SphereOctant(Clone)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3624630068769283481
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -1, z: 1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &7247951222858308736
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &4280758104747151793
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1235028439181380266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 0
-  _gridPos: {x: 0, y: -1, z: 1}
-  _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 1517316330832610720}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
-  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
-  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
-  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
-  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
-  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 2652633516953918814}
-  _isPreviewBlock: 0
---- !u!114 &1517316330832610720
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 3
-  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!64 &7141801586665614439
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &2652633516953918814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250064008918054090}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
-  includeChildren: 1
-  disableBloom: 0
-  overrideTintColor: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
-  overrideBloomIntensity: 1
-  bloomIntensity: 3.5
-  overrideSurfaceBoost: 1
-  surfaceBoost: 1
---- !u!1 &8696739629545660246
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1146801989913754191}
-  - component: {fileID: 355889563631401803}
-  - component: {fileID: 8512274454366893901}
-  - component: {fileID: 3251740472203294903}
-  - component: {fileID: 6363293602300932170}
-  - component: {fileID: 551066967104224703}
-  - component: {fileID: 755888568399146560}
-  m_Layer: 7
-  m_Name: PuzzleBlock_Wedge (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1146801989913754191
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071065, z: -0, w: 0.70710707}
-  m_LocalPosition: {x: -1, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
---- !u!33 &355889563631401803
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!23 &8512274454366893901
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 4266233292256085930, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3251740472203294903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 0
-  _gridPos: {x: -1, y: 0, z: 0}
-  _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 6363293602300932170}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
-  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
-  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
-  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
-  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
-  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 755888568399146560}
-  _isPreviewBlock: 0
---- !u!114 &6363293602300932170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 3
-  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!64 &551066967104224703
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -164873275099791192, guid: 36ba653b639524d41960fa6aabb54fe2, type: 3}
---- !u!114 &755888568399146560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696739629545660246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowPuzzle.SelectiveBloomOverride
-  includeChildren: 1
-  disableBloom: 0
-  overrideTintColor: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
-  overrideBloomIntensity: 1
-  bloomIntensity: 3.5
-  overrideSurfaceBoost: 1
-  surfaceBoost: 1
---- !u!1 &8918084322152700265
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3878774536461823569}
-  - component: {fileID: 698944096158096061}
-  - component: {fileID: 6736123085278869529}
-  - component: {fileID: 4419945467366256665}
-  - component: {fileID: 1526270895273729990}
-  - component: {fileID: 7238656721997257984}
-  - component: {fileID: 2545069018540686730}
-  m_Layer: 7
-  m_Name: PuzzleBlock_SphereOctant (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3878774536461823569
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5007859, y: -0.5000005, z: 0.50050443, w: 0.4987067}
-  m_LocalPosition: {x: -1, y: -1, z: -1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6790807984174772636}
-  m_LocalEulerAnglesHint: {x: -0.148, y: 450.09, z: -179.942}
---- !u!33 &698944096158096061
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!23 &6736123085278869529
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 4266233292256085930, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4419945467366256665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 193e999befd5a9d4680ae5849e0719db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleBlockController
-  _blockID: 0
-  _gridPos: {x: -1, y: -1, z: -1}
-  _puzzleBlockManager: {fileID: 0}
-  _outline: {fileID: 1526270895273729990}
-  _onAnyPuzzleBlockChangeState: {fileID: 11400000, guid: 28f34c8268c78634c8d4cde929069f26, type: 2}
-  _onAnyPuzzleBlockPlaced: {fileID: 11400000, guid: 85accf23e0ed5a747bf144161b400566, type: 2}
-  _onAnyPuzzleBlockRecalled: {fileID: 11400000, guid: 701b0f8bb2562404c95a481b82ffa5ee, type: 2}
-  _onAnyPuzzleBlockRotated: {fileID: 11400000, guid: cbbeacf39e939e94b8f99b1494ed3147, type: 2}
-  _onAnyPuzzleBlockStable: {fileID: 11400000, guid: 1221f51d31a60fd49b47d213e2cd9efd, type: 2}
-  _onAnyPuzzleBlockUnstable: {fileID: 11400000, guid: 19b00d84bd4c27844bae8539af08a7a6, type: 2}
-  _selectiveBloomOverride: {fileID: 2545069018540686730}
-  _isPreviewBlock: 0
---- !u!114 &1526270895273729990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 3
-  outlineColor: {r: 1, g: 0.6301651, b: 0, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!64 &7238656721997257984
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6212048402732902254, guid: dd40e105ef10a7145b09588e61e1dc74, type: 3}
---- !u!114 &2545069018540686730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8918084322152700265}
+  m_GameObject: {fileID: 9181370929111746378}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc83797d74a9940bffb0bbd102b6df, type: 3}

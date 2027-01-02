@@ -623,6 +623,7 @@ MonoBehaviour:
   shadowResolution: 256
   depthBias: 0.05
   updateEveryFrame: 1
+  _renderShadowOnWall: 1
 --- !u!4 &527346197
 Transform:
   m_ObjectHideFlags: 0
@@ -1725,6 +1726,10 @@ PrefabInstance:
     - target: {fileID: -1328162987050321052, guid: ed0416a3a7eb2dd409a076c35976e8ad, type: 3}
       propertyPath: m_Layer
       value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: -1328162987050321052, guid: ed0416a3a7eb2dd409a076c35976e8ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

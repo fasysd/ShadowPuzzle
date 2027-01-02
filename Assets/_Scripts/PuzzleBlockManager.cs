@@ -101,7 +101,7 @@ public class PuzzleBlockManager : MonoBehaviour
         _onAnyPuzzleBlockUnstable.OnEventRaised += HandleOnAnyPuzzleBlockUnstable;
     }
 
-    private void OnDinable()
+    private void OnDisable()
     {
         _onAnyPuzzleBlockStable.OnEventRaised -= HandleOnAnyPuzzleBlockStable;
         _onAnyPuzzleBlockUnstable.OnEventRaised -= HandleOnAnyPuzzleBlockUnstable;

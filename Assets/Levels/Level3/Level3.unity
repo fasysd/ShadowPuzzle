@@ -896,19 +896,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5000001
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.5000001
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.49999988
+      value: -0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.49999988
+      value: 0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -920,7 +920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1020,10 +1020,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _projector: {fileID: 321430069}
   _idleClip:
-  - {fileID: 3926536399114520287, guid: 87178025d463b02489c92e8fcf608fab, type: 3}
+  - {fileID: 3926536399114520287, guid: a945806f704e2a14c8c29977cfeb4cd6, type: 3}
   _winClip:
-  - {fileID: 3926536399114520287, guid: 87178025d463b02489c92e8fcf608fab, type: 3}
-  - {fileID: 3926536399114520287, guid: 87178025d463b02489c92e8fcf608fab, type: 3}
+  - {fileID: -6794391809606652350, guid: 1b00edf7cc31c724e96dd1e7ac03474c, type: 3}
+  - {fileID: -255520916870577270, guid: d336e7c20fc0f434ba7447aba130e61e, type: 3}
   _frameInterval: 0.25
 --- !u!114 &321430069
 MonoBehaviour:
@@ -1041,7 +1041,7 @@ MonoBehaviour:
   height: 16
   maxDistance: 20
   sourceSprite: {fileID: 0}
-  sourceTexture: {fileID: 2800000, guid: 87178025d463b02489c92e8fcf608fab, type: 3}
+  sourceTexture: {fileID: 2800000, guid: a945806f704e2a14c8c29977cfeb4cd6, type: 3}
   color: {r: 1, g: 1, b: 1, a: 0.29803923}
   intensity: 45
   blockerLayers:
@@ -1239,7 +1239,7 @@ MonoBehaviour:
   height: 16
   maxDistance: 20
   sourceSprite: {fileID: 0}
-  sourceTexture: {fileID: 2800000, guid: 313cc0a1af85ccb4da880b2829bab57d, type: 3}
+  sourceTexture: {fileID: 2800000, guid: b600dbadcb155464880de0e390c2b907, type: 3}
   color: {r: 1, g: 1, b: 1, a: 0.29803923}
   intensity: 45
   blockerLayers:
@@ -1281,10 +1281,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _projector: {fileID: 527346196}
   _idleClip:
-  - {fileID: -4457576292168861555, guid: 313cc0a1af85ccb4da880b2829bab57d, type: 3}
+  - {fileID: 6485911179132054045, guid: b600dbadcb155464880de0e390c2b907, type: 3}
   _winClip:
-  - {fileID: -4457576292168861555, guid: 313cc0a1af85ccb4da880b2829bab57d, type: 3}
-  - {fileID: -4457576292168861555, guid: 313cc0a1af85ccb4da880b2829bab57d, type: 3}
+  - {fileID: -4804719056735924385, guid: 32e4557e9da0f0b4a9df656b37ff36b9, type: 3}
+  - {fileID: 9120350278113920151, guid: 64c1ca9e16a02ba4396d435d29b09862, type: 3}
   _frameInterval: 0.25
 --- !u!114 &598543672 stripped
 MonoBehaviour:
@@ -1434,19 +1434,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5000001
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.5000001
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.49999988
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.49999988
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1458,7 +1458,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6726994403184916239, guid: d9dcbb856a04b0149838811f88f6b870, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

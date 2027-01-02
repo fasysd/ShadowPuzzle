@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -159,7 +159,8 @@ public class GameController : MonoBehaviour
 
     private void SaveData()
     {
-        LevelSaveData levelData = new LevelSaveData()
+        LevelSaveData saveLevelData = SaveManager.GetLevel(_levelID);
+        LevelSaveData currentLevelData = new LevelSaveData()
         {
             levelID = _levelID,
             finished = true,
@@ -167,11 +168,27 @@ public class GameController : MonoBehaviour
             moonCollected = _moonCollected,
             starCollected = _starCollected,
         };
-        LevelSaveData nextLevelData = new LevelSaveData()
+        if (saveLevelData != null)
         {
-            levelID = _levelID + 1,
-        };
-        SaveManager.SetLevel(levelData);
-        SaveManager.SetLevel(nextLevelData);
+            int maxSaveSparkle = (saveLevelData.lanternCollected ? 1 : 0) + (saveLevelData.moonCollected ? 1 : 0) + (saveLevelData.starCollected ? 1 : 0);
+            int currentSparkle = (currentLevelData.lanternCollected ? 1 : 0) + (currentLevelData.moonCollected ? 1 : 0) + (currentLevelData.starCollected ? 1 : 0);
+            
+            //Nếu thu thập Dấu sáng nhiều hơn lần được lưu thì sẽ ghi đè.
+            if(currentSparkle > maxSaveSparkle)
+            {
+                SaveManager.SetLevel(currentLevelData);
+            }
+        }
+        else
+        {
+            //Mở khóa cấp mới
+            LevelSaveData nextLevelData = new LevelSaveData()
+            {
+                levelID = _levelID + 1,
+            };
+            SaveManager.SetLevel(nextLevelData);
+            SaveManager.SetLevel(currentLevelData);
+        }
+
     }
 }

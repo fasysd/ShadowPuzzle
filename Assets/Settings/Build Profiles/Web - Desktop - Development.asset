@@ -34,6 +34,18 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Levels/Level2/Level2.unity
     m_guid: f6659fbac85e1214a8eff476180abde5
+  - m_enabled: 1
+    m_path: Assets/Levels/Level3/Level3.unity
+    m_guid: 0450ecc8ceca4c54c90b83166e4a5a11
+  - m_enabled: 1
+    m_path: Assets/Levels/Level4/Level4.unity
+    m_guid: 4c86cff0dd3e4484e9b90828159477a2
+  - m_enabled: 1
+    m_path: Assets/Levels/Level5/Level5.unity
+    m_guid: a8b831acbcc7f834eb8006d5ffaedfd2
+  - m_enabled: 1
+    m_path: Assets/Levels/Level6/Level6.unity
+    m_guid: 3ed938c36b0c4654f9258621849e1cfd
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -187,7 +199,8 @@ MonoBehaviour:
     - line: '|   visionOSBundleVersion: 1.0'
     - line: '|   tvOSBundleVersion: 1.0'
     - line: '|   bundleVersion: 0.1.0'
-    - line: '|   preloadedAssets: []'
+    - line: '|   preloadedAssets:'
+    - line: '|   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   xboxOneDisableKinectGpuReservation: 1'
