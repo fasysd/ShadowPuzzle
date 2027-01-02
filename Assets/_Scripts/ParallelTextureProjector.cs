@@ -87,7 +87,10 @@ public class ParallelTextureProjector : MonoBehaviour
         if (ShadowDepthRT == null || ShadowDepthRT.width != res || ShadowDepthRT.height != res)
         {
             if (ShadowDepthRT != null) ShadowDepthRT.Release();
-            ShadowDepthRT = new RenderTexture(res, res, 24, RenderTextureFormat.ARGBHalf)
+            var rtFormat = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+                ? RenderTextureFormat.ARGBHalf
+                : RenderTextureFormat.ARGB32;
+            ShadowDepthRT = new RenderTexture(res, res, 24, rtFormat)
             {
                 name = $"{name}_ShadowDepthRT",
                 wrapMode = TextureWrapMode.Clamp,
@@ -100,12 +103,14 @@ public class ParallelTextureProjector : MonoBehaviour
         {
             var sh = Shader.Find("Custom/ParallelBlockerDepth");
             if (sh != null) DepthMaterial = new Material(sh);
+            else Debug.LogError("ParallelTextureProjector: Missing shader 'Custom/ParallelBlockerDepth'.");
         }
 
         if (ProjectionMaterial == null)
         {
             var sh = Shader.Find("Custom/ParallelTextureProjection");
             if (sh != null) ProjectionMaterial = new Material(sh);
+            else Debug.LogError("ParallelTextureProjector: Missing shader 'Custom/ParallelTextureProjection'.");
         }
 
         if (_shadowCam == null)
